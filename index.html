@@ -1,1 +1,598 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vandals — маркетингова система з гарантією результату</title>
+<meta name="description" content="Vandals — SMM і відео, таргет, маркетинг, графічний дизайн та курси графічного дизайну.">
+<meta name="theme-color" content="#0c0a12">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a12;--surface:#15121d;--surface-2:#1c1827;--line:rgba(255,255,255,.09);--text:#f3f0fa;--muted:#a19cb3;--accent:#b79cff;--acc-rgb:183,156,255;--accent-ink:#120a26;--sel:#241d38;--radius:20px;--ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,5vw,72px);--font:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f5fb;--surface:#fff;--surface-2:#f0ecf8;--line:rgba(24,16,48,.1);--text:#17112b;--muted:#6a6482;--accent:#6b3df0;--acc-rgb:107,61,240;--accent-ink:#fff;--sel:#ebe4ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 clamp(15px,1.1vw,17px)/1.6 var(--font);overflow-x:hidden;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(72px,11vw,150px) 0;position:relative}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:clamp(40px,8.4vw,128px)}
+h2{font-size:clamp(32px,5.2vw,76px);max-width:16ch}
+h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.2}
+.lead{color:var(--muted);max-width:56ch;font-size:clamp(16px,1.35vw,20px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s,transform .4s var(--ease);will-change:transform}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{background:var(--text);color:var(--bg)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+header.scrolled::before{opacity:1}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.04em}
+nav ul{display:flex;gap:clamp(16px,2vw,34px);list-style:none;padding:0}
+nav a{color:var(--muted);font-size:15px;transition:color .3s}
+nav a:hover{color:var(--text)}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer}
+.burger span{display:block;width:16px;height:1.5px;background:var(--text);margin:5px auto;transition:transform .4s var(--ease)}
+.burger[aria-expanded=true] span:first-child{transform:translateY(3.2px) rotate(45deg)}
+.burger[aria-expanded=true] span:last-child{transform:translateY(-3.2px) rotate(-45deg)}
+.scrim{position:fixed;inset:0;z-index:45;background:rgba(5,3,10,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}
+.scrim.on{opacity:1;visibility:visible}
+.ncall{display:none}.ctrl{position:relative;z-index:3}
+@media(max-width:1040px){
+ .burger{display:block}.ctrl .btn{display:none}
+ nav{position:fixed;top:0;right:0;bottom:0;width:min(88vw,380px);z-index:2;background:var(--surface);border-left:1px solid var(--line);padding:calc(96px + env(safe-area-inset-top,0px)) 28px calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(104%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+ nav.open{transform:none;visibility:visible}
+ nav ul{flex-direction:column;gap:4px}nav a{font-size:26px;color:var(--text);display:block;padding:10px 0;letter-spacing:-.02em}
+ nav a.ncall{display:inline-flex;justify-content:center;margin-top:auto;font-size:16px;color:var(--accent-ink);padding:16px 24px}
+}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 clamp(48px,7vw,96px);overflow:hidden}
+.glow{position:absolute;width:min(90vw,900px);aspect-ratio:1;left:50%;top:-20%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--acc-rgb),.2),transparent);pointer-events:none;will-change:transform}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);background:var(--surface);margin-bottom:28px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:40px}
+.stats{display:flex;gap:clamp(24px,4vw,64px)}
+.stats b{display:block;font-size:clamp(30px,3.6vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.stats span{color:var(--muted);font-size:14px}
+/* split reveal */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.in .w>span{transform:none}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+[data-r].in{opacity:1;transform:none}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;will-change:transform}
+.track span{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.track span::after{content:"✦";margin-left:56px;color:var(--accent);font-size:.6em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.grid{display:grid;gap:16px;margin-top:clamp(36px,5vw,72px)}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.4vw,36px);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(var(--acc-rgb),.14),transparent 60%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(var(--acc-rgb),.6),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card:hover::before,.card:hover::after{opacity:1}
+.card .num{color:var(--muted);font-size:13px;margin-bottom:56px;display:block}
+.card p{color:var(--muted);margin-top:14px;font-size:15px}
+.svc p+p{margin-top:10px}
+/* testimonials */
+.quote p{color:var(--text);font-size:clamp(16px,1.3vw,18px);margin:0 0 28px}
+.who{display:flex;gap:14px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;flex:none}
+.who small{display:block;color:var(--muted);font-size:13px}
+/* team */
+.team .card{padding:20px}.team .av{width:64px;height:64px;font-size:20px;margin-bottom:36px}
+.team small{color:var(--muted)}
+/* faq */
+.faq{max-width:900px;margin-top:clamp(36px,5vw,64px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:26px 0;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.015em;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .5s var(--ease);color:var(--muted)}
+details[open] summary::after{transform:rotate(135deg)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+details[open] .ans{grid-template-rows:1fr}
+.ans>div{overflow:hidden;color:var(--muted);max-width:64ch}.ans>div>p{padding-bottom:26px}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:clamp(36px,5vw,64px);align-items:start}
+@media(max-width:960px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,2.4vw,36px)}
+.panel h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 14px}
+.panel h4:not(:first-child){margin-top:34px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt label{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.opt label b{font-weight:500;display:flex;justify-content:space-between;gap:10px}
+.opt label small{color:var(--muted);font-size:13px;line-height:1.4}
+.opt:hover label{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.opt input:checked+label{border-color:var(--accent);background:var(--sel)}
+.opt input:checked+label b::after{content:"✓";color:var(--accent)}
+.opt input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.seg .opt label{padding:8px 16px;border:0;border-radius:999px;background:none;flex-direction:row;font-size:14px}
+.seg .opt input:checked+label{background:var(--accent);color:var(--accent-ink)}
+.seg .opt input:checked+label b::after{content:none}
+.sum{position:sticky;top:92px}
+.total{font-size:clamp(34px,4vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:8px 0 4px}
+.meta{color:var(--muted);font-size:14px}
+.lines{list-style:none;padding:0;margin:22px 0;border-top:1px solid var(--line)}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lines li span:last-child{color:var(--muted);white-space:nowrap}
+.acts{display:grid;gap:10px}.acts .btn{justify-content:center}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.tick{transition:opacity .25s}.tick.sw{opacity:.3}
+/* cta + footer */
+.cta{text-align:center;border:1px solid var(--line);border-radius:calc(var(--radius)*1.6);padding:clamp(48px,8vw,120px) 20px;background:var(--surface)}
+.cta h2{margin:0 auto 20px;max-width:14ch}.cta .lead{margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:56px 0 calc(40px + env(safe-area-inset-bottom,0px))}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+footer h5{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px}footer ul{padding:0}
+.sub{display:flex;gap:8px;margin:18px 0 10px;max-width:420px}
+.sub input{flex:1;min-width:0}
+.fld{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:100%}
+.fld:focus{outline:none;border-color:var(--accent)}
+.copy{color:var(--muted);font-size:13px;margin-top:40px}
+/* modal */
+dialog{margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog form{display:grid;gap:12px;margin-top:20px}
+dialog label{font-size:13px;color:var(--muted)}
+.close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px}
+.ok{display:none;text-align:center;padding:24px 0}.sent .ok{display:block}.sent form,.sent .hd{display:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 20px;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.5s var(--ease);z-index:200}
+.toast.show{opacity:1;translate:-50% 0}
+/* cursor */
+.cur{display:none}
+@media(hover:hover) and (pointer:fine){
+ .cur{display:block;position:fixed;left:0;top:0;z-index:300;pointer-events:none;mix-blend-mode:difference;will-change:transform}
+ .cur i{display:block;border-radius:50%;background:#fff;width:8px;height:8px;translate:-50% -50%}
+ .cur.ring i{width:44px;height:44px;background:transparent;border:1px solid #fff;transition:width .35s var(--ease),height .35s var(--ease),background .3s}
+ .cur.ring.down i{background:#fff}
+ .cur.on-hover i{width:64px;height:64px;background:#fff;border-color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0ms!important}
+ .w>span,[data-r]{transform:none!important;opacity:1!important}.track{animation:none}
+}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1 .w:last-of-type>span{color:var(--accent)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme=light] body::after{opacity:.04}
+.ctrl{display:flex;gap:10px;align-items:center}
+.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px;display:grid;place-items:center;transition:border-color .3s,transform .5s var(--ease)}
+.tg:hover{border-color:var(--accent);transform:rotate(25deg)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.mf{font-size:clamp(28px,5.4vw,78px);letter-spacing:-.035em;line-height:1.1;font-weight:600;max-width:22ch}
+.mf span{display:inline-block;opacity:.16;will-change:opacity}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .card[data-r]{transition:opacity .9s var(--ease) var(--d,0ms),transform .5s var(--ease)}
+ .card[data-r].in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+}
+.ico{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;border:1px solid var(--line);background:var(--surface-2);color:var(--accent);margin-bottom:clamp(28px,4vw,48px);transition:transform .6s var(--ease),background .4s,color .4s}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico svg :is(path,circle,rect){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s var(--ease) calc(var(--k,0)*.14s + .25s)}
+.in .ico svg :is(path,circle,rect){stroke-dashoffset:0}
+.card:hover .ico{transform:translateY(-5px) rotate(-7deg);background:var(--accent);color:var(--accent-ink)}
+.ico svg .spin,.ico svg .pl,.ico svg .bob,.ico svg .nudge,.ico svg .blink{transform-box:fill-box;transform-origin:center}
+.spin{animation:icspin 9s linear infinite}.pl{animation:icpl 2.4s ease-in-out infinite}.bob{animation:icbob 2.6s ease-in-out infinite}.nudge{animation:icnudge 2s ease-in-out infinite}.blink{animation:icblink 1.8s ease-in-out infinite}
+@keyframes icspin{to{transform:rotate(360deg)}}
+@keyframes icpl{50%{transform:scale(.8)}}
+@keyframes icbob{50%{transform:translateY(-1.6px)}}
+@keyframes icnudge{50%{transform:translate(1.4px,-1.4px)}}
+@keyframes icblink{50%{opacity:.25}}
+.btn.big{padding:20px 40px;font-size:17px}
+.btn{max-width:100%}.stats{flex-wrap:wrap}.fld{font-size:16px}h1,h2,h3{overflow-wrap:break-word}
+.seg{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%}
+@media(max-width:960px){.sum{position:static}.fgrid{grid-template-columns:1fr 1fr}.fgrid>:first-child{grid-column:1/-1}}
+@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.seg .opt label{padding:8px 12px;font-size:13px}.total{font-size:30px}.cta{padding-inline:16px}.hero{padding-top:112px}.sub{flex-direction:column}.btn.big{padding:18px 28px;width:100%;justify-content:center}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">До змісту</a>
+<div class="cur" aria-hidden="true"><i></i></div>
 
+<div class="scrim" id="scrim"></div>
+<header id="hdr">
+ <div class="wrap bar">
+  <a href="#top" class="logo" aria-label="Vandals — на початок">Vandals<span style="color:var(--muted)">.</span></a>
+  <nav id="nav" aria-label="Головна навігація"><ul id="navList"></ul><a class="btn primary ncall" id="navCall" href="#"></a></nav>
+  <div class="ctrl"><a class="btn primary" href="#calc" data-magnet>Розрахунок</a><button class="tg" id="tg" type="button" aria-label="Змінити тему">◐</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button></div>
+ </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+ <div class="glow" id="glow" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
+ <div class="wrap" style="position:relative;width:100%">
+  <div class="badge" data-r><i></i><span id="badge"></span></div>
+  <h1 id="h1" data-split></h1>
+  <div class="row">
+   <div data-r style="--d:200ms"><p class="lead" id="heroLead" style="margin-bottom:28px"></p>
+    <a class="btn primary" href="#calc" data-magnet>Розрахувати точну вартість послуг <span aria-hidden="true">↓</span></a></div>
+   <div class="stats" data-r style="--d:320ms" id="stats"></div>
+  </div>
+ </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section id="about" style="padding:clamp(80px,12vw,180px) 0"><div class="wrap"><p class="mf" id="mf"></p></div></section>
+
+<section id="services"><div class="wrap">
+ <div class="eyebrow" data-r>Послуги</div>
+ <h2 data-split>Які послуги ми надаємо?</h2>
+ <p class="lead" data-r style="margin-top:24px" id="svcLead"></p>
+ <div class="grid g3" id="svcGrid"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="eyebrow" data-r>Чому ми</div>
+ <h2 data-split>Чому варто обирати нас для успіху?</h2>
+ <p class="lead" data-r style="margin-top:24px">Дізнайтеся, як Vandals розширює можливості вашого бренду.</p>
+ <div class="grid g3" id="featGrid"></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+ <div class="eyebrow" data-r>Калькулятор</div>
+ <h2 data-split>Орієнтовна вартість за хвилину</h2>
+ <p class="lead" data-r style="margin-top:24px">Оберіть напрями, пакет і терміновість — кошторис і строки оновлюються миттєво. Це орієнтир, точну суму ми узгоджуємо після брифу.</p>
+ <div class="calc">
+  <div class="panel" data-r>
+   <h4>Напрями</h4><div class="opts" id="cSvc"></div>
+   <h4>Рівень пакета</h4><div class="opts" id="cTier"></div>
+   <h4>Терміновість</h4><div class="seg" id="cUrg" role="radiogroup" aria-label="Терміновість"></div>
+   <h4>Додаткові опції</h4><div class="opts" id="cOpt"></div>
+  </div>
+  <aside class="panel sum" data-r style="--d:120ms" aria-live="polite">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <h4 style="margin:0">Кошторис</h4>
+    <div class="seg" id="cCur" role="radiogroup" aria-label="Валюта"></div>
+   </div>
+   <div class="total tick" id="total">—</div>
+   <div class="meta tick" id="weeks"></div>
+   <ul class="lines" id="lines"></ul>
+   <div class="acts">
+    <button class="btn primary" id="toBrief" type="button">Передати конфігурацію в заявку</button>
+    <button class="btn" id="copyBtn" type="button">Копіювати кошторис</button>
+   </div>
+   <p class="note">Орієнтовний діапазон. Не є публічною офертою.</p>
+  </aside>
+ </div>
+</div></section>
+
+<section id="testimonials"><div class="wrap">
+ <div class="eyebrow" data-r>Відгуки</div>
+ <h2 data-split>Нам довіряють важливі компанії</h2>
+ <div class="grid g2" id="tGrid"></div>
+ <div style="text-align:center;margin-top:28px"><button class="btn big" id="moreT" type="button" aria-expanded="false" aria-controls="tGrid"></button></div>
+</div></section>
+
+
+<section id="faqs"><div class="wrap">
+ <div class="eyebrow" data-r>FAQ</div>
+ <h2 data-split>Відповіді на запитання</h2>
+ <div class="faq" id="faq" data-r></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <div class="cta" data-r>
+  <div class="badge"><i></i>Є вільні місця цього місяця</div>
+  <h2>Готові покращити свій бізнес в інтернеті?</h2>
+  <p class="lead">Запишіться на безкоштовну консультацію!</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+   <button class="btn primary" type="button" data-open-brief data-magnet>Залишити заявку</button>
+   <a class="btn" id="callBtn" href="#" data-magnet>Зв'яжіться з нами</a>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div>
+   <a href="#top" class="logo">Vandals.</a>
+   <p class="meta" style="margin-top:14px;max-width:38ch">Підпишіться на нашу розсилку, щоб бути в курсі нових функцій та релізів.</p>
+   <form class="sub" id="subForm"><label class="sr" for="subMail">Email</label><input class="fld" id="subMail" type="email" placeholder="you@email.com" required autocomplete="email"><input class="sr" id="subWeb" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Підписатись</button></form>
+   <p class="note" style="max-width:44ch">Підписуючись, ви погоджуєтеся з нашою Політикою конфіденційності та надаєте згоду на отримання оновлень.</p>
+  </div>
+  <div><h5>Menu Links</h5><ul id="fNav"></ul></div>
+  <div><h5>Follow Us</h5><ul><li><a id="fIg" target="_blank" rel="noopener">Instagram</a></li><li><a id="fTel"></a></li></ul></div>
+ </div>
+ <p class="copy" id="copy"></p>
+</div></footer>
+
+<dialog id="brief" aria-labelledby="bt">
+ <button class="close" type="button" aria-label="Закрити" id="bClose">✕</button>
+ <div class="hd"><h3 id="bt" style="font-size:28px">Бриф на проєкт</h3><p class="meta" style="margin-top:8px">Розкажіть коротко — ми зв'яжемося протягом робочого дня. Або зателефонуйте: <a id="bTel" style="text-decoration:underline"></a></p></div>
+ <form id="bForm">
+  <div><label for="bName">Ім'я</label><input class="fld" id="bName" required autocomplete="name"></div>
+  <div><label for="bContact">Телефон або Telegram / email</label><input class="fld" id="bContact" required autocomplete="tel"></div>
+  <div><label for="bMsg">Конфігурація та коментар</label><textarea class="fld" id="bMsg" rows="7"></textarea></div>
+  <input class="sr" id="bWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="meta" id="bErr" role="alert" hidden style="color:var(--accent)"></p>
+  <button class="btn primary" type="submit" style="justify-content:center">Надіслати заявку</button>
+ </form>
+ <div class="ok"><h3 style="font-size:26px">Дякуємо!</h3><p class="meta" style="margin-top:10px" id="okTxt"></p></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+/* ============ CONFIG — редагуйте тут ============ */
+const CONFIG={
+ brand:"Vandals",
+ phone:"+380632400737",
+ phoneView:"063 240 07 37",
+ instagram:"https://www.instagram.com/vandals.ua",
+ /* ЗАЯВКИ → Google Таблиця. Вставте URL веб-застосунку Apps Script. Колонки: Дата | Тип | Ім'я | Контакт | Повідомлення | Сторінка */
+ sheetsUrl:"",
+ showReviews:4,                  // скільки відгуків видно одразу, решта — під кнопкою «Показати більше»
+ year:2026,
+ badge:"Беремо нові проєкти",
+ manifesto:"Ми не про гучні слова. Ми знімаємо відео, ведемо сторінки, налаштовуємо рекламу, малюємо дизайн і пишемо гранти — щоб ваші клієнти нарешті вас знайшли.",
+ hero:{title:"Маркетингова система з гарантією результату",lead:"Запустіть комплексний маркетинг за 14 днів та отримайте стабільний потік заявок без хаотичних витрат бюджету."},
+ stats:[{v:"14",l:"днів до запуску"},{v:"6",l:"напрямів в одній команді"},{v:"1",l:"спільна мета — ваші заявки"}],
+ marquee:["SMM і відео","Таргет","Маркетинг","Графічний дизайн","Гранти","Курси дизайну"],
+ servicesLead:"У Vandals ми знімаємо стрес з управління всім маркетингом і даємо результат у вигляді нових лідів.",
+ /* ЦІНИ — у ГРИВНЯХ (приклад, НЕ реальні: замініть на свої). weeks — базовий строк у тижнях */
+ services:[
+  {id:"smm",icon:"smm",label:"SMM і відео",name:"SMM і відео: ведення сторінки та просування",price:9000,weeks:2,short:"Сторінка, відео, креативи, просування",
+   text:["Ведемо вашу сторінку в соцмережах від А до Я: контент-план, пости, сторіс, відео, креативи та просування — щоб вас бачили саме ті, кому ви потрібні.","Відео — окремий акцент: створюємо ролики, які показують продукт живим і знайомлять людей із брендом."]},
+  {id:"target",icon:"target",label:"Таргет",name:"Таргетована реклама",price:6000,weeks:1,short:"Кампанії, аудиторії, креативи",
+   text:["Налаштовуємо рекламу так, щоб вона приводила зацікавлених людей, а не випадковий трафік.","Тестуємо креативи й аудиторії, дивимось у цифри та підсилюємо те, що реально працює."]},
+  {id:"marketing",icon:"marketing",label:"Маркетинг",name:"Маркетинг і стратегія",price:12000,weeks:2,short:"Аналіз ринку та план дій",
+   text:["Спочатку глибокий аналіз: яку вигоду ви даєте клієнтам, чого вони бояться і чого хочуть.","На цій основі будуємо стратегію, яка з мінімумом витрат часу й ресурсів приводить нових гарячих лідів."]},
+  {id:"design",icon:"design",label:"Графічний дизайн",name:"Графічний дизайн",price:7000,weeks:2,short:"Логотип, стиль, візуали, брендбук",
+   text:["Розробляємо логотип, фірмовий стиль і візуали, щоб бренд був впізнаваним і викликав довіру.","Оформлюємо соцмережі, рекламні креативи та брендбук — єдиний стиль у кожній точці контакту."]},
+  {id:"grant",icon:"grant",label:"Написання гранту",name:"Написання грантових заявок",price:8000,weeks:2,short:"Грантова заявка під ключ",
+   text:["Допомагаємо підготувати грантову заявку: розбираємо умови програми, формулюємо ідею, цілі та бюджет проєкту.","Готуємо пакет документів так, щоб заявка була зрозумілою й переконливою для експертів."]},
+  {id:"courses",icon:"courses",label:"Курси дизайну",name:"Курси графічного дизайну",price:4500,weeks:4,short:"Навчання графічного дизайну",
+   text:["Навчаємо графічного дизайну: від основ композиції, кольору й типографіки до практичних завдань.","Формат, програму й вартість уточнюйте у нас — орієнтовну ціну можна подивитись у калькуляторі."]}
+ ],
+ tiers:[{id:"start",name:"Start",hint:"Базовий обсяг, мінімум ітерацій",mult:1,w:1},{id:"pro",name:"Pro",hint:"Розширений обсяг, 2 раунди правок",mult:1.6,w:1.3},{id:"scale",name:"Scale",hint:"Максимальний обсяг і пріоритет",mult:2.4,w:1.6}],
+ urgency:[{id:"std",name:"Стандарт",mult:1,w:1},{id:"fast",name:"Прискорено",mult:1.25,w:.75},{id:"asap",name:"Терміново",mult:1.5,w:.55}],
+ options:[{id:"anim",name:"Анімація",hint:"Motion і мікроанімації",price:2500,weeks:.5},{id:"copy",name:"Копірайтинг",hint:"Тексти під вашу аудиторію",price:2000,weeks:.5},{id:"integ",name:"Інтеграції",hint:"CRM, аналітика, месенджери",price:3000,weeks:.5},{id:"support",name:"Підтримка 3 міс.",hint:"Правки та супровід",price:2400,weeks:0}],
+ spread:{low:.9,high:1.25},   // діапазон «від — до» відносно розрахункової суми
+ currencies:{UAH:{rate:1,sym:"₴",loc:"uk-UA",round:100},USD:{rate:.024,sym:"$",loc:"en-US",round:5},EUR:{rate:.0222,sym:"€",loc:"de-DE",round:5}},  // курс відносно UAH — змінюйте тут
+ defaultCurrency:"UAH",
+ features:[
+  ["Створення під ключ","Продуманий дизайн, який працює. Робимо сайт і візуал так, щоб люди одразу розуміли вашу пропозицію і хотіли звернутись."],
+  ["Управління","Системний підхід до вашого проєкту. Будуємо все як єдину систему, де кожен елемент працює разом на результат."],
+  ["Залучення","Привертаємо саме ваших клієнтів. Налаштовуємо рекламу так, щоб вона притягувала зацікавлених людей, а не випадковий трафік."],
+  ["Аналітика","Рішення на основі цифр. Дивимось, що реально працює, і покращуємо результат на основі цього."],
+  ["Взаємодія","Контент, який утримує увагу. Створюємо пости, сторіс і відео, щоб люди залишались з вами і довіряли бренду."],
+  ["Експертність","Досвід, на який можна покластись. Підказуємо правильні рішення і ведемо проєкт до результату без зайвих помилок."]],
+ testimonials:[
+  {t:"Дякуємо за наш сайт — усе зроблено акуратно, красиво та з розумінням. Ви завжди йшли назустріч і допомагали на кожному етапі. Особливо цінуємо підтримку та допомогу з просуванням.",n:"Христина Н.",r:"Власниця бренду одягу"},
+  {t:"Довірити вам SMM було правильним рішенням: охоплення виросли, контент став живим і професійним, а сторінка — цікавою.",n:"Людмила К.",r:"Власник малого бізнесу"},
+  {t:"Замовляла дизайн бізнес-картки — результат перевершив очікування. Дизайн виглядає дорого та професійно, одразу видно руку майстра.",n:"Діана С.",r:"E-commerce Entrepreneur"},
+  {t:"Дякуємо за вашу роботу над сайтом. Сподіваюсь, ви з нами в команді на майбутнє!",n:"Максим Ш.",r:"Керівник клінінгової компанії"},
+  /* нижче два відгуки з шаблонних блоків референсу — замініть на реальні */
+  {t:"Vandals кардинально змінив присутність нашого бренду в Інтернеті! Рівень залученості подвоївся, і ми налагоджуємо зв'язок із нашою аудиторією.",n:"Алекс М.",r:"YouTuber, Developer"},
+  {t:"Amazing service! Vandals helped us reach new customers through authentic partnerships.",n:"Ravi K.",r:"Founder of Startup"}],
+ /* ВІДПОВІДІ FAQ — шаблонні: на референсі вони згорнуті й не були доступні. Замініть на свої. */
+ faq:[
+  ["Коли я побачу результат?","Запуск комплексного маркетингу займає близько 14 днів. Перші показники ми фіксуємо одразу після старту, а стабільну динаміку заявок — за результатами перших тижнів роботи."],
+  ["Що входить у вашу роботу?","Аналіз і стратегія, сайт, візуальний стиль, SMM та реклама. Ви обираєте потрібні напрями — склад і вартість можна прикинути в калькуляторі вище."],
+  ["Чи потрібно мені в цьому розбиратись?","Ні. Ми беремо маркетинг на себе й пояснюємо кожен крок простою мовою."],
+  ["Як ви вимірюєте успіх?","За кількістю й вартістю заявок, охопленням та конверсією. Ключові метрики узгоджуємо на старті."],
+  ["Чи даєте ви гарантії результату?","Умови гарантії фіксуємо в договорі після брифу — зв'яжіться з нами, щоб обговорити для вашого проєкту."],
+  ["Чи працюєте ви на різних мовах?","Так, ми готуємо контент українською та іншими мовами — уточнюйте під ваш ринок."]]
+};
+/* ============ /CONFIG ============ */
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const C=CONFIG;
+const ICONS={
+ smm:'<rect x="3" y="5" width="18" height="14" rx="3"/><path class="nudge" d="M10 9.5v5l4.5-2.5z"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle class="pl" cx="12" cy="12" r="3.6"/><g class="spin"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></g>',
+ marketing:'<path d="M3 20h18"/><path d="M5 16l4-5 4 3 6-8"/><path class="nudge" d="M15 6h4v4"/>',
+ design:'<g class="bob"><path d="M12 3l7 7-9 9-5 1 1-5z"/><path d="M14 8l2 2"/><circle cx="11" cy="13" r="1.2"/></g>',
+ grant:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path class="pl" d="M9 14l2.2 2.2L15.5 12"/>',
+ courses:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path class="bob" d="M22 9v6"/>',
+ f0:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path class="bob" d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ f1:'<path d="M12 3l9 5-9 5-9-5z"/><path class="bob" d="M3 13l9 5 9-5"/>',
+ f2:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><circle class="pl" cx="18" cy="9" r="2.5"/>',
+ f3:'<path class="bob" d="M5 20v-8M12 20V5M19 20v-9"/>',
+ f4:'<path d="M4 5h16v11H9l-5 4z"/><path class="blink" d="M8 10h8M8 13h5"/>',
+ f5:'<circle class="pl" cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'};
+const ico=k=>{let n=0;return `<svg viewBox="0 0 24 24" aria-hidden="true">${(ICONS[k]||"").replace(/<(path|circle|rect)\b/g,(m,t)=>`<${t} pathLength="1" style="--k:${n++}"`)}</svg>`};
+
+
+/* --- static content --- */
+const nav=[["Послуги","#services"],["Чому ми?","#features"],["Калькулятор","#calc"],["Відгуки","#testimonials"],["Відповіді","#faqs"],["Контакти","#contact"]];
+$("#navList").innerHTML=nav.map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("");
+$("#fNav").innerHTML=nav.slice(0,4).concat([nav[4]]).map(([t,h])=>`<li><a href="${h}">${t}</a></li>`).join("");
+$("#badge").textContent=C.badge;$("#h1").textContent=C.hero.title;$("#heroLead").textContent=C.hero.lead;
+$("#svcLead").textContent=C.servicesLead;
+$("#stats").innerHTML=C.stats.map(s=>`<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join("");
+$("#mq").innerHTML=[...C.marquee,...C.marquee,...C.marquee,...C.marquee].map(t=>`<span>${esc(t)}</span>`).join("");
+const tel=C.phone.replace(/\s/g,"");
+$("#callBtn").href="tel:"+tel;$("#fTel").href="tel:"+tel;$("#fTel").textContent=C.phoneView;$("#callBtn").textContent="Зателефонувати "+C.phoneView;$("#navCall").href="tel:"+tel;$("#navCall").textContent="Зателефонувати "+C.phoneView;$("#bTel").href="tel:"+tel;$("#bTel").textContent=C.phoneView;$("#fIg").href=C.instagram;
+$("#copy").textContent=`© ${C.year} ${C.brand}. Усі права захищено.`;
+$("#svcGrid").innerHTML=C.services.map((s,i)=>`<article class="card svc" data-r style="--d:${i%2*100}ms"><span class="ico">${ico(s.icon)}</span><h3>${esc(s.name)}</h3>${s.text.map(p=>`<p>${esc(p)}</p>`).join("")}</article>`).join("");
+$("#featGrid").innerHTML=C.features.map(([h,p],i)=>`<article class="card" data-r style="--d:${i%3*90}ms"><span class="ico">${ico("f"+i)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+$("#tGrid").innerHTML=C.testimonials.map((t,i)=>`<figure class="card quote" ${i>=C.showReviews?"hidden data-x":""} data-r style="--d:${i%2*100}ms"><blockquote><p>«${esc(t.t)}»</p></blockquote><figcaption class="who"><span class="av" aria-hidden="true">${esc(t.n[0])}</span><span>${esc(t.n)}<small>${esc(t.r)}</small></span></figcaption></figure>`).join("");
+const moreT=$("#moreT"),xs=$$("#tGrid [data-x]");
+if(!xs.length)moreT.parentElement.remove();else{const lab=o=>o?"Сховати відгуки":`Показати більше відгуків (${xs.length})`;moreT.textContent=lab(false);moreT.onclick=()=>{const o=moreT.getAttribute("aria-expanded")!=="true";xs.forEach(x=>x.hidden=!o);moreT.setAttribute("aria-expanded",o);moreT.textContent=lab(o)}}
+$("#faq").innerHTML=C.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><div class="ans"><div><p>${esc(a)}</p></div></div></details>`).join("");
+
+/* --- split-text (SEO/a11y: aria-label на заголовку, слова aria-hidden) --- */
+$$("[data-split]").forEach(el=>{
+ const txt=el.textContent.trim();el.setAttribute("aria-label",txt);
+ el.innerHTML=txt.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" ");
+});
+
+/* --- reveal --- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+$$("[data-r],[data-split]").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+
+/* --- header, burger, parallax --- */
+const hdr=$("#hdr"),glow=$("#glow");let ticking=false;
+addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;hdr.classList.toggle("scrolled",y>16);if(!reduce)glow.style.transform=`translate3d(0,${y*.25}px,0)`;ticking=false})},{passive:true});
+const burger=$("#burger"),navEl=$("#nav");
+const setMenu=o=>{burger.setAttribute("aria-expanded",o);navEl.classList.toggle("open",o);$("#scrim").classList.toggle("on",o);document.body.style.overflow=o?"hidden":""};
+$("#scrim").onclick=()=>setMenu(false);addEventListener("resize",()=>{if(innerWidth>1040)setMenu(false)});
+burger.onclick=()=>setMenu(burger.getAttribute("aria-expanded")!=="true");
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+
+/* --- spotlight cards --- */
+document.addEventListener("pointermove",e=>{const c=e.target.closest?.(".card");if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px");c.style.setProperty("--ry",px*7+"deg");c.style.setProperty("--rx",-py*7+"deg")},{passive:true});
+document.addEventListener("pointerout",e=>{const c=e.target.closest?.(".card");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+
+/* --- cursor + magnetic (лише pointer:fine) --- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!reduce){
+ const cur=$(".cur");cur.classList.add("ring");let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+ addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY},{passive:true});
+ addEventListener("pointerdown",()=>cur.classList.add("down"));addEventListener("pointerup",()=>cur.classList.remove("down"));
+ (function loop(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)})();
+ document.addEventListener("pointerover",e=>{cur.classList.toggle("on-hover",!!e.target.closest?.("a,button,summary,.opt label"))});
+ $$("[data-magnet]").forEach(b=>{
+  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate3d(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px,0)`});
+  b.addEventListener("pointerleave",()=>b.style.transform="");
+ });
+}
+
+/* --- calculator --- */
+const st={svc:new Set(["smm"]),tier:"pro",urg:"std",opt:new Set(),cur:C.defaultCurrency};
+const radio=(name,items,sel,cls="")=>items.map(i=>`<div class="opt"><input type="radio" name="${name}" id="${name}-${i.id}" value="${i.id}" ${i.id===sel?"checked":""}><label for="${name}-${i.id}"><b>${esc(i.name)}</b>${i.hint?`<small>${esc(i.hint)}</small>`:""}</label></div>`).join("");
+const check=(name,items,set)=>items.map(i=>`<div class="opt"><input type="checkbox" name="${name}" id="${name}-${i.id}" value="${i.id}" ${set.has(i.id)?"checked":""}><label for="${name}-${i.id}"><b>${esc(i.name)}</b><small>${esc(i.hint||i.short||"")}</small></label></div>`).join("");
+const svcItems=C.services.map(s=>({...s,hint:s.short||s.name}));
+$("#cSvc").innerHTML=check("svc",C.services.map(s=>({id:s.id,name:s.label||s.name,hint:s.short})),st.svc);
+$("#cTier").innerHTML=radio("tier",C.tiers,st.tier);
+$("#cUrg").innerHTML=radio("urg",C.urgency,st.urg);
+$("#cOpt").innerHTML=check("opt",C.options,st.opt);
+$("#cCur").innerHTML=radio("cur",Object.keys(C.currencies).map(k=>({id:k,name:k})),st.cur);
+
+const fmt=usd=>{const c=C.currencies[st.cur];const v=Math.round(usd*c.rate/c.round)*c.round;return new Intl.NumberFormat(c.loc,{maximumFractionDigits:0}).format(v)+" "+c.sym};
+function calc(){
+ const tier=C.tiers.find(t=>t.id===st.tier),urg=C.urgency.find(u=>u.id===st.urg);
+ const svcs=C.services.filter(s=>st.svc.has(s.id)),opts=C.options.filter(o=>st.opt.has(o.id));
+ const lines=svcs.map(s=>[s.label||s.name,s.price*tier.mult*urg.mult]).concat(opts.map(o=>[o.name,o.price*urg.mult]));
+ const total=lines.reduce((a,l)=>a+l[1],0);
+ let w=svcs.length?Math.max(...svcs.map(s=>s.weeks))+(svcs.length-1)*.5+opts.reduce((a,o)=>a+o.weeks,0):0;
+ w=Math.max(1,Math.ceil(w*tier.w*urg.w));
+ return{lines,total,from:total*C.spread.low,to:total*C.spread.high,w1:w,w2:w+1,tier,urg,svcs,opts};
+}
+let last=null,swT;
+function render(){
+ const r=last=calc(),t=$("#total"),wk=$("#weeks");
+ const empty=!r.svcs.length;
+ t.textContent=empty?"—":`${fmt(r.from)} – ${fmt(r.to)}`;
+ wk.textContent=empty?"Оберіть хоча б один напрям":`≈ ${r.w1}–${r.w2} тижн. · пакет ${r.tier.name} · ${r.urg.name.toLowerCase()}`;
+ $("#lines").innerHTML=r.lines.map(l=>`<li><span>${esc(l[0])}</span><span>${fmt(l[1])}</span></li>`).join("");
+ t.classList.add("sw");clearTimeout(swT);swT=setTimeout(()=>t.classList.remove("sw"),120);
+ $("#toBrief").disabled=$("#copyBtn").disabled=empty;
+}
+$("#calc").addEventListener("change",e=>{
+ const i=e.target;if(!i.name)return;
+ if(i.name==="svc"||i.name==="opt"){const s=st[i.name];i.checked?s.add(i.value):s.delete(i.value)}else st[i.name]=i.value;
+ render();
+});
+const estimate=()=>{const r=last,cur=st.cur;
+ return `Кошторис ${C.brand}\n`+r.lines.map(l=>`• ${l[0]} — ${fmt(l[1])}`).join("\n")+`\n\nПакет: ${r.tier.name}; терміновість: ${r.urg.name}\nОрієнтовна вартість: ${fmt(r.from)} – ${fmt(r.to)} (${cur})\nОрієнтовний строк: ${r.w1}–${r.w2} тижн.`};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2400)};
+const copyText=async txt=>{try{await navigator.clipboard.writeText(txt);return true}catch{const a=document.createElement("textarea");a.value=txt;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}};
+$("#copyBtn").onclick=async()=>toast(await copyText(estimate())?"Кошторис скопійовано":"Не вдалося скопіювати");
+
+/* --- brief modal --- */
+const dlg=$("#brief"),form=$("#bForm");let opener=null;
+const openBrief=cfg=>{opener=document.activeElement;dlg.classList.remove("sent");$("#bMsg").value=cfg?estimate():"";dlg.showModal();$("#bName").focus()};
+$$("[data-open-brief]").forEach(b=>b.onclick=()=>openBrief(false));
+$("#toBrief").onclick=()=>openBrief(true);
+$("#bClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>opener?.focus());
+async function send(data){
+ if(!C.sheetsUrl)return false;
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);
+ try{await fetch(C.sheetsUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...data,page:location.href,ts:new Date().toISOString()}),signal:ac.signal});return true}
+ catch{return false}finally{clearTimeout(to)}
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("button[type=submit]",form),err=$("#bErr");err.hidden=true;btn.disabled=true;btn.textContent="Надсилаємо…";
+ const data={type:"brief",name:$("#bName").value.trim(),contact:$("#bContact").value.trim(),message:$("#bMsg").value.trim(),website:$("#bWeb").value};
+ const ok=await send(data);btn.disabled=false;btn.textContent="Надіслати заявку";
+ if(ok){$("#okTxt").textContent="Заявку отримано — ми зв'яжемося з вами найближчим часом.";dlg.classList.add("sent");form.reset()}
+ else{await copyText(`${data.name}\n${data.contact}\n\n${data.message}`);err.textContent=`Не вдалося надіслати. Текст скопійовано — надішліть його нам або зателефонуйте: ${C.phoneView}.`;err.hidden=false}
+});
+$("#subForm").addEventListener("submit",async e=>{e.preventDefault();const ok=await send({type:"subscribe",contact:$("#subMail").value.trim(),website:$("#subWeb").value});if(ok){e.target.reset();toast("Дякуємо за підписку!")}else toast("Не вдалося підписатись, спробуйте пізніше")});
+/* --- тема з круговим перекриттям (View Transitions) --- */
+const root=document.documentElement;
+$("#tg").onclick=e=>{
+ const next=root.dataset.theme==="light"?"dark":"light";
+ const apply=()=>{root.dataset.theme=next;try{localStorage.setItem("theme",next)}catch{}syncColor();$('meta[name=theme-color]').content=next==="light"?"#f7f5fb":"#0c0a12"};
+ if(!document.startViewTransition||reduce)return apply();
+ const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:900,easing:"cubic-bezier(.22,1,.36,1)",pseudoElement:"::view-transition-new(root)"}));
+};
+
+/* --- hero: жива «аврора» + мережа частинок, що реагує на курсор --- */
+const cv=$("#fx"),g=cv.getContext("2d");let W,H,P=[],ptr={x:-999,y:-999},acc="183,156,255",run=false;
+function syncColor(){acc=getComputedStyle(root).getPropertyValue("--acc-rgb").trim()}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:W<700?34:80},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+function frame(t){
+ if(!run)return;g.clearRect(0,0,W,H);
+ for(let i=0;i<3;i++){const bx=W*(.2+.3*i)+Math.sin(t/4200+i*2)*W*.12,by=H*(.35+.15*i)+Math.cos(t/5200+i)*H*.12,r=Math.max(W,H)*.38,gr=g.createRadialGradient(bx,by,0,bx,by,r);gr.addColorStop(0,`rgba(${acc},.17)`);gr.addColorStop(1,`rgba(${acc},0)`);g.fillStyle=gr;g.fillRect(0,0,W,H)}
+ for(const p of P){
+  const dx=p.x-ptr.x,dy=p.y-ptr.y,d=Math.hypot(dx,dy);
+  if(d<150){const f=(150-d)/150*.9;p.vx+=dx/d*f*.12;p.vy+=dy/d*f*.12}
+  p.vx*=.985;p.vy*=.985;p.x+=p.vx+Math.sin(t/3000+p.y)*.06;p.y+=p.vy;
+  if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+ }
+ g.lineWidth=1;
+ for(let i=0;i<P.length;i++){const a=P[i];
+  for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<115){g.strokeStyle=`rgba(${acc},${(1-d/115)*.32})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+  const d=Math.hypot(a.x-ptr.x,a.y-ptr.y);if(d<170){g.strokeStyle=`rgba(${acc},${(1-d/170)*.7})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(ptr.x,ptr.y);g.stroke()}
+  g.fillStyle=`rgba(${acc},.85)`;g.beginPath();g.arc(a.x,a.y,1.7,0,6.283);g.fill();
+ }
+ requestAnimationFrame(frame);
+}
+if(reduce)cv.remove();else{
+ syncColor();size();addEventListener("resize",size);
+ $("#top").addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top},{passive:true});
+ $("#top").addEventListener("pointerleave",()=>{ptr.x=ptr.y=-999});
+ new IntersectionObserver(([en])=>{const was=run;run=en.isIntersecting;if(run&&!was)requestAnimationFrame(frame)}).observe($("#top"));
+}
+
+/* --- маніфест: слова «загораються» зі скролом + швидкість стрічки залежить від скролу --- */
+const mf=$("#mf"),mtxt=C.manifesto;mf.setAttribute("aria-label",mtxt);
+mf.innerHTML=mtxt.split(/\s+/).map(w=>`<span aria-hidden="true">${esc(w)}</span>`).join(" ");
+const mw=[...mf.children],mqAnim=$("#mq").getAnimations()[0];let ly=-1,vel=0;
+(function loop(){
+ const y=scrollY;vel+=((y-(ly<0?y:ly))-vel)*.12;
+ if(y!==ly){const r=mf.getBoundingClientRect(),pr=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.3)));
+  mw.forEach((sp,i)=>{sp.style.opacity=reduce?1:.16+.84*Math.min(1,Math.max(0,pr*mw.length*1.2-i))})}
+ ly=y;if(mqAnim&&!reduce)mqAnim.playbackRate=1+Math.min(Math.abs(vel)*.35,9);
+ requestAnimationFrame(loop);
+})();
+render();
+</script>
+</body>
+</html>
