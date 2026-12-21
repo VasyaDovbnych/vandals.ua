@@ -322,6 +322,71 @@ dialog label.l{font-size:13px;color:var(--muted)}
  [data-r]{transform:none!important;opacity:1!important}
  .logo-intro{display:none!important}
 }
+
+/* V3 ROBOT COMPANION, PHYSICS HEARTS, WARDROBE & X_X REVIVAL */
+.bot-companion{position:fixed;left:0;top:0;width:96px;height:96px;z-index:340;pointer-events:none;will-change:transform;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+.bot-companion.dead{filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) grayscale(.25)}
+.bot-companion .bc-speech{position:absolute;bottom:102%;left:50%;transform:translateX(-50%) translateY(6px);background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid var(--accent);color:var(--text);padding:6px 11px;border-radius:12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.bot-companion .bc-speech.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.bc-svg{width:96px;height:96px;overflow:visible}
+.bc-eyes-normal{opacity:1}.bc-eyes-dead{opacity:0}
+.bot-companion.dead .bc-eyes-normal{opacity:0}
+.bot-companion.dead .bc-eyes-dead{opacity:1}
+.bc-acc-hat,.bc-acc-mustache,.bc-acc-hair,.bc-acc-glasses,.bc-acc-outfit,.bc-acc-scarf{display:none}
+.bot-companion[data-hat="cowboy"] .bc-acc-hat-cowboy,
+.bot-companion[data-hat="crown"] .bc-acc-hat-crown,
+.bot-companion[data-hat="cap"] .bc-acc-hat-cap{display:block}
+.bot-companion[data-mustache="handlebar"] .bc-acc-mustache-handlebar,
+.bot-companion[data-mustache="gentleman"] .bc-acc-mustache-gentleman{display:block}
+.bot-companion[data-hair="spiky"] .bc-acc-hair-spiky,
+.bot-companion[data-hair="bob"] .bc-acc-hair-bob{display:block}
+.bot-companion[data-glasses="cyber"] .bc-acc-glasses-cyber,
+.bot-companion[data-glasses="round"] .bc-acc-glasses-round{display:block}
+.bot-companion[data-outfit="hoodie"] .bc-acc-outfit-hoodie,
+.bot-companion[data-outfit="suit"] .bc-acc-outfit-suit{display:block}
+.bot-companion[data-accessory="scarf"] .bc-acc-scarf{display:block}
+
+#physCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:350}
+
+/* WARDROBE SECTION ("ГАРДЕРОБНА") */
+.wardrobe-sec{padding:clamp(36px,5vw,76px) 0}
+.wardrobe-stage{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,44px);flex-wrap:wrap;padding:clamp(28px,4vw,48px);border-radius:calc(var(--radius)*1.3);background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.wardrobe-sign{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:14px;border:1px solid var(--accent);background:var(--surface-2);box-shadow:0 12px 30px rgba(var(--acc-rgb),.14);font-weight:700;letter-spacing:.14em;font-size:clamp(14px,1.5vw,18px);color:var(--text);transform:rotate(-2deg);transition:transform .35s var(--ease)}
+.wardrobe-stage:hover .wardrobe-sign{transform:rotate(0deg) scale(1.03)}
+.wardrobe-sign i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+
+.cabinet-btn{position:relative;width:184px;height:212px;border:0;background:transparent;cursor:pointer;padding:0;perspective:900px;display:grid;place-items:center}
+.cabinet-box{position:relative;width:168px;height:198px;border-radius:18px;background:var(--surface-2);border:2px solid var(--line);box-shadow:0 22px 48px rgba(0,0,0,.35);overflow:hidden;transition:border-color .35s,box-shadow .35s}
+.cabinet-btn:hover .cabinet-box,.cabinet-btn:focus-visible .cabinet-box{border-color:var(--accent);box-shadow:0 24px 60px rgba(var(--acc-rgb),.25)}
+.cabinet-interior{position:absolute;inset:8px;border-radius:12px;background:radial-gradient(circle at 50% 25%,rgba(var(--acc-rgb),.28),rgba(12,10,18,.88));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center}
+.cabinet-interior small{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.cabinet-door{position:absolute;top:0;bottom:0;width:50%;background:color-mix(in srgb,var(--surface) 92%,var(--accent) 8%);border:1px solid var(--line);z-index:2;transition:transform .65s cubic-bezier(.22,1,.36,1);display:grid;place-items:center}
+.cabinet-door.left{left:0;transform-origin:left center;border-radius:16px 0 0 16px}
+.cabinet-door.right{right:0;transform-origin:right center;border-radius:0 16px 16px 0}
+.cabinet-door::after{content:"";position:absolute;top:50%;width:6px;height:26px;border-radius:999px;background:var(--accent);transform:translateY(-50%)}
+.cabinet-door.left::after{right:8px}
+.cabinet-door.right::after{left:8px}
+.cabinet-btn:hover .cabinet-door.left,.cabinet-btn:focus-visible .cabinet-door.left{transform:rotateY(-112deg)}
+.cabinet-btn:hover .cabinet-door.right,.cabinet-btn:focus-visible .cabinet-door.right{transform:rotateY(112deg)}
+
+.wardrobe-copy{max-width:42ch}
+.wardrobe-copy p{color:var(--muted);margin-top:10px;font-size:15px}
+.wardrobe-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* WARDROBE POP-UP MODAL */
+dialog.wd-dlg{margin:auto;width:min(680px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px)}
+dialog.wd-dlg::backdrop{background:rgba(5,3,10,.72);backdrop-filter:blur(8px)}
+dialog.wd-dlg[open]{animation:pop .4s var(--ease)}
+.wd-grid{display:grid;grid-template-columns:210px 1fr;gap:24px;margin-top:18px;align-items:start}
+@media(max-width:620px){.wd-grid{grid-template-columns:1fr}}
+.wd-preview{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;place-items:center;min-height:220px;position:relative}
+.wd-groups{display:grid;gap:14px}
+.wd-group b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.wd-opts{display:flex;flex-wrap:wrap;gap:8px}
+.wd-opt{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:13px;transition:.25s var(--ease)}
+.wd-opt:hover{border-color:var(--accent)}
+.wd-opt.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -421,6 +486,38 @@ dialog label.l{font-size:13px;color:var(--muted)}
  <h2 data-i18n="feat_title">Чому варто обирати нас?</h2>
  <div class="grid g3" id="featGrid"></div>
 </div></section>
+
+
+<!-- WARDROBE SECTION ("ГАРДЕРОБНА") -->
+<section class="wardrobe-sec" id="wardrobe">
+ <div class="wrap">
+  <div class="wardrobe-stage" data-r>
+   <div class="wardrobe-sign"><i></i><span>ГАРДЕРОБНА</span></div>
+   <button class="cabinet-btn" type="button" id="openWardrobeBtn" aria-label="Відкрити гардеробну робота">
+    <span class="cabinet-box">
+     <span class="cabinet-door left"></span>
+     <span class="cabinet-door right"></span>
+     <span class="cabinet-interior">
+      <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+       <rect x="14" y="16" width="36" height="28" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.4"/>
+       <circle cx="26" cy="30" r="3" fill="var(--accent)"/>
+       <circle cx="38" cy="30" r="3" fill="var(--accent)"/>
+      </svg>
+      <small>Натисни, щоб перевдягнути</small>
+     </span>
+    </span>
+   </button>
+   <div class="wardrobe-copy">
+    <h3>Образ робота зберігається назавжди</h3>
+    <p>Наведи на шафу, щоб дверцята відчинились, та натисни — відкриється меню з капелюхами, вусами, зачісками, окулярами й одягом. Вибір автоматично зберігається у браузері.</p>
+    <div class="wardrobe-actions">
+     <button class="btn primary sm" type="button" id="openWardrobeBtn2">Відкрити гардеробну</button>
+     <button class="btn sm" type="button" id="resetWardrobeBtn">Скинути стиль</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
 <!-- INLINE SVG ROBOT DIVIDER -->
 <div class="robot-divider" aria-hidden="true">
@@ -526,6 +623,87 @@ dialog label.l{font-size:13px;color:var(--muted)}
     </svg>
   </div>
 </aside>
+
+
+<canvas id="physCanvas" aria-hidden="true"></canvas>
+
+<!-- AUTONOMOUS CHASING / FLEEING / TELEPORTING / X_X ROBOT COMPANION -->
+<div class="bot-companion" id="botCompanion" data-hat="none" data-mustache="none" data-hair="none" data-glasses="none" data-outfit="none" data-accessory="none" aria-hidden="true">
+ <div class="bc-speech" id="bcSpeech"></div>
+ <svg viewBox="0 0 120 120" class="bc-svg" id="bcSvg">
+  <!-- Antenna -->
+  <line x1="60" y1="26" x2="60" y2="11" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle class="bot-ant" cx="60" cy="8" r="4.2" fill="var(--accent)"/>
+  <!-- Hair options -->
+  <g class="bc-acc-hair bc-acc-hair-spiky" fill="var(--accent)">
+   <polygon points="34,30 42,14 50,29"/><polygon points="52,28 60,10 68,28"/><polygon points="70,29 78,14 86,30"/>
+  </g>
+  <g class="bc-acc-hair bc-acc-hair-bob" fill="var(--accent)" opacity=".88">
+   <path d="M26 42 Q60 12 94 42 L94 68 L84 68 L84 44 Q60 26 36 44 L36 68 L26 68 Z"/>
+  </g>
+  <!-- Body / Outfit -->
+  <rect x="38" y="72" width="44" height="28" rx="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+  <g class="bc-acc-outfit bc-acc-outfit-hoodie">
+   <rect x="36" y="71" width="48" height="30" rx="12" fill="var(--accent)" opacity=".85"/>
+   <circle cx="60" cy="87" r="6" fill="none" stroke="var(--accent-ink)" stroke-width="2"/>
+  </g>
+  <g class="bc-acc-outfit bc-acc-outfit-suit">
+   <rect x="37" y="71" width="46" height="30" rx="10" fill="#1e1b2e" stroke="var(--accent)" stroke-width="2"/>
+   <polygon points="60,74 65,86 60,98 55,86" fill="var(--accent)"/>
+  </g>
+  <!-- Scarf -->
+  <path class="bc-acc-scarf" d="M36 72 Q60 82 84 72 L86 82 Q60 92 34 82 Z" fill="var(--accent)"/>
+  <!-- Head -->
+  <rect x="28" y="26" width="64" height="48" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.6"/>
+  <!-- Normal eyes -->
+  <g class="bc-eyes-normal">
+   <circle class="bc-eye" cx="47" cy="49" r="4.5" fill="var(--accent)"/>
+   <circle class="bc-eye" cx="73" cy="49" r="4.5" fill="var(--accent)"/>
+  </g>
+  <!-- Dead X_X eyes -->
+  <g class="bc-eyes-dead" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round">
+   <path d="M42 44 L52 54 M52 44 L42 54"/>
+   <path d="M68 44 L78 54 M78 44 L68 54"/>
+  </g>
+  <!-- Glasses -->
+  <g class="bc-acc-glasses bc-acc-glasses-cyber" stroke="var(--accent)" stroke-width="2.4" fill="rgba(var(--acc-rgb),.18)">
+   <rect x="34" y="42" width="22" height="14" rx="4"/><rect x="64" y="42" width="22" height="14" rx="4"/><line x1="56" y1="49" x2="64" y2="49"/>
+  </g>
+  <g class="bc-acc-glasses bc-acc-glasses-round" stroke="var(--text)" stroke-width="2.2" fill="none">
+   <circle cx="47" cy="49" r="9"/><circle cx="73" cy="49" r="9"/><line x1="56" y1="49" x2="64" y2="49"/>
+  </g>
+  <!-- Mustaches -->
+  <path class="bc-acc-mustache bc-acc-mustache-handlebar" d="M44 63 Q52 57 60 63 Q68 57 76 63 Q72 69 65 65 Q60 62 55 65 Q48 69 44 63 Z" fill="var(--text)"/>
+  <path class="bc-acc-mustache bc-acc-mustache-gentleman" d="M48 63 Q60 58 72 63 Q60 67 48 63 Z" fill="var(--text)"/>
+  <!-- Hats -->
+  <g class="bc-acc-hat bc-acc-hat-cowboy" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5">
+   <ellipse cx="60" cy="29" rx="38" ry="6"/><path d="M38 28 Q42 10 60 12 Q78 10 82 28 Z"/>
+  </g>
+  <g class="bc-acc-hat bc-acc-hat-crown" fill="#ffd166" stroke="var(--bg)" stroke-width="1.2">
+   <polygon points="34,29 38,12 50,23 60,9 70,23 82,12 86,29"/>
+  </g>
+  <g class="bc-acc-hat bc-acc-hat-cap" fill="var(--accent)">
+   <path d="M34 29 Q60 11 86 29 Z"/><rect x="52" y="24" width="44" height="5" rx="2.5"/>
+  </g>
+  <!-- Held heart -->
+  <path class="bc-heart" d="M60 114 C60 114, 51 107, 51 101 C51 97, 55 95, 58 98 L60 101 L62 98 C65 95, 69 97, 69 101 C69 107, 60 114, 60 114 Z" fill="#ff5c8a"/>
+ </svg>
+</div>
+
+<!-- WARDROBE POP-UP MODAL -->
+<dialog class="wd-dlg" id="wardrobeDlg" aria-label="Гардеробна робота">
+ <button class="xbtn" type="button" data-close>✕</button>
+ <h3 style="font-size:24px">ГАРДЕРОБНА</h3>
+ <p style="color:var(--muted);font-size:14px;margin-top:4px">Обери стиль робота — він збережеться назавжди для цього браузера.</p>
+ <div class="wd-grid">
+  <div class="wd-preview" id="wdPreview"></div>
+  <div class="wd-groups" id="wdGroups"></div>
+ </div>
+ <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+  <button class="btn sm" type="button" id="wdResetInner">Скинути</button>
+  <button class="btn primary sm" type="button" data-close>Зберегти й закрити</button>
+ </div>
+</dialog>
 
 <!-- FULLSCREEN CALCULATOR MODAL -->
 <dialog id="kc" aria-label="Калькулятор послуг">
@@ -1140,6 +1318,170 @@ document.addEventListener("pointermove", e => {
 }, { passive: true });
 
 applyLanguage(lang);
-</script>
-</body>
-</html>
+
+/* V3: AUTONOMOUS ROBOT COMPANION, PHYSICS HEARTS, WARDROBE & X_X REVIVAL */
+(() => {
+  if (reduce) return;
+  const STORAGE_KEY = "vandals_robot_style_v1";
+  const DEFAULT_STYLE = { hat: "none", mustache: "none", hair: "none", glasses: "none", outfit: "none", accessory: "none" };
+  const OPTIONS = {
+    hat: [
+      ["none", "Без капелюха"],
+      ["cowboy", "Ковбойський"],
+      ["crown", "Корона"],
+      ["cap", "Кепка"]
+    ],
+    mustache: [
+      ["none", "Без вусів"],
+      ["handlebar", "Закручені"],
+      ["gentleman", "Джентльмен"]
+    ],
+    hair: [
+      ["none", "Без зачіски"],
+      ["spiky", "Їжачок"],
+      ["bob", "Каре"]
+    ],
+    glasses: [
+      ["none", "Без окулярів"],
+      ["cyber", "Кібер"],
+      ["round", "Круглі"]
+    ],
+    outfit: [
+      ["none", "Базовий"],
+      ["hoodie", "Худі"],
+      ["suit", "Костюм"]
+    ],
+    accessory: [
+      ["none", "Без шарфа"],
+      ["scarf", "Шарф"]
+    ]
+  };
+  const LABELS = {
+    hat: "Капелюхи", mustache: "Вуса", hair: "Зачіски",
+    glasses: "Окуляри", outfit: "Одяг", accessory: "Аксесуари"
+  };
+
+  let savedStyle = { ...DEFAULT_STYLE };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) savedStyle = { ...DEFAULT_STYLE, ...JSON.parse(raw) };
+  } catch (e) {}
+
+  const bot = $("#botCompanion");
+  const speech = $("#bcSpeech");
+  const svgEl = $("#bcSvg");
+  const wdDlg = $("#wardrobeDlg");
+  const wdPreview = $("#wdPreview");
+  const wdGroups = $("#wdGroups");
+
+  function applyStyleToBot(style, persist = true) {
+    Object.entries(DEFAULT_STYLE).forEach(([k, def]) => {
+      bot.dataset[k] = style[k] || def;
+    });
+    if (persist) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(style)); } catch (e) {}
+    }
+    renderWardrobePreview();
+  }
+
+  function renderWardrobeUI() {
+    wdGroups.innerHTML = Object.entries(OPTIONS).map(([cat, items]) => `
+      <div class="wd-group">
+        <b>${LABELS[cat]}</b>
+        <div class="wd-opts">
+          ${items.map(([val, name]) => `
+            <button type="button" class="wd-opt ${savedStyle[cat] === val ? "on" : ""}" data-wd-cat="${cat}" data-wd-val="${val}">${name}</button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    renderWardrobePreview();
+  }
+
+  function renderWardrobePreview() {
+    if (!wdPreview || !svgEl) return;
+    const clone = svgEl.cloneNode(true);
+    clone.style.width = "150px";
+    clone.style.height = "150px";
+    const tempWrap = document.createElement("div");
+    tempWrap.className = "bot-companion";
+    Object.entries(DEFAULT_STYLE).forEach(([k, def]) => {
+      tempWrap.dataset[k] = savedStyle[k] || def;
+    });
+    tempWrap.style.position = "static";
+    tempWrap.style.pointerEvents = "auto";
+    tempWrap.appendChild(clone);
+    wdPreview.innerHTML = "";
+    wdPreview.appendChild(tempWrap);
+  }
+
+  function openWardrobe() {
+    renderWardrobeUI();
+    wdDlg.showModal();
+  }
+
+  $("#openWardrobeBtn")?.addEventListener("click", openWardrobe);
+  $("#openWardrobeBtn2")?.addEventListener("click", openWardrobe);
+  const resetStyle = () => {
+    savedStyle = { ...DEFAULT_STYLE };
+    applyStyleToBot(savedStyle, true);
+    renderWardrobeUI();
+    toast("Стиль робота скинуто");
+  };
+  $("#resetWardrobeBtn")?.addEventListener("click", resetStyle);
+  $("#wdResetInner")?.addEventListener("click", resetStyle);
+
+  wdGroups?.addEventListener("click", e => {
+    const btn = e.target.closest(".wd-opt");
+    if (!btn) return;
+    const { wdCat, wdVal } = btn.dataset;
+    savedStyle[wdCat] = wdVal;
+    applyStyleToBot(savedStyle, true);
+    renderWardrobeUI();
+  });
+
+  applyStyleToBot(savedStyle, false);
+
+  // Physics bouncing hearts canvas
+  const pCanvas = $("#physCanvas");
+  const pCtx = pCanvas?.getContext("2d");
+  const hearts = [];
+  function resizeCanvas() {
+    if (!pCanvas) return;
+    pCanvas.width = innerWidth;
+    pCanvas.height = innerHeight;
+  }
+  resizeCanvas();
+  addEventListener("resize", resizeCanvas);
+
+  function spawnPhysicsHeart(x, y) {
+    hearts.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 7,
+      vy: -5.5 - Math.random() * 3.5,
+      size: 16 + Math.random() * 6,
+      rot: (Math.random() - 0.5) * 0.6,
+      vr: (Math.random() - 0.5) * 0.14,
+      bounces: 0,
+      alpha: 1,
+      life: 0
+    });
+  }
+
+  function drawHeart(ctx, x, y, s, rot, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = "#ff5c8a";
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(-s * 0.65, -s * 0.2, -s * 0.65, -s * 0.85, 0, -s * 0.35);
+    ctx.bezierCurveTo(s * 0.65, -s * 0.85, s * 0.65, -s * 0.2, 0, s * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Robot state machine
+  let x = innerWidth * 0.78, y = innerHeight * 0.72, vx = 0, vy = 0;
+  let pointerX = innerWid
