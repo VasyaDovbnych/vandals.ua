@@ -143,81 +143,21 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .ico svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .card:hover .ico{transform:translateY(-5px) rotate(-8deg) scale(1.06);background:var(--accent);color:var(--accent-ink)}
 
-/* INLINE ROBOT DIVIDER */
-.robot-divider{display:grid;place-items:center;padding:clamp(24px,4vw,48px) 0;overflow:visible}
-.bot-svg{width:124px;height:124px;overflow:visible;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.bot-svg:hover{transform:scale(1.08)}
-.bot-svg .bot-heart{transform-origin:60px 84px;transform:scale(0.15);opacity:0;transition:opacity .45s var(--ease),transform .6s cubic-bezier(.34,1.56,.64,1)}
+/* STATIC ROBOT STATION BETWEEN BLOCKS */
+.bot-station{padding:clamp(24px,4vw,64px) 0}
+.bot-stage{display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,4vw,48px);flex-wrap:wrap;padding:clamp(28px,4.5vw,48px);border:1px solid var(--line);border-radius:calc(var(--radius)*1.3);background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 94%,transparent),var(--surface-2))}
+.bot-left{display:flex;align-items:center;gap:clamp(18px,3vw,32px);flex-wrap:wrap;max-width:68ch}
+.bot-svg{width:128px;height:128px;flex:none;overflow:visible}
+.bot-svg .bot-heart{transform-origin:60px 84px;transform:scale(.2);opacity:0;transition:opacity .45s var(--ease),transform .6s cubic-bezier(.34,1.56,.64,1)}
 .bot-svg.active .bot-heart{opacity:1;transform:scale(1)}
-.bot-svg .arm-l,.bot-svg .arm-r{transition:transform .6s var(--ease)}
-.bot-svg.active .arm-l{transform:translate(2px,-2px)}
-.bot-svg.active .arm-r{transform:translate(-2px,-2px)}
-.bot-svg.active .bot-eye{animation:botBlink 3s infinite;transform-origin:center 48px}
+.bot-svg .bot-eye{animation:botBlink 3.4s infinite;transform-origin:center 48px}
 @keyframes botBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
 .bot-svg .bot-ant{animation:pulse 2.2s infinite}
-
-/* WARDROBE CABINET BETWEEN SECTIONS */
-.wardrobe-section{padding:clamp(24px,3.5vw,56px) 0}
-.wardrobe-stage{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.5vw,44px);flex-wrap:wrap;padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:calc(var(--radius)*1.25);background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),var(--surface-2))}
-.wardrobe-sign{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--surface);box-shadow:0 10px 28px rgba(0,0,0,.22);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.wardrobe-sign::before{content:"✦";font-size:11px}
-.closet-btn{position:relative;width:196px;height:164px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;display:grid;place-items:center}
-.closet-box{position:relative;width:100%;height:100%;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--bg);box-shadow:inset 0 0 32px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.28);overflow:visible;display:grid;place-items:center}
-.closet-preview{width:104px;height:104px;transform:scale(.88);opacity:.7;transition:transform .45s var(--ease),opacity .35s}
-.closet-btn:hover .closet-preview,.closet-btn:focus-visible .closet-preview{transform:scale(1);opacity:1}
-.closet-door{position:absolute;top:4px;bottom:4px;width:calc(50% - 5px);border-radius:13px;background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--line);transition:transform .62s cubic-bezier(.22,1,.36,1),box-shadow .4s;display:flex;align-items:center;z-index:2}
-.closet-door.left{left:4px;transform-origin:left center;justify-content:flex-end;padding-right:10px}
-.closet-door.right{right:4px;transform-origin:right center;justify-content:flex-start;padding-left:10px}
-.closet-door::after{content:"";width:5px;height:28px;border-radius:999px;background:var(--accent);opacity:.85}
-.closet-btn:hover .closet-door.left,.closet-btn:focus-visible .closet-door.left{transform:rotateY(-118deg);box-shadow:12px 0 28px rgba(0,0,0,.35)}
-.closet-btn:hover .closet-door.right,.closet-btn:focus-visible .closet-door.right{transform:rotateY(118deg);box-shadow:-12px 0 28px rgba(0,0,0,.35)}
-.wardrobe-copy{max-width:44ch;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.wardrobe-copy p{color:var(--muted);font-size:15px}
-
-/* LIVING ROAMING ROBOT */
-.roam-bot{position:fixed;left:0;top:0;width:104px;height:108px;z-index:335;pointer-events:auto;user-select:none;-webkit-user-select:none;will-change:transform;transform:translate3d(24px,24px,0);cursor:grab}
-.roam-bot.fleeing{transition:filter .2s;filter:drop-shadow(0 0 14px rgba(var(--acc-rgb),.55))}
-.roam-bot.dead{cursor:pointer}
-.roam-bot.teleporting{animation:botWarp .42s var(--ease) both}
-@keyframes botWarp{
-  0%{opacity:1;transform:var(--bot-t) scale(1)}
-  45%{opacity:0;transform:var(--bot-t) scale(.2) rotate(25deg)}
-  55%{opacity:0;transform:var(--bot-t) scale(.2) rotate(-25deg)}
-  100%{opacity:1;transform:var(--bot-t) scale(1)}
-}
-.roam-bubble{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) translateY(6px);min-width:max-content;max-width:210px;padding:7px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid var(--accent);font-size:12px;line-height:1.25;white-space:normal;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.roam-bubble.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.roam-bot svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.36))}
-
-/* PHYSICS HEART LAYER */
-#heartPhysicsLayer{position:fixed;inset:0;pointer-events:none;z-index:330;overflow:hidden}
-.phys-heart{position:fixed;left:0;top:0;font-size:24px;color:var(--accent);filter:drop-shadow(0 6px 14px rgba(var(--acc-rgb),.45));will-change:transform,opacity;user-select:none}
-
-/* INTERACTIVE CORNER PEEKING ROBOT (EASTER EGG) */
-.peek-bot{position:fixed;right:20px;bottom:0;z-index:320;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;transform:translateY(115%);transition:transform .65s cubic-bezier(.34,1.4,.64,1);user-select:none;-webkit-user-select:none}
-.peek-bot.show{transform:translateY(6px);pointer-events:auto}
-.peek-bot.grabbed{transition:none;cursor:grabbing}
-.peek-bubble{position:relative;max-width:240px;margin-bottom:8px;margin-right:6px;padding:11px 16px;border-radius:18px 18px 4px 18px;background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--accent);box-shadow:0 14px 36px rgba(0,0,0,.35);font-size:13.5px;line-height:1.35;color:var(--text);opacity:0;transform:translateY(10px) scale(.92);transform-origin:bottom right;transition:opacity .35s var(--ease),transform .4s cubic-bezier(.34,1.56,.64,1);cursor:pointer}
-.peek-bubble.on{opacity:1;transform:none}
-.peek-bubble:hover{background:var(--sel)}
-.peek-char{width:88px;height:78px;cursor:grab;position:relative;filter:drop-shadow(0 -6px 18px rgba(var(--acc-rgb),.22))}
-.peek-char:active{cursor:grabbing}
-.peek-char .pk-arms{opacity:0;transition:opacity .25s}
-.peek-bot.grabbed .peek-char .pk-arms{opacity:1}
-.peek-heart-fx{position:absolute;top:-12px;left:50%;transform:translate(-50%,0) scale(0);font-size:20px;color:var(--accent);pointer-events:none;opacity:0}
-.peek-heart-fx.pop{animation:heartFloat 1.1s var(--ease) forwards}
-@keyframes heartFloat{
-  0%{opacity:0;transform:translate(-50%,6px) scale(.4)}
-  25%{opacity:1;transform:translate(-50%,-18px) scale(1.25)}
-  100%{opacity:0;transform:translate(-50%,-56px) scale(.9)}
-}
-
-/* floating hearts on click */
-.egg-heart{position:fixed;pointer-events:none;z-index:999;font-size:18px;color:var(--accent);animation:eggUp .95s var(--ease) forwards}
-@keyframes eggUp{
-  0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
-  100%{opacity:0;transform:translate(-50%,-120px) scale(1.3)}
-}
+.bot-copy h3{font-size:clamp(22px,2.5vw,32px);margin-bottom:8px}
+.bot-copy p{color:var(--muted);font-size:15px;max-width:48ch}
+.bot-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;transition:.25s var(--ease)}
+.chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
 
 /* calc cta banner */
 .calc-cta{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--radius)*1.4);padding:clamp(36px,6vw,76px) clamp(22px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;transition:border-color .35s,box-shadow .35s}
@@ -260,13 +200,14 @@ footer a{transition:color .25s}footer a:hover{color:var(--accent)}
 .fld:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
 .copy{color:var(--muted);font-size:13px;margin-top:36px}
 
-/* BRIEF, INFO & WARDROBE DIALOGS */
-dialog.std-dlg{margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px)}
-dialog.std-dlg.wardrobe-dlg{width:min(740px,calc(100% - 24px))}
-dialog.std-dlg::backdrop{background:rgba(5,3,10,.7);backdrop-filter:blur(6px)}
-dialog.std-dlg[open]{animation:pop .45s var(--ease)}
+/* BRIEF, INFO & CHAT POP-UP DIALOGS */
+dialog.std-dlg{margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);position:relative}
+dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));display:flex;flex-direction:column;padding:0;overflow:hidden}
+dialog.std-dlg:not([open]){display:none}
+dialog.std-dlg::backdrop{background:rgba(5,3,10,.72);backdrop-filter:blur(7px)}
+dialog.std-dlg[open]{animation:pop .4s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
-.xbtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:16px;transition:.3s var(--ease)}
+.xbtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:16px;transition:.3s var(--ease);z-index:2}
 .xbtn:hover{background:var(--accent);color:var(--accent-ink);transform:rotate(90deg)}
 dialog form{display:grid;gap:12px;margin-top:18px}
 dialog label.l{font-size:13px;color:var(--muted)}
@@ -274,17 +215,21 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 20px;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:600;max-width:90vw;text-align:center}
 .toast.show{opacity:1;translate:-50% 0}
 
-/* Wardrobe POP-UP grid */
-.w-layout{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:18px;align-items:start}
-@media(max-width:640px){.w-layout{grid-template-columns:1fr}}
-.w-stage{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;place-items:center;min-height:220px}
-.w-stage svg{width:152px;height:152px;overflow:visible}
-.w-groups{display:grid;gap:14px}
-.w-group h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.w-opts{display:flex;flex-wrap:wrap;gap:8px}
-.w-opt{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:13.5px;cursor:pointer;transition:.25s var(--ease)}
-.w-opt:hover{border-color:var(--accent)}
-.w-opt.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+/* CHAT POP-UP STYLES */
+.chat-head{display:flex;align-items:center;gap:14px;padding:18px 64px 18px 22px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.chat-avatar{width:46px;height:46px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.chat-avatar svg{width:38px;height:38px;overflow:visible}
+.chat-meta b{display:block;font-size:16px}
+.chat-meta small{color:var(--accent);font-size:12.5px}
+.chat-log{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:min(52dvh,430px)}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+.msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;font-weight:500}
+.chat-presets{display:flex;flex-wrap:wrap;gap:7px;padding:10px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent)}
+.preset-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer;transition:.22s var(--ease)}
+.preset-btn:hover{border-color:var(--accent);background:var(--sel)}
+.chat-form{display:flex;gap:8px;padding:14px 20px 18px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-form .fld{padding:11px 15px;font-size:15px}
 
 /* FULLSCREEN CALCULATOR MODAL */
 #kc{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(0px,2vw,24px);border:0;background:rgba(10,8,16,.68);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--text)}
@@ -403,7 +348,6 @@ dialog label.l{font-size:13px;color:var(--muted)}
 
 <div class="sp" id="sp"></div>
 <div class="scrim" id="scrim"></div>
-<div id="heartPhysicsLayer" aria-hidden="true"></div>
 
 <header id="hdr">
  <div class="wrap bar">
@@ -412,7 +356,7 @@ dialog label.l{font-size:13px;color:var(--muted)}
    <ul>
     <li><a href="#services" data-i18n="nav_services">Послуги</a></li>
     <li><a href="#features" data-i18n="nav_why">Чому ми?</a></li>
-    <li><a href="#wardrobe" data-i18n="wardrobe_nav">Гардеробна</a></li>
+    <li><a href="#assistant" data-i18n="bot_nav">Консультант</a></li>
     <li><a href="#calc" data-i18n="nav_calc">Калькулятор</a></li>
     <li><a href="#testimonials" data-i18n="nav_reviews">Відгуки</a></li>
     <li><a href="#faqs" data-i18n="nav_faq">FAQ</a></li>
@@ -474,30 +418,29 @@ dialog label.l{font-size:13px;color:var(--muted)}
  <div class="grid g3" id="featGrid"></div>
 </div></section>
 
-<!-- INLINE SVG ROBOT DIVIDER -->
-<div class="robot-divider" aria-hidden="true">
- <svg viewBox="0 0 120 120" class="bot-svg" id="botSvg" title="Клікни мене!"></svg>
-</div>
-
-<!-- WARDROBE CABINET BETWEEN BLOCKS -->
-<div class="wardrobe-section" id="wardrobe">
+<!-- STATIC ROBOT STATION BETWEEN BLOCKS -->
+<div class="bot-station" id="assistant">
  <div class="wrap">
-  <div class="wardrobe-stage" data-r>
-   <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-    <div class="wardrobe-sign">ГАРДЕРОБНА</div>
-    <button class="closet-btn" id="wardrobeTrigger" type="button" aria-label="Відкрити гардеробну робота">
-     <div class="closet-box">
-      <div class="closet-preview" id="closetPreview"></div>
-      <div class="closet-door left" aria-hidden="true"></div>
-      <div class="closet-door right" aria-hidden="true"></div>
-     </div>
-    </button>
+  <div class="bot-stage" data-r>
+   <div class="bot-left">
+    <svg viewBox="0 0 120 120" class="bot-svg active" id="botSvg" aria-hidden="true">
+     <line x1="60" y1="28" x2="60" y2="14" stroke="var(--accent)" stroke-width="2"/>
+     <circle class="bot-ant" cx="60" cy="11" r="3.5" fill="var(--accent)"/>
+     <rect x="30" y="28" width="60" height="44" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+     <circle class="bot-eye" cx="48" cy="48" r="4.2" fill="var(--accent)"/>
+     <circle class="bot-eye" cx="72" cy="48" r="4.2" fill="var(--accent)"/>
+     <path class="arm-l" d="M30 60 C18 66, 20 84, 52 84" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+     <path class="arm-r" d="M90 60 C102 66, 100 84, 68 84" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+     <path class="bot-heart" d="M60 96 C60 96, 48 86, 48 78 C48 73, 53 70, 57 73 L60 77 L63 73 C67 70, 72 73, 72 78 C72 86, 60 96, 60 96 Z" fill="#ff5d8f"/>
+    </svg>
+    <div class="bot-copy">
+     <div class="eyebrow" style="margin-bottom:8px" data-i18n="bot_eyebrow">AI-гід по сайту</div>
+     <h3 data-i18n="bot_title">Є питання щодо послуг, пакетів чи цін?</h3>
+     <p data-i18n="bot_sub">Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та підказати наступний крок.</p>
+     <div class="bot-quick" id="stationPresets"></div>
+    </div>
    </div>
-   <div class="wardrobe-copy">
-    <h3 data-i18n="wardrobe_title">Переодягніть нашого робота</h3>
-    <p data-i18n="wardrobe_sub">Наведіть на шафу, щоб зазирнути всередину, та натисніть, щоб відкрити меню персоналізації. Обраний образ зберігається назавжди.</p>
-    <button class="btn sm" type="button" id="wardrobeOpenBtn" data-i18n="wardrobe_open">Відкрити меню стилю →</button>
-   </div>
+   <button class="btn primary big" type="button" id="openChatBtn" data-i18n="bot_cta">Почати розмову</button>
   </div>
  </div>
 </div>
@@ -556,7 +499,7 @@ dialog label.l{font-size:13px;color:var(--muted)}
   <div><h5 data-i18n="foot_menu">Меню</h5><ul>
    <li><a href="#services" data-i18n="nav_services">Послуги</a></li>
    <li><a href="#features" data-i18n="nav_why">Чому ми?</a></li>
-   <li><a href="#wardrobe" data-i18n="wardrobe_nav">Гардеробна</a></li>
+   <li><a href="#assistant" data-i18n="bot_nav">Консультант</a></li>
    <li><a href="#calc" data-i18n="nav_calc">Калькулятор</a></li>
    <li><a href="#faqs" data-i18n="nav_faq">FAQ</a></li>
   </ul></div>
@@ -568,49 +511,30 @@ dialog label.l{font-size:13px;color:var(--muted)}
  <p class="copy" data-i18n="foot_copy">© 2026 Vandals. Усі права захищено.</p>
 </div></footer>
 
-<!-- LIVING ROAMING ROBOT -->
-<div class="roam-bot" id="roamBot" aria-label="Живий робот Vandals">
- <div class="roam-bubble" id="roamBubble"></div>
- <svg viewBox="0 0 120 120" id="roamBotSvg"></svg>
-</div>
-
-<!-- INTERACTIVE PEEKING CORNER ROBOT (EASTER EGG) -->
-<aside class="peek-bot" id="peekBot" aria-label="Помічник Vandals">
-  <div class="peek-bubble" id="peekBubble" role="button" tabindex="0"></div>
-  <div class="peek-char" id="peekChar" title="Потягни мене!">
-    <span class="peek-heart-fx" id="peekHeart">❤</span>
-    <svg viewBox="0 0 100 90" width="88" height="78">
-      <g class="pk-arms" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" fill="none">
-        <path d="M 18 52 C 6 54, 4 74, 16 80"/>
-        <path d="M 82 52 C 94 54, 96 74, 84 80"/>
-      </g>
-      <line x1="50" y1="26" x2="50" y2="12" stroke="var(--accent)" stroke-width="2.4"/>
-      <circle class="bot-ant" cx="50" cy="9" r="4" fill="var(--accent)"/>
-      <rect x="18" y="26" width="64" height="48" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>
-      <circle class="pk-eye" cx="38" cy="48" r="4.5" fill="var(--accent)"/>
-      <circle class="pk-eye" cx="62" cy="48" r="4.5" fill="var(--accent)"/>
-      <circle cx="29" cy="56" r="3" fill="var(--accent)" opacity="0.28"/>
-      <circle cx="71" cy="56" r="3" fill="var(--accent)" opacity="0.28"/>
-    </svg>
-  </div>
-</aside>
-
-<!-- WARDROBE POP-UP DIALOG -->
-<dialog class="std-dlg wardrobe-dlg" id="wardrobeDlg" aria-label="Гардеробна робота">
+<!-- CHAT POP-UP DIALOG -->
+<dialog class="std-dlg chat-dlg" id="chatDlg" aria-label="Розмова з роботом Vandals">
  <button class="xbtn" type="button" data-close>✕</button>
- <h3 style="font-size:24px;padding-right:42px">ГАРДЕРОБНА — персоналізація робота</h3>
- <p style="color:var(--muted);font-size:14px;margin-top:4px">Обирайте елементи образу — робот одразу зміниться на сайті та запам'ятає вибір.</p>
- <div class="w-layout">
-  <div class="w-stage"><svg viewBox="0 0 120 120" id="wardrobePreviewSvg"></svg></div>
-  <div class="w-groups" id="wardrobeControls"></div>
- </div>
- <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px">
-  <button class="btn sm" type="button" id="wardrobeRandom">Випадковий образ</button>
-  <div style="display:flex;gap:8px">
-   <button class="btn sm" type="button" id="wardrobeReset">Скинути</button>
-   <button class="btn primary sm" type="button" data-close>Готово</button>
+ <div class="chat-head">
+  <div class="chat-avatar" aria-hidden="true">
+   <svg viewBox="0 0 120 120">
+    <line x1="60" y1="28" x2="60" y2="14" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="60" cy="11" r="4.5" fill="var(--accent)"/>
+    <rect x="30" y="28" width="60" height="44" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+    <circle cx="48" cy="48" r="5" fill="var(--accent)"/>
+    <circle cx="72" cy="48" r="5" fill="var(--accent)"/>
+   </svg>
+  </div>
+  <div class="chat-meta">
+   <b>Vandals Bot</b>
+   <small id="chatStatus">Онлайн · гід по сайту та послугах</small>
   </div>
  </div>
+ <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+ <div class="chat-presets" id="chatPresets"></div>
+ <form class="chat-form" id="chatForm">
+  <input class="fld" id="chatInput" type="text" placeholder="Запитай про SMM, пакети, ціну або напиши «Слава Україні»..." autocomplete="off">
+  <button class="btn primary" type="submit">Надіслати</button>
+ </form>
 </dialog>
 
 <!-- FULLSCREEN CALCULATOR MODAL -->
@@ -693,7 +617,9 @@ const PRICES = {
 const I18N = {
   uk: {
     nav_services: "Послуги", nav_why: "Чому ми?", nav_calc: "Калькулятор", nav_reviews: "Відгуки", nav_faq: "FAQ", nav_contact: "Контакти",
-    wardrobe_nav: "Гардеробна", wardrobe_title: "Переодягніть нашого робота", wardrobe_sub: "Наведіть на шафу, щоб зазирнути всередину, та натисніть, щоб відкрити меню персоналізації. Обраний образ зберігається назавжди.", wardrobe_open: "Відкрити меню стилю →",
+    bot_nav: "Консультант", bot_eyebrow: "AI-гід по сайту", bot_title: "Є питання щодо послуг, пакетів чи цін?",
+    bot_sub: "Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та підказати наступний крок.",
+    bot_cta: "Почати розмову",
     btn_estimate: "Розрахунок", btn_call: "Зателефонувати", btn_call_num: "Зателефонувати 063 240 07 37", btn_close: "Закрити",
     btn_prev: "← Назад", btn_next: "Далі →", btn_send_req: "Залишити заявку", btn_send: "Надіслати", btn_cancel: "Скасувати", btn_done: "Готово", btn_subscribe: "Підписатись",
     badge: "Беремо нові проєкти", hero_title: "Маркетингова система з гарантією результату",
@@ -721,13 +647,6 @@ const I18N = {
     urgs: [["std","Звичайно","стандартний графік"],["fast","Швидше","пріоритет, +25%"],["asap","Терміново","негайно, +50%"]],
     btn_copy: "Копіювати кошторис", btn_reset: "Почати спочатку", toast_copied: "Кошторис скопійовано", toast_sub: "Дякуємо за підписку!",
     lbl_total: "Орієнтовно разом", lbl_onetime: "Разово", lbl_monthly: "Щомісяця", lbl_disc: "Знижка за термін", lbl_rush: "Терміновість", lbl_start: "Орієнтовний старт", wks: "тижн.",
-    bot_msgs: [
-      "Пупупу... Може, допомогти з калькулятором?",
-      "Я тут, якщо що 👀",
-      "Давай підберемо тобі ідеальний пакет?",
-      "Ти ще думаєш? Я вже все порахував!",
-      "Може, покажу, що тут цікавого?"
-    ],
     cat: {
       smm: ["SMM і відео","Ведення сторінки, контент, Reels","Контент-план, пости, сторіс, відео та просування бренду в соцмережах."],
       target: ["Таргет","Реклама в Instagram та Facebook","Налаштування рекламних кампаній, креативів та оптимізація заявок."],
@@ -761,7 +680,9 @@ const I18N = {
   },
   en: {
     nav_services: "Services", nav_why: "Why us?", nav_calc: "Calculator", nav_reviews: "Reviews", nav_faq: "FAQ", nav_contact: "Contact",
-    wardrobe_nav: "Wardrobe", wardrobe_title: "Dress up our robot", wardrobe_sub: "Hover the cabinet to peek inside and click to open customization. Your look stays saved forever.", wardrobe_open: "Open style menu →",
+    bot_nav: "Assistant", bot_eyebrow: "Site AI Guide", bot_title: "Questions about services, packages, or pricing?",
+    bot_sub: "The robot stays right here and explains SMM, marketing, packages, pricing logic, and your next step.",
+    bot_cta: "Start conversation",
     btn_estimate: "Estimate", btn_call: "Call us", btn_call_num: "Call 063 240 07 37", btn_close: "Close",
     btn_prev: "← Back", btn_next: "Next →", btn_send_req: "Send request", btn_send: "Submit", btn_cancel: "Cancel", btn_done: "Done", btn_subscribe: "Subscribe",
     badge: "Accepting new projects", hero_title: "Marketing system with guaranteed results",
@@ -789,13 +710,6 @@ const I18N = {
     urgs: [["std","Standard","regular schedule"],["fast","Faster","priority, +25%"],["asap","Urgent","immediate, +50%"]],
     btn_copy: "Copy estimate", btn_reset: "Start over", toast_copied: "Estimate copied", toast_sub: "Thanks for subscribing!",
     lbl_total: "Estimated total", lbl_onetime: "One-time", lbl_monthly: "Monthly", lbl_disc: "Duration discount", lbl_rush: "Urgency", lbl_start: "Estimated start", wks: "wks",
-    bot_msgs: [
-      "Psst... Need help with the calculator?",
-      "I'm right here if you need me 👀",
-      "Let's pick the perfect package for you?",
-      "Still thinking? I already did the math!",
-      "Want me to show you the cool stuff?"
-    ],
     cat: {
       smm: ["SMM & Video","Management, content, Reels","Content plan, posts, stories, video, and social growth."],
       target: ["Paid Ads","Instagram & Facebook Ads","Campaign setup, creatives, and lead optimization."],
@@ -829,7 +743,9 @@ const I18N = {
   },
   pl: {
     nav_services: "Usługi", nav_why: "Dlaczego my?", nav_calc: "Kalkulator", nav_reviews: "Opinie", nav_faq: "FAQ", nav_contact: "Kontakt",
-    wardrobe_nav: "Garderoba", wardrobe_title: "Przebierz naszego robota", wardrobe_sub: "Najedź na szafę, aby zajrzeć do środka i kliknij, aby otworzyć personalizację. Wybór zapisuje się na stałe.", wardrobe_open: "Otwórz menu stylu →",
+    bot_nav: "Asystent", bot_eyebrow: "Przewodnik po stronie", bot_title: "Pytania o usługi, pakiety lub ceny?",
+    bot_sub: "Robot stoi na miejscu i wyjaśni: czym jest SMM i marketing, jakie są pakiety oraz skąd bierze się cena.",
+    bot_cta: "Rozpocznij rozmowę",
     btn_estimate: "Wycena", btn_call: "Zadzwoń", btn_call_num: "Zadzwoń 063 240 07 37", btn_close: "Zamknij",
     btn_prev: "← Wstecz", btn_next: "Dalej →", btn_send_req: "Wyślij zapytanie", btn_send: "Wyślij", btn_cancel: "Anuluj", btn_done: "Gotowe", btn_subscribe: "Subskrybuj",
     badge: "Przyjmujemy nowe projekty", hero_title: "System marketingowy z gwarancją rezultatu",
@@ -857,13 +773,6 @@ const I18N = {
     urgs: [["std","Standard","zwykły harmonogram"],["fast","Szybciej","priorytet, +25%"],["asap","Pilnie","natychmiast, +50%"]],
     btn_copy: "Kopiuj kosztorys", btn_reset: "Zacznij od nowa", toast_copied: "Kosztorys skopiowany", toast_sub: "Dziękujemy za subskrypcję!",
     lbl_total: "Razem szacunkowo", lbl_onetime: "Jednorazowo", lbl_monthly: "Miesięcznie", lbl_disc: "Rabat za okres", lbl_rush: "Pilność", lbl_start: "Szacowany start", wks: "tyg.",
-    bot_msgs: [
-      "Hej... Pomóc z kalkulatorem?",
-      "Jestem tu, jakby co 👀",
-      "Dobierzemy idealny pakiet?",
-      "Jeszcze myślisz? Ja już wszystko policzyłem!",
-      "Pokazać Ci, co tu ciekawego?"
-    ],
     cat: {
       smm: ["SMM i wideo","Prowadzenie profilu, Reels","Plan treści, posty, stories, wideo i promocja marki."],
       target: ["Reklama Paid","Instagram i Facebook Ads","Konfiguracja kampanii, kreacje i optymalizacja leadów."],
@@ -904,127 +813,6 @@ let lang = localStorage.getItem("lang") || "uk";
 if (!I18N[lang]) lang = "uk";
 const T = () => I18N[lang];
 
-/* WARDROBE CATALOG & PERSISTENCE */
-const WARDROBE_KEY = "vandals_robot_wardrobe_v1";
-const WARDROBE_DEFAULT = { hat: "none", mustache: "none", hair: "none", outfit: "none", accessory: "none" };
-const WARDROBE_ITEMS = {
-  hat: [
-    ["none", "Без капелюха"],
-    ["cowboy", "Ковбойський"],
-    ["beret", "Берет"],
-    ["crown", "Корона"],
-    ["ears", "Вушка"]
-  ],
-  mustache: [
-    ["none", "Без вусів"],
-    ["handlebar", "Джентльмен"],
-    ["chevron", "Класичні"]
-  ],
-  hair: [
-    ["none", "Лисий"],
-    ["pompadour", "Помпадур"],
-    ["spiky", "Їжачок"]
-  ],
-  outfit: [
-    ["none", "Базовий"],
-    ["hoodie", "Худі"],
-    ["suit", "Смокінг"],
-    ["vest", "Жилетка"]
-  ],
-  accessory: [
-    ["none", "Без аксесуарів"],
-    ["glasses", "Окуляри"],
-    ["bowtie", "Метелик"],
-    ["headphones", "Навушники"]
-  ]
-};
-
-function loadWardrobe() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(WARDROBE_KEY) || "null");
-    return { ...WARDROBE_DEFAULT, ...(raw && typeof raw === "object" ? raw : {}) };
-  } catch { return { ...WARDROBE_DEFAULT }; }
-}
-let wardrobe = loadWardrobe();
-function saveWardrobe(next) {
-  wardrobe = { ...WARDROBE_DEFAULT, ...next };
-  try { localStorage.setItem(WARDROBE_KEY, JSON.stringify(wardrobe)); } catch {}
-  syncAllRobots();
-}
-
-function renderRobotMarkup(look, opts = {}) {
-  const dead = !!opts.dead;
-  const showHeart = opts.showHeart !== false && !dead;
-  const outfitLayer =
-    look.outfit === "hoodie" ? `<path d="M26 78 Q60 72 94 78 L98 106 L22 106 Z" fill="var(--accent)" opacity="0.88"/><path d="M46 78 L60 92 L74 78" fill="none" stroke="var(--accent-ink)" stroke-width="2.5"/>`
-    : look.outfit === "suit" ? `<path d="M28 78 L92 78 L98 106 L22 106 Z" fill="#1b1826" stroke="var(--accent)" stroke-width="1.6"/><polygon points="60,79 53,92 60,104 67,92" fill="#fff"/>`
-    : look.outfit === "vest" ? `<rect x="34" y="78" width="52" height="24" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>`
-    : "";
-
-  const hairLayer =
-    look.hair === "pompadour" ? `<path d="M32 30 C26 10, 74 4, 88 22 C92 27, 84 32, 76 29 L36 31 Z" fill="var(--text)"/>`
-    : look.hair === "spiky" ? `<path d="M34 29 L40 13 L49 27 L60 9 L70 27 L80 14 L84 29 Z" fill="var(--accent)"/>`
-    : "";
-
-  const hatLayer =
-    look.hat === "cowboy" ? `<path d="M12 31 Q60 39 108 31 Q92 26 82 26 L75 11 Q60 7 45 11 L38 26 Q28 26 12 31 Z" fill="#6d4324" stroke="#d9a473" stroke-width="2"/>`
-    : look.hat === "beret" ? `<ellipse cx="60" cy="22" rx="34" ry="12" transform="rotate(-8 60 22)" fill="#b8324a" stroke="var(--text)" stroke-width="1.5"/>`
-    : look.hat === "crown" ? `<path d="M32 29 L36 12 L49 23 L60 8 L71 23 L84 12 L88 29 Z" fill="#ffd166" stroke="#b37b00" stroke-width="1.6"/>`
-    : look.hat === "ears" ? `<path d="M34 30 L26 8 L48 25 Z M86 30 L94 8 L72 25 Z" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="2"/>`
-    : "";
-
-  const eyesLayer = dead
-    ? `<g stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round">
-        <path d="M43 43 L53 53 M53 43 L43 53"/>
-        <path d="M67 43 L77 53 M77 43 L67 53"/>
-       </g>`
-    : `<circle class="bot-eye" cx="48" cy="48" r="4.2" fill="var(--accent)"/>
-       <circle class="bot-eye" cx="72" cy="48" r="4.2" fill="var(--accent)"/>`;
-
-  const mustacheLayer =
-    look.mustache === "handlebar" ? `<path d="M40 62 Q50 56 60 62 Q70 56 80 62 Q84 58 83 54 M40 62 Q36 58 37 54" fill="none" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>`
-    : look.mustache === "chevron" ? `<path d="M45 63 L60 56 L75 63 L60 66 Z" fill="var(--text)"/>`
-    : "";
-
-  const accessoryLayer =
-    look.accessory === "glasses" ? `<g fill="none" stroke="var(--text)" stroke-width="2.2"><rect x="36" y="40" width="20" height="15" rx="4"/><rect x="64" y="40" width="20" height="15" rx="4"/><line x1="56" y1="47" x2="64" y2="47"/></g>`
-    : look.accessory === "bowtie" ? `<polygon points="60,81 47,75 47,87" fill="#ff5d8f"/><polygon points="60,81 73,75 73,87" fill="#ff5d8f"/><circle cx="60" cy="81" r="3" fill="var(--text)"/>`
-    : look.accessory === "headphones" ? `<path d="M24 52 C24 20, 96 20, 96 52" fill="none" stroke="var(--accent)" stroke-width="3.5"/><rect x="18" y="42" width="10" height="20" rx="4" fill="var(--accent)"/><rect x="92" y="42" width="10" height="20" rx="4" fill="var(--accent)"/>`
-    : "";
-
-  const heartLayer = showHeart
-    ? `<path class="bot-heart" d="M60 96 C60 96, 48 86, 48 78 C48 73, 53 70, 57 73 L60 77 L63 73 C67 70, 72 73, 72 78 C72 86, 60 96, 60 96 Z" fill="#ff5d8f"/>`
-    : "";
-
-  return `
-    ${outfitLayer}
-    <line x1="60" y1="28" x2="60" y2="14" stroke="var(--accent)" stroke-width="2"/>
-    <circle class="bot-ant" cx="60" cy="11" r="3.5" fill="var(--accent)"/>
-    ${hairLayer}
-    <rect x="30" y="28" width="60" height="44" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
-    ${eyesLayer}
-    ${mustacheLayer}
-    ${accessoryLayer}
-    ${hatLayer}
-    <path class="arm-l" d="M30 60 C18 66, 20 84, 52 84" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
-    <path class="arm-r" d="M90 60 C102 66, 100 84, 68 84" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
-    ${heartLayer}
-  `;
-}
-
-let roamDeadFlag = false;
-let roamHeartVisible = true;
-function syncAllRobots() {
-  const inlineBot = $("#botSvg");
-  if (inlineBot) inlineBot.innerHTML = renderRobotMarkup(wardrobe, { showHeart: true });
-  const closetPrev = $("#closetPreview");
-  if (closetPrev) closetPrev.innerHTML = `<svg viewBox="0 0 120 120" width="104" height="104" style="overflow:visible">${renderRobotMarkup(wardrobe, { showHeart: false })}</svg>`;
-  const wPrev = $("#wardrobePreviewSvg");
-  if (wPrev) wPrev.innerHTML = renderRobotMarkup(wardrobe, { showHeart: true });
-  const roamSvg = $("#roamBotSvg");
-  if (roamSvg) roamSvg.innerHTML = renderRobotMarkup(wardrobe, { dead: roamDeadFlag, showHeart: roamHeartVisible });
-}
-
 const ICONS = {
   smm: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
@@ -1040,6 +828,132 @@ const ICONS = {
   f5: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>'
 };
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+
+/* CHAT KNOWLEDGE BASE + PRESETS */
+const CHAT_PRESETS = [
+  "Що таке SMM?",
+  "Що таке маркетинг?",
+  "Які є пакети?",
+  "Звідки базується ціна?",
+  "Таргет і дизайн",
+  "Гранти та курси",
+  "Слава Україні!"
+];
+
+const CHAT_KB = [
+  {
+    keys: ["слава україні", "слава украине", "slava ukraini"],
+    reply: "Героям Слава! 🇺🇦 Радий допомогти — запитуй про SMM, маркетинг, пакети чи вартість."
+  },
+  {
+    keys: ["героям слава"],
+    reply: "Смерть ворогам! Як можу допомогти з просуванням твого бізнесу?"
+  },
+  {
+    keys: ["smm", "смм", "reels", "рілс", "сторіс", "контент"],
+    reply: "SMM (Social Media Marketing) — це системне ведення соцмереж: стратегія, контент-план, пости, сторіс, Reels, зйомки та утримання аудиторії.\nУ нас є пакети Старт (4 500 ₴), Стандарт (8 000 ₴) та Преміум (13 500 ₴) на місяць."
+  },
+  {
+    keys: ["маркетинг", "аудит", "стратег", "воронка"],
+    reply: "Маркетинг — це ширша система: аналіз ринку, позиціонування, воронка продажів, зв'язка реклами та контенту, щоб бізнес отримував заявки не випадково, а прогнозовано.\nДоступні: Аудит (3 500 ₴), Стратегія (6 500 ₴), Супровід (11 000 ₴/міс)."
+  },
+  {
+    keys: ["пакет", "пакети", "тарифи", "напрям"],
+    reply: "У Vandals 6 напрямів із готовими пакетами:\n• SMM і відео (4 500 – 13 500 ₴/міс)\n• Таргет (3 000 – 9 000 ₴/міс)\n• Маркетинг (від 3 500 ₴)\n• Графічний дизайн (2 500 – 12 000 ₴)\n• Гранти (1 500 – 10 500 ₴)\n• Курси дизайну (2 200 – 7 500 ₴)"
+  },
+  {
+    keys: ["цін", "вартість", "базується", "складається", "бюджет", "знижк"],
+    reply: "Ціна базується на 4 речах:\n1. Обсяг робіт і пакет (разова задача чи щомісячний супровід).\n2. Додаткові опції (зйомки, креативи, ретаргетинг, звіти).\n3. Терміновість запуску (стандарт, +25% або +50%).\n4. Тривалість співпраці — даємо знижку 5% (3 міс.), 10% (6 міс.) або 15% (12 міс.)."
+  },
+  {
+    keys: ["таргет", "реклам", "facebook", "instagram", "ліди"],
+    reply: "Таргет — це платна реклама в Instagram і Facebook під конкретну аудиторію, гео та ціль (заявки, повідомлення, трафік). Пакети: Старт (3 000 ₴), Стандарт (5 500 ₴), Преміум (9 000 ₴) — рекламний бюджет у клієнта сплачується окремо."
+  },
+  {
+    keys: ["дизайн", "лого", "брендбук", "айдентик"],
+    reply: "Графічний дизайн закриває візуальну впізнаваність: Логотип (2 500 ₴), Фірмовий стиль (6 000 ₴), Брендбук (12 000 ₴) + банери, шаблони та вихідники."
+  },
+  {
+    keys: ["грант", "гранти", "державн"],
+    reply: "Допомагаємо з грантовими заявками: від консультації (1 500 ₴) до підготовки заявки під ключ (6 000 ₴) і супроводу (10 500 ₴) з бюджетом та пітчем."
+  },
+  {
+    keys: ["курс", "навчан", "ментор"],
+    reply: "Курси графічного дизайну — практичне навчання з розбором робіт: Група (2 200 ₴), Міні-група (4 000 ₴), Індивідуально (7 500 ₴)."
+  },
+  {
+    keys: ["контакт", "телефон", "дзвінок", "інстаграм", "instagram"],
+    reply: "Зв'язатися з нами можна за телефоном 063 240 07 37, в Instagram @vandals.ua або через форму «Залишити заявку»."
+  },
+  {
+    keys: ["привіт", "вітаю", "добрий", "хай", "hello"],
+    reply: "Привіт! Я робот-гід Vandals. Можу пояснити, що таке SMM і маркетинг, показати пакети або розказати, з чого складається ціна."
+  }
+];
+
+function getBotReply(query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return "Напиши запитання або натисни одну з кнопок нижче.";
+  for (const item of CHAT_KB) {
+    if (item.keys.some(k => q.includes(k))) return item.reply;
+  }
+  return "Цікаве питання! Найчастіше клієнти питають про SMM, маркетинг, пакети, ціноутворення або гранти. Обери кнопку нижче, відкрий калькулятор чи залиш заявку — і команда дасть точну відповідь під твій бізнес.";
+}
+
+const chatDlg = $("#chatDlg");
+const chatLog = $("#chatLog");
+let chatInitialized = false;
+
+function appendMsg(text, who = "bot") {
+  const div = document.createElement("div");
+  div.className = `msg ${who}`;
+  div.textContent = text;
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+function renderChatPresets() {
+  const html = CHAT_PRESETS.map(p => `<button class="preset-btn" type="button" data-q="${p}">${p}</button>`).join("");
+  $("#chatPresets").innerHTML = html;
+  $("#stationPresets").innerHTML = CHAT_PRESETS.slice(0, 5).map(p => `<button class="chip" type="button" data-q="${p}">${p}</button>`).join("");
+}
+
+function openChat(initialQuestion = "") {
+  setMenu(false);
+  if (!chatInitialized) {
+    appendMsg("Привіт! Я стою тут на місці й готовий розкласти все по поличках: що таке SMM та маркетинг, які є пакети, з чого формується ціна та як швидко запуститись.");
+    chatInitialized = true;
+  }
+  chatDlg.showModal();
+  if (initialQuestion) {
+    sendChatQuery(initialQuestion);
+  } else {
+    setTimeout(() => $("#chatInput").focus(), 50);
+  }
+}
+
+function sendChatQuery(text) {
+  const clean = text.trim();
+  if (!clean) return;
+  appendMsg(clean, "user");
+  const reply = getBotReply(clean);
+  setTimeout(() => appendMsg(reply, "bot"), 180);
+}
+
+$("#openChatBtn").addEventListener("click", () => openChat());
+$("#chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const inp = $("#chatInput");
+  sendChatQuery(inp.value);
+  inp.value = "";
+});
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-q]");
+  if (!btn) return;
+  const q = btn.dataset.q;
+  if (!chatDlg.open) openChat(q);
+  else sendChatQuery(q);
+});
 
 function applyLanguage(newLang) {
   lang = newLang;
@@ -1107,336 +1021,6 @@ function initLogoIntro() {
     .to(dot, { x: 268, y: 70, duration: 0.36, ease: "power2.inOut" });
 }
 window.addEventListener("load", initLogoIntro);
-
-/* WARDROBE POP-UP UI */
-const wardrobeDlg = $("#wardrobeDlg");
-function renderWardrobeControls() {
-  const labels = { hat: "Капелюхи", mustache: "Вуса", hair: "Зачіски", outfit: "Одяг", accessory: "Аксесуари" };
-  $("#wardrobeControls").innerHTML = Object.entries(WARDROBE_ITEMS).map(([grp, list]) => `
-    <div class="w-group">
-      <h4>${labels[grp]}</h4>
-      <div class="w-opts">
-        ${list.map(([val, name]) => `<button class="w-opt ${wardrobe[grp] === val ? "active" : ""}" type="button" data-wgrp="${grp}" data-wval="${val}">${name}</button>`).join("")}
-      </div>
-    </div>`).join("");
-  syncAllRobots();
-}
-function openWardrobe() { setMenu(false); renderWardrobeControls(); wardrobeDlg.showModal(); }
-$("#wardrobeTrigger")?.addEventListener("click", openWardrobe);
-$("#wardrobeOpenBtn")?.addEventListener("click", openWardrobe);
-$("#wardrobeControls")?.addEventListener("click", e => {
-  const btn = e.target.closest("[data-wgrp]");
-  if (!btn) return;
-  saveWardrobe({ ...wardrobe, [btn.dataset.wgrp]: btn.dataset.wval });
-  renderWardrobeControls();
-});
-$("#wardrobeReset")?.addEventListener("click", () => { saveWardrobe(WARDROBE_DEFAULT); renderWardrobeControls(); toast("Образ скинуто"); });
-$("#wardrobeRandom")?.addEventListener("click", () => {
-  const next = {};
-  for (const [grp, list] of Object.entries(WARDROBE_ITEMS)) {
-    next[grp] = list[Math.floor(Math.random() * list.length)][0];
-  }
-  saveWardrobe(next);
-  renderWardrobeControls();
-});
-
-/* PHYSICS HEART THROWER */
-const physicsLayer = $("#heartPhysicsLayer");
-function throwPhysicsHeart(startX, startY, vxInit = -140, vyInit = -360) {
-  if (reduce) return;
-  const el = document.createElement("span");
-  el.className = "phys-heart";
-  el.textContent = "❤";
-  physicsLayer.appendChild(el);
-  let x = startX, y = startY, vx = vxInit, vy = vyInit, rot = 0, vRot = (Math.random() - 0.5) * 340;
-  let bounces = 0, opacity = 1, last = performance.now();
-  const floorY = innerHeight - 36;
-  const gravity = 1150;
-
-  function step(now) {
-    const dt = Math.min(0.032, (now - last) / 1000);
-    last = now;
-    vy += gravity * dt;
-    x += vx * dt;
-    y += vy * dt;
-    rot += vRot * dt;
-    if (x < 12) { x = 12; vx = Math.abs(vx) * 0.7; }
-    if (x > innerWidth - 36) { x = innerWidth - 36; vx = -Math.abs(vx) * 0.7; }
-    if (y >= floorY) {
-      y = floorY;
-      vy = -Math.abs(vy) * 0.54;
-      vx *= 0.78;
-      vRot *= 0.65;
-      bounces++;
-      if (Math.abs(vy) < 90 || bounces >= 4) vy = 0;
-    }
-    if (bounces >= 3 && Math.abs(vy) < 10) opacity -= dt * 0.9;
-    el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg) scale(${0.7 + opacity * 0.35})`;
-    el.style.opacity = String(Math.max(0, opacity));
-    if (opacity > 0.02) requestAnimationFrame(step);
-    else el.remove();
-  }
-  requestAnimationFrame(step);
-}
-
-/* LIVING ROAMING ROBOT + IGNORE/DEATH/REVIVE SYSTEM */
-(() => {
-  const roam = $("#roamBot"), bubble = $("#roamBubble");
-  if (!roam || reduce) return;
-  const W = 104, H = 108;
-  let x = Math.max(20, innerWidth - 150), y = 120, vx = 0, vy = 0;
-  let pointerX = innerWidth * 0.6, pointerY = innerHeight * 0.4;
-  let state = "chase";
-  let stateUntil = 0, lastInteract = performance.now(), boredShown = false, cornerCooldown = 0;
-  let tilt = 0, hopOffset = 0, hopVel = 0;
-
-  const say = (text, ms = 2400) => {
-    bubble.textContent = text;
-    bubble.classList.add("on");
-    clearTimeout(say.t);
-    say.t = setTimeout(() => bubble.classList.remove("on"), ms);
-  };
-
-  const anyModalOpen = () => $("#kc").open || $("#briefDlg").open || $("#infoDlg").open || wardrobeDlg.open;
-
-  const touchInteract = () => {
-    lastInteract = performance.now();
-    boredShown = false;
-    if (state === "bored") state = "chase";
-  };
-
-  const reviveFromDead = () => {
-    if (!roamDeadFlag) return;
-    roamDeadFlag = false;
-    roam.classList.remove("dead");
-    state = "chase";
-    hopVel = -360;
-    tilt = 0;
-    lastInteract = performance.now();
-    boredShown = false;
-    syncAllRobots();
-    say("Ой, я живий! ⚡", 2000);
-  };
-
-  const teleportSomewhere = (toHeader = false) => {
-    if (roamDeadFlag) return;
-    const pad = 24;
-    const nx = toHeader ? Math.min(innerWidth - W - pad, Math.max(pad, innerWidth * 0.55)) : pad + Math.random() * Math.max(40, innerWidth - W - pad * 2);
-    const ny = toHeader ? 10 : pad + Math.random() * Math.max(40, innerHeight - H - pad * 2);
-    roam.style.setProperty("--bot-t", `translate3d(${x}px,${y}px,0)`);
-    roam.classList.add("teleporting");
-    setTimeout(() => {
-      x = nx; y = ny; vx = 0; vy = 0;
-      say(toHeader ? "Привіт із шапки!" : "Тпхнувсь ✨", 1600);
-    }, 200);
-    setTimeout(() => roam.classList.remove("teleporting"), 440);
-  };
-
-  const swapRandomAccessory = () => {
-    const pools = {
-      hat: ["cowboy", "beret", "crown", "ears", "none"],
-      mustache: ["handlebar", "chevron", "none"],
-      accessory: ["glasses", "bowtie", "headphones", "none"]
-    };
-    const key = ["hat", "mustache", "accessory"][Math.floor(Math.random() * 3)];
-    const list = pools[key];
-    const next = { ...wardrobe, [key]: list[Math.floor(Math.random() * list.length)] };
-    saveWardrobe(next);
-    if (wardrobeDlg.open) renderWardrobeControls();
-    say("Новий образ!", 1800);
-  };
-
-  document.addEventListener("pointermove", e => {
-    pointerX = e.clientX;
-    pointerY = e.clientY;
-    if (roamDeadFlag) {
-      const r = roam.getBoundingClientRect();
-      if (pointerX >= r.left - 12 && pointerX <= r.right + 12 && pointerY >= r.top - 12 && pointerY <= r.bottom + 12) {
-        reviveFromDead();
-      }
-    }
-  }, { passive: true });
-
-  ["scroll", "keydown", "touchstart"].forEach(ev => addEventListener(ev, touchInteract, { passive: true }));
-
-  roam.addEventListener("pointerenter", () => {
-    if (roamDeadFlag) { reviveFromDead(); return; }
-    state = "flee";
-    stateUntil = performance.now() + 900;
-    const cx = x + W / 2, cy = y + H / 2;
-    const ang = Math.atan2(cy - pointerY, cx - pointerX) + (Math.random() - 0.5) * 0.6;
-    vx = Math.cos(ang) * 460;
-    vy = Math.sin(ang) * 420;
-    say("Не спіймаєш! 💨", 1200);
-  });
-
-  roam.addEventListener("click", () => {
-    if (roamDeadFlag) { reviveFromDead(); return; }
-    touchInteract();
-    throwPhysicsHeart(x + W / 2, y + H * 0.72, (Math.random() - 0.5) * 260, -320);
-    say("Лови сердечко!", 1400);
-  });
-
-  setInterval(() => {
-    if (anyModalOpen() || roamDeadFlag) return;
-    const roll = Math.random();
-    if (roll < 0.22) teleportSomewhere(Math.random() < 0.5);
-    else if (roll < 0.36) swapRandomAccessory();
-  }, 9500);
-
-  let last = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.032, (now - last) / 1000);
-    last = now;
-    const idleSec = (now - lastInteract) / 1000;
-
-    if (!anyModalOpen()) {
-      if (!roamDeadFlag && idleSec > 26) {
-        roamDeadFlag = true;
-        roam.classList.add("dead");
-        state = "dead";
-        vx = 0; vy = 220;
-        syncAllRobots();
-        say("X_X ...ну все...", 3200);
-      } else if (!roamDeadFlag && idleSec > 15 && state !== "flee") {
-        state = "bored";
-        if (!boredShown) { boredShown = true; say("Нудно... поклич мене!", 2600); }
-      }
-
-      if (roamDeadFlag) {
-        const targetX = innerWidth - W - 18;
-        const targetY = innerHeight - H + 12;
-        x += (targetX - x) * Math.min(1, dt * 5);
-        vy += 900 * dt;
-        y = Math.min(targetY, y + vy * dt);
-        tilt += (-82 - tilt) * Math.min(1, dt * 8);
-      } else if (state === "flee") {
-        if (now > stateUntil) state = "chase";
-        const cx = x + W / 2, cy = y + H / 2;
-        const dx = cx - pointerX, dy = cy - pointerY;
-        const dist = Math.hypot(dx, dy) || 1;
-        vx += (dx / dist) * 620 * dt;
-        vy += (dy / dist) * 620 * dt;
-        vx *= 0.94; vy *= 0.94;
-        x += vx * dt; y += vy * dt;
-        tilt = Math.max(-24, Math.min(24, vx * 0.05));
-      } else if (state === "bored") {
-        vx *= 0.88; vy *= 0.88;
-        tilt = Math.sin(now * 0.005) * 14;
-      } else {
-        const targetX = Math.min(innerWidth - W - 16, Math.max(16, pointerX - W / 2 - 44));
-        const targetY = Math.min(innerHeight - H - 16, Math.max(76, pointerY - H / 2 + 28));
-        const dx = targetX - x, dy = targetY - y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 34) {
-          vx += (dx / dist) * 340 * dt;
-          vy += (dy / dist) * 340 * dt;
-        }
-        vx *= 0.91; vy *= 0.91;
-        x += vx * dt; y += vy * dt;
-        tilt = Math.max(-18, Math.min(18, vx * 0.04));
-      }
-
-      if (!roamDeadFlag) {
-        if (x < 12) { x = 12; vx = Math.abs(vx) * 0.6; }
-        if (x > innerWidth - W - 12) { x = innerWidth - W - 12; vx = -Math.abs(vx) * 0.6; }
-        if (y < 74) { y = 74; vy = Math.abs(vy) * 0.6; }
-        if (y > innerHeight - H - 8) { y = innerHeight - H - 8; vy = -Math.abs(vy) * 0.6; }
-
-        const inBottomCorner = x > innerWidth - W - 90 && y > innerHeight - H - 70;
-        if (inBottomCorner && now > cornerCooldown && roamHeartVisible) {
-          cornerCooldown = now + 7000;
-          roamHeartVisible = false;
-          syncAllRobots();
-          throwPhysicsHeart(x + W * 0.5, y + H * 0.72, -210, -430);
-          say("Кинув сердечко! 💘", 1800);
-          setTimeout(() => { roamHeartVisible = true; syncAllRobots(); }, 2600);
-        }
-      }
-
-      if (hopVel !== 0 || hopOffset !== 0) {
-        hopVel += 1200 * dt;
-        hopOffset += hopVel * dt;
-        if (hopOffset >= 0) { hopOffset = 0; hopVel = 0; }
-      }
-    }
-
-    roam.classList.toggle("fleeing", state === "flee");
-    roam.style.transform = `translate3d(${x.toFixed(1)}px,${(y + hopOffset).toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg)`;
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-/* INTERACTIVE PEEKING CORNER ROBOT & EASTER EGGS */
-(() => {
-  if (reduce) return;
-  const bot = $("#peekBot"), bubble = $("#peekBubble"), charEl = $("#peekChar"), heartFx = $("#peekHeart");
-  let lastMsgIdx = -1, idleTimer = null, hideTimer = null, dragging = false, startY = 0;
-
-  function pickMessage() {
-    const msgs = T().bot_msgs;
-    let idx;
-    do { idx = Math.floor(Math.random() * msgs.length); } while (idx === lastMsgIdx && msgs.length > 1);
-    lastMsgIdx = idx;
-    return msgs[idx];
-  }
-
-  function showPeekBot() {
-    if ($("#kc").open || $("#briefDlg").open || wardrobeDlg.open) return;
-    bubble.textContent = pickMessage();
-    bot.classList.add("show");
-    clearTimeout(hideTimer);
-    setTimeout(() => bubble.classList.add("on"), 420);
-    hideTimer = setTimeout(() => {
-      if (!dragging) { bubble.classList.remove("on"); bot.classList.remove("show"); }
-    }, 9500);
-  }
-
-  function resetIdle() {
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(showPeekBot, 10000 + Math.random() * 5000);
-  }
-
-  ["scroll", "mousemove", "keydown", "touchstart"].forEach(ev => addEventListener(ev, resetIdle, { passive: true }));
-  resetIdle();
-
-  bubble.addEventListener("click", () => { bubble.classList.remove("on"); bot.classList.remove("show"); openKC(); });
-
-  charEl.addEventListener("pointerdown", e => {
-    dragging = true; startY = e.clientY; bot.classList.add("grabbed"); clearTimeout(hideTimer); charEl.setPointerCapture(e.pointerId);
-  });
-  charEl.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dy = Math.max(-54, Math.min(24, e.clientY - startY));
-    bot.style.transform = `translateY(${6 + dy}px)`;
-  });
-  const release = () => {
-    if (!dragging) return;
-    dragging = false; bot.classList.remove("grabbed"); bot.style.transform = "";
-    heartFx.classList.remove("pop"); void heartFx.offsetWidth; heartFx.classList.add("pop");
-    hideTimer = setTimeout(() => { bubble.classList.remove("on"); bot.classList.remove("show"); }, 4500);
-  };
-  charEl.addEventListener("pointerup", release);
-  charEl.addEventListener("pointercancel", release);
-
-  document.addEventListener("pointermove", e => {
-    if (!bot.classList.contains("show")) return;
-    const rect = charEl.getBoundingClientRect();
-    const dx = Math.max(-2.2, Math.min(2.2, (e.clientX - (rect.left + rect.width / 2)) / 140));
-    const dy = Math.max(-1.8, Math.min(1.8, (e.clientY - (rect.top + rect.height / 2)) / 140));
-    $$(".pk-eye").forEach(eye => eye.style.transform = `translate(${dx}px, ${dy}px)`);
-  }, { passive: true });
-})();
-
-/* Inline robot click spawns floating heart */
-const inlineBot = $("#botSvg");
-if (inlineBot) {
-  new IntersectionObserver(([e]) => inlineBot.classList.toggle("active", e.isIntersecting), { threshold: 0.5 }).observe(inlineBot);
-  inlineBot.addEventListener("click", e => {
-    throwPhysicsHeart(e.clientX - 12, e.clientY - 12, (Math.random() - 0.5) * 200, -340);
-  });
-}
 
 /* FULLSCREEN CALCULATOR */
 const S = { cats: ["smm"], pkg: { smm: "std" }, qty: {}, tog: {}, dur: 0, urg: "std", cur: "UAH", step: 0, reach: 1 };
@@ -1588,7 +1172,7 @@ document.addEventListener("pointermove", e => {
   c.style.setProperty("--my", e.clientY - r.top + "px");
 }, { passive: true });
 
-syncAllRobots();
+renderChatPresets();
 applyLanguage(lang);
 </script>
 </body>
