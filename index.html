@@ -31,7 +31,7 @@ h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.2}
 .lead{color:var(--muted);max-width:56ch;font-size:clamp(16px,1.35vw,20px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* buttons & magnetic feel */
+/* buttons */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:500;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s,transform .35s var(--ease),box-shadow .35s var(--ease);max-width:100%}
 .btn:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 24px rgba(var(--acc-rgb),.18)}
 .btn:active{transform:scale(.97)}
@@ -43,7 +43,7 @@ h3{font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.2}
 .btn.big{padding:20px 38px;font-size:17px}
 .btn.sm{height:40px;padding:0 16px;font-size:14px}
 
-/* ambient grain overlay */
+/* ambient grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
 /* LOGO INTRO */
@@ -129,7 +129,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .mf{font-size:clamp(26px,5vw,70px);letter-spacing:-.035em;line-height:1.12;font-weight:600;max-width:22ch}
 .mf span{display:inline-block;opacity:.16;will-change:opacity}
 
-/* cards with 3D tilt & spotlight */
+/* cards */
 .grid{display:grid;gap:16px;margin-top:clamp(32px,5vw,64px)}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:960px){.g3{grid-template-columns:repeat(2,1fr)}}
@@ -202,7 +202,7 @@ footer a{transition:color .25s}footer a:hover{color:var(--accent)}
 
 /* BRIEF, INFO & CHAT POP-UP DIALOGS */
 dialog.std-dlg{margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);position:relative}
-dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));display:flex;flex-direction:column;padding:0;overflow:hidden}
+dialog.std-dlg.chat-dlg{width:min(660px,calc(100% - 24px));display:flex;flex-direction:column;padding:0;overflow:hidden}
 dialog.std-dlg:not([open]){display:none}
 dialog.std-dlg::backdrop{background:rgba(5,3,10,.72);backdrop-filter:blur(7px)}
 dialog.std-dlg[open]{animation:pop .4s var(--ease)}
@@ -221,10 +221,17 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .chat-avatar svg{width:38px;height:38px;overflow:visible}
 .chat-meta b{display:block;font-size:16px}
 .chat-meta small{color:var(--accent);font-size:12.5px}
-.chat-log{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:min(52dvh,430px)}
-.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line}
+.chat-log{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-height:min(54dvh,450px);scroll-behavior:smooth}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line;animation:msgIn .28s var(--ease)}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
 .msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;font-weight:500}
+.msg.typing{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.18s}
+.dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.85)}40%{opacity:1;transform:scale(1.15)}}
 .chat-presets{display:flex;flex-wrap:wrap;gap:7px;padding:10px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent)}
 .preset-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer;transition:.22s var(--ease)}
 .preset-btn:hover{border-color:var(--accent);background:var(--sel)}
@@ -270,8 +277,9 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .pick>label{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;min-height:92px;padding:16px 48px 16px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .25s,background .25s,transform .35s var(--ease)}
 .pick:hover>label{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
 .pick>input:checked+label{border-color:var(--accent);background:var(--sel)}
-.pick .i-btn{position:absolute;top:10px;right:10px;z-index:2;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:italic 600 12px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center}
-.pick .i-btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.i-btn{position:relative;z-index:2;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font:italic 600 12px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;flex:none;transition:.2s}
+.i-btn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pick .i-btn{position:absolute;top:10px;right:10px}
 .chk{position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:.3s var(--ease)}
 .chk::after{content:"✓";font-size:13px;color:var(--accent-ink);opacity:0;transform:scale(.4);transition:.3s var(--ease)}
 .pick>input:checked+label .chk{background:var(--accent);border-color:var(--accent)}
@@ -284,7 +292,7 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
 .ex-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ex-row:last-child{border:0}
-.rl{min-width:0}.rl>span{font-weight:500}.rl small{display:block;color:var(--muted);font-size:12.5px}
+.rl{min-width:0;flex:1}.rl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rl>div>span{font-weight:500}.rl small{display:block;color:var(--muted);font-size:12.5px}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);flex:none}
 .stepper.on{border-color:var(--accent)}
 .stepper button{width:34px;height:34px;border:0;background:none;border-radius:50%;cursor:pointer;font-size:18px}
@@ -434,9 +442,9 @@ dialog label.l{font-size:13px;color:var(--muted)}
      <path class="bot-heart" d="M60 96 C60 96, 48 86, 48 78 C48 73, 53 70, 57 73 L60 77 L63 73 C67 70, 72 73, 72 78 C72 86, 60 96, 60 96 Z" fill="#ff5d8f"/>
     </svg>
     <div class="bot-copy">
-     <div class="eyebrow" style="margin-bottom:8px" data-i18n="bot_eyebrow">AI-гід по сайту</div>
+     <div class="eyebrow" style="margin-bottom:8px" data-i18n="bot_eyebrow">Розумний гід по сайту</div>
      <h3 data-i18n="bot_title">Є питання щодо послуг, пакетів чи цін?</h3>
-     <p data-i18n="bot_sub">Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та підказати наступний крок.</p>
+     <p data-i18n="bot_sub">Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та допомогти обрати формат.</p>
      <div class="bot-quick" id="stationPresets"></div>
     </div>
    </div>
@@ -450,7 +458,7 @@ dialog label.l{font-size:13px;color:var(--muted)}
   <div>
    <div class="eyebrow" style="margin-bottom:12px" data-i18n="nav_calc">Калькулятор</div>
    <h2 style="max-width:16ch" data-i18n="calc_cta_title">Розрахуйте вартість за хвилину</h2>
-   <p class="lead" style="margin-top:14px" data-i18n="calc_cta_lead">Інтерактивний повноекранний конфігуратор: пакети, окремі опції, знижки за термін і реальні стартові ціни.</p>
+   <p class="lead" style="margin-top:14px" data-i18n="calc_cta_lead">Інтерактивний повноекранний конфігуратор: пакети, окремі опції, знижки за термін, повний прайс графічного дизайнера та підказки «i».</p>
    <div class="meta-tags">
     <span data-i18n="tag_real_prices">Адекватні ціни</span>
     <span data-i18n="tag_instant">Миттєвий перерахунок</span>
@@ -526,13 +534,13 @@ dialog label.l{font-size:13px;color:var(--muted)}
   </div>
   <div class="chat-meta">
    <b>Vandals Bot</b>
-   <small id="chatStatus">Онлайн · гід по сайту та послугах</small>
+   <small id="chatStatus">Онлайн · розумний гід по сайту</small>
   </div>
  </div>
  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
  <div class="chat-presets" id="chatPresets"></div>
  <form class="chat-form" id="chatForm">
-  <input class="fld" id="chatInput" type="text" placeholder="Запитай про SMM, пакети, ціну або напиши «Слава Україні»..." autocomplete="off">
+  <input class="fld" id="chatInput" type="text" placeholder="Запитай про SMM, дизайн, пакети, ціну..." autocomplete="off">
   <button class="btn primary" type="submit">Надіслати</button>
  </form>
 </dialog>
@@ -599,6 +607,55 @@ dialog label.l{font-size:13px;color:var(--muted)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const DESIGN_GROUPS = {
+  gd_branding: "1. Брендинг та фірмовий стиль",
+  gd_digital: "2. Діджитал-дизайн і соцмережі",
+  gd_web: "3. Веб-дизайн та інтерфейси (суміжно з UI/UX)",
+  gd_pres: "4. Презентації та комерційні матеріали",
+  gd_print: "5. Поліграфія та додрукарська підготовка (Pre-press)",
+  gd_motion: "6. Візуальний контент, фото та моушн",
+  gd_process: "7. Процеси, комунікація та систематизація"
+};
+
+const DESIGN_DETAILS = {
+  gd_logo: ["Розробка логотипу", "Основний знак, текстова версія, адаптивні варіанти (фавікон, іконки для соцмереж) і правила їх використання."],
+  gd_identity: ["Візуальна ідентичність", "Підбір кольорової палітри (CMYK, RGB, Pantone, HEX), шрифтових пар, патернів, фірмових елементів та іконок."],
+  gd_brandbook: ["Брендбук / гайдлайн", "Інструкція з використання логотипу, кольорів, типографіки, фотостилю та макетів."],
+  gd_redesign: ["Редизайн бренду", "Оновлення й осучаснення стилю зі збереженням упізнаваності."],
+
+  gd_soc_creo: ["Креативи для соцмереж", "Пости, сторіс, каруселі, обкладинки для Reels/YouTube, шаблони для команди."],
+  gd_profiles: ["Оформлення профілів", "Аватарки, шапки для Telegram, LinkedIn, YouTube, Facebook та іконки для хайлайтс."],
+  gd_banners: ["Рекламні банери", "Статична й анімована графіка для Google Ads, Meta Ads, сайтів і маркетплейсів."],
+  gd_email: ["Email-розсилки", "Дизайн і верстка листів, промо-блоків та хедерів."],
+  gd_infog: ["Інфографіка й картки товарів", "Наочна подача характеристик і переваг (для маркетплейсів, каталогів, презентацій)."],
+
+  gd_sites: ["Сайти й лендинги", "Структура, візуальна концепція та адаптивні макети у Figma (Desktop, Tablet, Mobile)."],
+  gd_web_gfx: ["Графіка для сайту", "Промо-екрани, поп-апи, банери акцій."],
+  gd_assets: ["Підготовка асетів для розробки", "Нарізка макетів, експорт іконок (SVG), оптимізація зображень (WebP, PNG, JPG)."],
+  gd_tools: ["Онлайн-інструменти", "Візуальне оформлення калькуляторів, форм замовлень та особистих кабінетів."],
+
+  gd_sales_deck: ["Продаючі й корпоративні презентації", "Комерційні пропозиції, пітч-деки, звіти, каталоги."],
+  gd_dataviz: ["Візуалізація даних", "Графіки, діаграми, таблиці, таймлайни, технічні схеми."],
+  gd_deck_tpl: ["Шаблони презентацій", "Зручні майстер-слайди (PowerPoint, Keynote, Google Slides, Figma) для самостійного наповнення командою."],
+
+  gd_promo_print: ["Рекламна поліграфія", "Візитки, флаєри, буклети, ліфлети, постери, білборди, сітілайти."],
+  gd_multipage: ["Багатосторінкова верстка", "Каталоги, журнали, брошури, прайс-листи, річні звіти."],
+  gd_packaging: ["Упаковка та POS-матеріали", "Коробки, етикетки, пакети, воблери, шелфтокери, виставкові стенди, мерч."],
+  gd_prepress: ["Підготовка до друку", "Переведення в CMYK, вильоти під обріз (bleeds), безпечні поля, шрифти у кривих, 300 dpi."],
+  gd_spec_print: ["Спецтехнології друку", "Підготовка макетів під вибірковий лак, тиснення фольгою, конгрев, висічку (штанцформи), оверпринт і ламінацію."],
+
+  gd_retouch: ["Ретуш і колажі", "Кольорокорекція, видалення фону, фотомонтаж і заміна деталей."],
+  gd_ai_gfx: ["ШІ-графіка (AI-генерація)", "Створення концептів, фонів та унікальних ілюстрацій із подальшим доопрацюванням."],
+  gd_mockups: ["Мокапи й 3D-візуалізація", "Примірка дизайну на упаковку, інтер’єри, мерч або екрани пристроїв."],
+  gd_motion: ["Базовий моушн-дизайн", "Проста анімація банерів, текстів, логотипів чи сторіс (GIF, MP4)."],
+
+  gd_brief: ["Брифінг і аналітика", "Збір вимог, аналіз цільової аудиторії та конкурентів."],
+  gd_moodboard: ["Референси й мудборди", "Пошук і узгодження візуального напряму."],
+  gd_edits: ["Правки й узгодження", "Аргументація рішень, внесення змін за ТЗ."],
+  gd_files: ["Порядок у файлах", "Організація шарів, архівування вихідників, ведення бібліотек шрифтів та іконок (SVG)."],
+  gd_vendors: ["Робота з підрядниками", "Передача макетів у друкарні, таргетологам, SMM-никам або розробникам і контроль якості."]
+};
+
 const PRICES = {
   currencies: { UAH: { rate: 1, sym: "₴", loc: "uk-UA", round: 50 }, USD: { rate: 0.024, sym: "$", loc: "en-US", round: 5 }, EUR: { rate: 0.0222, sym: "€", loc: "de-DE", round: 5 }, PLN: { rate: 0.097, sym: "zł", loc: "pl-PL", round: 10 } },
   spread: { low: 0.92, high: 1.15 },
@@ -608,17 +665,71 @@ const PRICES = {
     { id: "smm", icon: "smm", packages: [{ id: "start", price: 4500, m: 1, w: 1 }, { id: "std", price: 8000, m: 1, w: 1 }, { id: "pro", price: 13500, m: 1, w: 1 }], extras: [{ id: "posts", price: 250, m: 1, max: 40 }, { id: "stories", price: 80, m: 1, max: 80 }, { id: "reels", price: 700, m: 1, max: 20 }, { id: "shoot", price: 2000, m: 1, max: 6 }, { id: "report", price: 600, m: 1, max: 0 }] },
     { id: "target", icon: "target", packages: [{ id: "start", price: 3000, m: 1, w: 1 }, { id: "std", price: 5500, m: 1, w: 1 }, { id: "pro", price: 9000, m: 1, w: 1 }], extras: [{ id: "campaign", price: 1200, m: 1, max: 8 }, { id: "creo", price: 350, m: 1, max: 30 }, { id: "retarget", price: 1000, m: 1, max: 0 }] },
     { id: "marketing", icon: "marketing", packages: [{ id: "audit", price: 3500, m: 0, w: 1 }, { id: "strategy", price: 6500, m: 0, w: 2 }, { id: "support", price: 11000, m: 1, w: 1 }], extras: [{ id: "consult", price: 600, m: 0, max: 15 }, { id: "funnel", price: 3000, m: 0, max: 0 }] },
-    { id: "design", icon: "design", packages: [{ id: "logo", price: 2500, m: 0, w: 2 }, { id: "style", price: 6000, m: 0, w: 3 }, { id: "brandbook", price: 12000, m: 0, w: 4 }], extras: [{ id: "banner", price: 300, m: 0, max: 40 }, { id: "templ", price: 1200, m: 0, max: 8 }, { id: "source", price: 700, m: 0, max: 0 }] },
+    { id: "design", icon: "design", packages: [{ id: "logo", price: 2500, m: 0, w: 2 }, { id: "style", price: 6000, m: 0, w: 3 }, { id: "brandbook", price: 12000, m: 0, w: 4 }], extras: [
+      { id: "gd_logo", grp: "gd_branding", price: 2500, m: 0, max: 0 },
+      { id: "gd_identity", grp: "gd_branding", price: 6000, m: 0, max: 0 },
+      { id: "gd_brandbook", grp: "gd_branding", price: 8500, m: 0, max: 0 },
+      { id: "gd_redesign", grp: "gd_branding", price: 4500, m: 0, max: 0 },
+
+      { id: "gd_soc_creo", grp: "gd_digital", price: 350, m: 0, max: 40 },
+      { id: "gd_profiles", grp: "gd_digital", price: 1200, m: 0, max: 0 },
+      { id: "gd_banners", grp: "gd_digital", price: 450, m: 0, max: 30 },
+      { id: "gd_email", grp: "gd_digital", price: 1800, m: 0, max: 10 },
+      { id: "gd_infog", grp: "gd_digital", price: 600, m: 0, max: 30 },
+
+      { id: "gd_sites", grp: "gd_web", price: 7500, m: 0, max: 0 },
+      { id: "gd_web_gfx", grp: "gd_web", price: 900, m: 0, max: 15 },
+      { id: "gd_assets", grp: "gd_web", price: 1200, m: 0, max: 0 },
+      { id: "gd_tools", grp: "gd_web", price: 3500, m: 0, max: 0 },
+
+      { id: "gd_sales_deck", grp: "gd_pres", price: 4200, m: 0, max: 0 },
+      { id: "gd_dataviz", grp: "gd_pres", price: 500, m: 0, max: 25 },
+      { id: "gd_deck_tpl", grp: "gd_pres", price: 2800, m: 0, max: 0 },
+
+      { id: "gd_promo_print", grp: "gd_print", price: 900, m: 0, max: 20 },
+      { id: "gd_multipage", grp: "gd_print", price: 350, m: 0, max: 60 },
+      { id: "gd_packaging", grp: "gd_print", price: 3800, m: 0, max: 10 },
+      { id: "gd_prepress", grp: "gd_print", price: 700, m: 0, max: 0 },
+      { id: "gd_spec_print", grp: "gd_print", price: 1400, m: 0, max: 0 },
+
+      { id: "gd_retouch", grp: "gd_motion", price: 300, m: 0, max: 40 },
+      { id: "gd_ai_gfx", grp: "gd_motion", price: 550, m: 0, max: 20 },
+      { id: "gd_mockups", grp: "gd_motion", price: 650, m: 0, max: 20 },
+      { id: "gd_motion", grp: "gd_motion", price: 1200, m: 0, max: 15 },
+
+      { id: "gd_brief", grp: "gd_process", price: 1500, m: 0, max: 0 },
+      { id: "gd_moodboard", grp: "gd_process", price: 1200, m: 0, max: 0 },
+      { id: "gd_edits", grp: "gd_process", price: 600, m: 0, max: 10 },
+      { id: "gd_files", grp: "gd_process", price: 900, m: 0, max: 0 },
+      { id: "gd_vendors", grp: "gd_process", price: 1400, m: 0, max: 0 }
+    ] },
     { id: "grant", icon: "grant", packages: [{ id: "consult", price: 1500, m: 0, w: 1 }, { id: "full", price: 6000, m: 0, w: 3 }, { id: "support", price: 10500, m: 0, w: 5 }], extras: [{ id: "budget", price: 1500, m: 0, max: 0 }, { id: "pitch", price: 1800, m: 0, max: 0 }] },
     { id: "courses", icon: "courses", packages: [{ id: "group", price: 2200, m: 0, w: 4 }, { id: "mini", price: 4000, m: 0, w: 4 }, { id: "solo", price: 7500, m: 0, w: 4 }], extras: [{ id: "extra", price: 450, m: 0, max: 16 }, { id: "mentor", price: 1500, m: 0, max: 0 }] }
   ]
 };
 
+const EXT_INFO = {
+  posts: ["Додаткові пости", "Написання тексту, дизайн візуалу та підготовка до публікації."],
+  stories: ["Додаткові сторіс", "Оформлення серії сторіс під акції, прогріви та рубрики."],
+  reels: ["Додаткові Reels", "Ідея, сценарій, монтаж, субтитри та обкладинка."],
+  shoot: ["Виїзна зйомка", "Зйомка контенту на локації для соцмереж і реклами."],
+  report: ["Детальний звіт", "Аналітика охоплень, залученості та рекомендації на наступний місяць."],
+  campaign: ["Додаткова кампанія", "Налаштування ще однієї рекламної кампанії під нову ціль чи продукт."],
+  creo: ["Додаткові креативи", "Статичні чи відео-креативи для тестування в рекламі."],
+  retarget: ["Ретаргетинг", "Повернення користувачів, які вже взаємодіяли з брендом."],
+  consult: ["Консультація (год)", "Онлайн-розбір вашого маркетингу та конкретних точок росту."],
+  funnel: ["Воронка продажів", "Побудова маршруту клієнта від першого дотику до заявки."],
+  budget: ["Детальний кошторис", "Фінансова частина та обґрунтування витрат для гранту."],
+  pitch: ["Презентація / пітч", "Візуальна презентація проєкту для донорів або комісії."],
+  extra: ["Додаткове заняття", "Індивідуальний урок для відпрацювання теми або фідбеку."],
+  mentor: ["Менторство", "Персональний супровід, перевірка робіт та відповіді на питання."]
+};
+
 const I18N = {
   uk: {
     nav_services: "Послуги", nav_why: "Чому ми?", nav_calc: "Калькулятор", nav_reviews: "Відгуки", nav_faq: "FAQ", nav_contact: "Контакти",
-    bot_nav: "Консультант", bot_eyebrow: "AI-гід по сайту", bot_title: "Є питання щодо послуг, пакетів чи цін?",
-    bot_sub: "Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та підказати наступний крок.",
+    bot_nav: "Консультант", bot_eyebrow: "Розумний гід по сайту", bot_title: "Є питання щодо послуг, пакетів чи цін?",
+    bot_sub: "Робот стоїть на місці й готовий пояснити: що таке SMM та маркетинг, які є пакети, з чого формується ціна та допомогти обрати формат.",
     bot_cta: "Почати розмову",
     btn_estimate: "Розрахунок", btn_call: "Зателефонувати", btn_call_num: "Зателефонувати 063 240 07 37", btn_close: "Закрити",
     btn_prev: "← Назад", btn_next: "Далі →", btn_send_req: "Залишити заявку", btn_send: "Надіслати", btn_cancel: "Скасувати", btn_done: "Готово", btn_subscribe: "Підписатись",
@@ -628,7 +739,7 @@ const I18N = {
     manifesto: "Ми не про гучні слова. Ми знімаємо відео, ведемо сторінки, налаштовуємо рекламу, малюємо дизайн і пишемо гранти — щоб ваші клієнти нарешті вас знайшли.",
     svc_title: "Які послуги ми надаємо?", svc_lead: "У Vandals ми знімаємо стрес з управління маркетингом і даємо результат у вигляді нових лідів.",
     feat_title: "Чому варто обирати нас?",
-    calc_cta_title: "Розрахуйте вартість за хвилину", calc_cta_lead: "Інтерактивний повноекранний конфігуратор: пакети, окремі опції, знижки за термін і реальні стартові ціни.",
+    calc_cta_title: "Розрахуйте вартість за хвилину", calc_cta_lead: "Інтерактивний повноекранний конфігуратор: пакети, окремі опції, знижки за термін, повний прайс графічного дизайнера та підказки «i».",
     calc_open_btn: "Відкрити калькулятор →", tag_real_prices: "Адекватні ціни", tag_instant: "Миттєвий перерахунок", tag_currencies: "UAH / USD / EUR / PLN",
     rev_title: "Нам довіряють компанії", faq_title: "Відповіді на запитання",
     cta_badge: "Є вільні місця цього місяця", cta_title: "Готові покращити свій бізнес?", cta_lead: "Запишіться на безкоштовну консультацію!",
@@ -637,9 +748,9 @@ const I18N = {
     ok_title: "Дякуємо!", ok_text: "Заявку отримано — ми зв'яжемося з вами найближчим часом.",
     calc_approx: "Орієнтовно", per_mo: "/міс", one_time: "разово", popular: "Популярний", no_pkg: "Без пакета", no_pkg_sub: "Лише окремі послуги далі",
     steps: ["Послуги","Пакети","Додатково","Терміни","Підсумок"],
-    s0_t: "Що вам потрібно?", s0_s: "Оберіть один або кілька напрямів.",
+    s0_t: "Що вам потрібно?", s0_s: "Оберіть один або кілька напрямів (натискайте «i» для деталей).",
     s1_t: "Оберіть пакет", s1_s: "Готові набори для кожного напряму.",
-    s2_t: "Додаткові опції", s2_s: "Необов'язково — можна одразу перейти далі.",
+    s2_t: "Додаткові опції", s2_s: "Тут зібрані всі окремі послуги, включно з 30 позиціями графічного дизайнера. Натискайте «i», щоб дізнатися деталі.",
     s3_t: "Терміни", s3_s: "Оберіть тривалість співпраці та швидкість запуску.",
     s4_t: "Ваш кошторис", s4_s: "Орієнтовний діапазон — фінальну суму узгоджуємо після брифу.",
     dur_q: "Тривалість співпраці", dur_none: "У вас лише разові послуги — термін не потрібен.", urg_q: "Швидкість запуску",
@@ -651,12 +762,18 @@ const I18N = {
       smm: ["SMM і відео","Ведення сторінки, контент, Reels","Контент-план, пости, сторіс, відео та просування бренду в соцмережах."],
       target: ["Таргет","Реклама в Instagram та Facebook","Налаштування рекламних кампаній, креативів та оптимізація заявок."],
       marketing: ["Маркетинг","Аналіз ринку та план дій","Аудит, стратегія просування, позиціонування та супровід."],
-      design: ["Графічний дизайн","Логотип, стиль, візуали","Візуальна айдентика бренду для соцмереж, сайту та друку."],
+      design: ["Графічний дизайн","Брендинг, діджитал, веб, поліграфія","Повний спектр: від логотипу й брендбуку до UI-асетів, презентацій, pre-press та моушн-дизайну."],
       grant: ["Написання грантів","Заявка під ключ","Підготовка грантової заявки, бюджету та пакету документів."],
       courses: ["Курси дизайну","Навчання з нуля","Практичне навчання графічного дизайну з розбором робіт."]
     },
     pkg: { start: "Старт", std: "Стандарт", pro: "Преміум", audit: "Аудит", strategy: "Стратегія", support: "Супровід", logo: "Логотип", style: "Фірмовий стиль", brandbook: "Брендбук", consult: "Консультація", full: "Під ключ", group: "Група", mini: "Міні-група", solo: "Індивідуально" },
-    ext: { posts: "Додаткові пости", stories: "Додаткові сторіс", reels: "Додаткові Reels", shoot: "Виїзна зйомка", report: "Детальний звіт", campaign: "Додаткова кампанія", creo: "Додаткові креативи", retarget: "Ретаргетинг", consult: "Консультація (год)", funnel: "Воронка продажів", banner: "Банер / креатив", templ: "Шаблони сторіс", source: "Відкриті файли", budget: "Детальний кошторис", pitch: "Презентація / пітч", extra: "Додаткове заняття", mentor: "Менторство" },
+    ext: {
+      posts: "Додаткові пости", stories: "Додаткові сторіс", reels: "Додаткові Reels", shoot: "Виїзна зйомка", report: "Детальний звіт",
+      campaign: "Додаткова кампанія", creo: "Додаткові креативи", retarget: "Ретаргетинг",
+      consult: "Консультація (год)", funnel: "Воронка продажів",
+      budget: "Детальний кошторис", pitch: "Презентація / пітч",
+      extra: "Додаткове заняття", mentor: "Менторство"
+    },
     feats: [
       ["Створення під ключ","Продуманий дизайн і структура, щоб клієнти одразу розуміли вашу пропозицію."],
       ["Управління","Системний підхід: кожен елемент маркетингу працює на спільний результат."],
@@ -673,15 +790,15 @@ const I18N = {
     ],
     faqs: [
       ["Коли я побачу результат?","Запуск займає близько 14 днів. Перші показники фіксуємо одразу після старту."],
-      ["Що входить у роботу?","Аналіз і стратегія, візуальний стиль, SMM, реклама та грантові заявки — усе на вибір у калькуляторі."],
+      ["Що входить у роботу?","Аналіз і стратегія, повний спектр графічного дизайну, SMM, реклама та грантові заявки — усе на вибір у калькуляторі."],
       ["Чи потрібно мені в цьому розбиратись?","Ні, ми беремо маркетинг на себе та пояснюємо кожен крок простою мовою."],
       ["Як ви вимірюєте успіх?","За кількістю та вартістю заявок, охопленням і конверсією."]
     ]
   },
   en: {
     nav_services: "Services", nav_why: "Why us?", nav_calc: "Calculator", nav_reviews: "Reviews", nav_faq: "FAQ", nav_contact: "Contact",
-    bot_nav: "Assistant", bot_eyebrow: "Site AI Guide", bot_title: "Questions about services, packages, or pricing?",
-    bot_sub: "The robot stays right here and explains SMM, marketing, packages, pricing logic, and your next step.",
+    bot_nav: "Assistant", bot_eyebrow: "Smart Site Guide", bot_title: "Questions about services, packages, or pricing?",
+    bot_sub: "The robot stays right here and explains SMM, marketing, packages, pricing logic, and helps you pick the right format.",
     bot_cta: "Start conversation",
     btn_estimate: "Estimate", btn_call: "Call us", btn_call_num: "Call 063 240 07 37", btn_close: "Close",
     btn_prev: "← Back", btn_next: "Next →", btn_send_req: "Send request", btn_send: "Submit", btn_cancel: "Cancel", btn_done: "Done", btn_subscribe: "Subscribe",
@@ -691,7 +808,7 @@ const I18N = {
     manifesto: "We skip the buzzwords. We shoot video, run socials, launch ads, design brands, and write grants — so your customers finally find you.",
     svc_title: "What services do we offer?", svc_lead: "At Vandals, we take the stress out of managing marketing and deliver qualified leads.",
     feat_title: "Why choose us?",
-    calc_cta_title: "Estimate cost in one minute", calc_cta_lead: "Interactive fullscreen configurator: packages, add-ons, duration discounts, and realistic starter pricing.",
+    calc_cta_title: "Estimate cost in one minute", calc_cta_lead: "Interactive fullscreen configurator with packages, 30 graphic design items, and info pop-ups.",
     calc_open_btn: "Open calculator →", tag_real_prices: "Fair pricing", tag_instant: "Instant total", tag_currencies: "UAH / USD / EUR / PLN",
     rev_title: "Trusted by businesses", faq_title: "Frequently asked questions",
     cta_badge: "Slots open this month", cta_title: "Ready to grow your business?", cta_lead: "Book a free consultation!",
@@ -702,7 +819,7 @@ const I18N = {
     steps: ["Services","Packages","Add-ons","Timeline","Summary"],
     s0_t: "What do you need?", s0_s: "Select one or more directions.",
     s1_t: "Choose a package", s1_s: "Ready-made bundles for each service.",
-    s2_t: "Add-ons", s2_s: "Optional — feel free to skip to the next step.",
+    s2_t: "Add-ons", s2_s: "Optional — click “i” next to any item for details.",
     s3_t: "Timeline", s3_s: "Select contract duration and launch speed.",
     s4_t: "Your estimate", s4_s: "Estimated range — final price confirmed after brief.",
     dur_q: "Collaboration duration", dur_none: "One-time services only — duration not needed.", urg_q: "Launch speed",
@@ -714,12 +831,18 @@ const I18N = {
       smm: ["SMM & Video","Management, content, Reels","Content plan, posts, stories, video, and social growth."],
       target: ["Paid Ads","Instagram & Facebook Ads","Campaign setup, creatives, and lead optimization."],
       marketing: ["Marketing","Market analysis & roadmap","Audit, promotion strategy, positioning, and support."],
-      design: ["Graphic Design","Logo, identity, visuals","Brand identity for social media, web, and print."],
+      design: ["Graphic Design","Branding, digital, web, print","Full suite from logos and brandbooks to UI assets, decks, pre-press and motion."],
       grant: ["Grant Writing","Turnkey application","Grant application writing, budget, and documents."],
       courses: ["Design Courses","Learn from scratch","Hands-on graphic design training with feedback."]
     },
     pkg: { start: "Start", std: "Standard", pro: "Premium", audit: "Audit", strategy: "Strategy", support: "Support", logo: "Logo", style: "Brand Identity", brandbook: "Brandbook", consult: "Consultation", full: "Turnkey", group: "Group", mini: "Mini-group", solo: "1-on-1" },
-    ext: { posts: "Extra posts", stories: "Extra stories", reels: "Extra Reels", shoot: "On-site shoot", report: "Detailed report", campaign: "Extra campaign", creo: "Extra creatives", retarget: "Retargeting", consult: "Consultation (hr)", funnel: "Sales funnel", banner: "Banner / creative", templ: "Story templates", source: "Source files", budget: "Detailed budget", pitch: "Pitch deck", extra: "Extra lesson", mentor: "Mentorship" },
+    ext: {
+      posts: "Extra posts", stories: "Extra stories", reels: "Extra Reels", shoot: "On-site shoot", report: "Detailed report",
+      campaign: "Extra campaign", creo: "Extra creatives", retarget: "Retargeting",
+      consult: "Consultation (hr)", funnel: "Sales funnel",
+      budget: "Detailed budget", pitch: "Pitch deck",
+      extra: "Extra lesson", mentor: "Mentorship"
+    },
     feats: [
       ["Turnkey creation","Clear design and structure so clients understand your offer immediately."],
       ["Management","A unified system where every element drives results."],
@@ -736,7 +859,7 @@ const I18N = {
     ],
     faqs: [
       ["When will I see results?","Launch takes around 14 days. Initial metrics are tracked right from day one."],
-      ["What is included?","Strategy, design, SMM, paid ads, and grants — pick what you need in the calculator."],
+      ["What is included?","Strategy, full graphic design suite, SMM, paid ads, and grants."],
       ["Do I need marketing experience?","No, we handle everything and explain every step clearly."],
       ["How do you measure success?","By lead volume, cost per lead, reach, and conversion rate."]
     ]
@@ -754,7 +877,7 @@ const I18N = {
     manifesto: "Nie robimy szumu. Kręcimy wideo, prowadzimy profile, ustawiamy reklamy, projektujemy i piszemy granty — aby klienci Cię znaleźli.",
     svc_title: "Jakie usługi oferujemy?", svc_lead: "W Vandals zdejmujemy stres z zarządzania marketingiem i dostarczamy nowe leady.",
     feat_title: "Dlaczego warto nas wybrać?",
-    calc_cta_title: "Oblicz koszt w minutę", calc_cta_lead: "Interaktywny konfigurator pełnoekranowy: pakiety, opcje dodatkowe, rabaty i realne ceny startowe.",
+    calc_cta_title: "Oblicz koszt w minutę", calc_cta_lead: "Interaktywny konfigurator z pełną listą 30 usług graficznych i podpowiedziami.",
     calc_open_btn: "Otwórz kalkulator →", tag_real_prices: "Uczciwe ceny", tag_instant: "Natychmiastowa wycena", tag_currencies: "UAH / USD / EUR / PLN",
     rev_title: "Zaufały nam firmy", faq_title: "Często zadawane pytania",
     cta_badge: "Wolne terminy w tym miesiącu", cta_title: "Gotowy na rozwój biznesu?", cta_lead: "Umów się na bezpłatną konsultację!",
@@ -765,7 +888,7 @@ const I18N = {
     steps: ["Usługi","Pakiety","Dodatki","Termin","Podsumowanie"],
     s0_t: "Czego potrzebujesz?", s0_s: "Wybierz jeden lub kilka kierunków.",
     s1_t: "Wybierz pakiet", s1_s: "Gotowe zestawy dla każdej usługi.",
-    s2_t: "Opcje dodatkowe", s2_s: "Opcjonalnie — możesz przejść dalej.",
+    s2_t: "Opcje dodatkowe", s2_s: "Kliknij „i” obok pozycji, aby zobaczyć opis.",
     s3_t: "Termin", s3_s: "Wybierz długość współpracy i tempo startu.",
     s4_t: "Twój kosztorys", s4_s: "Zakres szacunkowy — dokładną cenę ustalamy po briefie.",
     dur_q: "Długość współpracy", dur_none: "Tylko usługi jednorazowe — okres nie jest potrzebny.", urg_q: "Tempo startu",
@@ -777,12 +900,18 @@ const I18N = {
       smm: ["SMM i wideo","Prowadzenie profilu, Reels","Plan treści, posty, stories, wideo i promocja marki."],
       target: ["Reklama Paid","Instagram i Facebook Ads","Konfiguracja kampanii, kreacje i optymalizacja leadów."],
       marketing: ["Marketing","Analiza rynku i plan","Audyt, strategia promocji, pozycjonowanie i wsparcie."],
-      design: ["Grafika","Logo, styl, wizualizacje","Identyfikacja wizualna do sieci i druku."],
+      design: ["Grafika","Branding, digital, web, druk","Pełna oferta: logo, brandbook, UI, prezentacje, pre-press i motion."],
       grant: ["Granty","Wniosek pod klucz","Przygotowanie wniosku grantowego, budżetu i dokumentów."],
       courses: ["Kursy grafiki","Nauka od podstaw","Praktyczna nauka projektowania graficznego."]
     },
     pkg: { start: "Start", std: "Standard", pro: "Premium", audit: "Audyt", strategy: "Strategia", support: "Wsparcie", logo: "Logo", style: "Identyfikacja", brandbook: "Brandbook", consult: "Konsultacja", full: "Pod klucz", group: "Grupa", mini: "Mini-grupa", solo: "Indywidualnie" },
-    ext: { posts: "Dodatkowe posty", stories: "Dodatkowe stories", reels: "Dodatkowe Reels", shoot: "Sesja wyjazdowa", report: "Szczegółowy raport", campaign: "Dodatkowa kampania", creo: "Dodatkowe kreacje", retarget: "Retargeting", consult: "Konsultacja (godz.)", funnel: "Lejek sprzedaży", banner: "Baner / kreacja", templ: "Szablony stories", source: "Pliki źródłowe", budget: "Szczegółowy budżet", pitch: "Prezentacja / pitch", extra: "Dodatkowa lekcja", mentor: "Mentoring" },
+    ext: {
+      posts: "Dodatkowe posty", stories: "Dodatkowe stories", reels: "Dodatkowe Reels", shoot: "Sesja wyjazdowa", report: "Szczegółowy raport",
+      campaign: "Dodatkowa kampania", creo: "Dodatkowe kreacje", retarget: "Retargeting",
+      consult: "Konsultacja (godz.)", funnel: "Lejek sprzedaży",
+      budget: "Szczegółowy budżet", pitch: "Prezentacja / pitch",
+      extra: "Dodatkowa lekcja", mentor: "Mentoring"
+    },
     feats: [
       ["Pod klucz","Przemyślany design i struktura."],
       ["Zarządzanie","Spójny system pracujący na wynik."],
@@ -799,7 +928,7 @@ const I18N = {
     ],
     faqs: [
       ["Kiedy zobaczę efekty?","Start zajmuje ok. 14 dni. Pierwsze wyniki mierzymy od razu."],
-      ["Co wchodzi w skład?","Strategia, design, SMM, reklama i granty — wybierz w kalkulatorze."],
+      ["Co wchodzi w skład?","Strategia, pełny zakres grafiki, SMM, reklama i granty."],
       ["Czy muszę się na tym znać?","Nie, zajmujemy się wszystkim i tłumaczymy prostym językiem."],
       ["Jak mierzycie sukces?","Liczbą i kosztem leadów, zasięgiem oraz konwersją."]
     ]
@@ -812,6 +941,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let lang = localStorage.getItem("lang") || "uk";
 if (!I18N[lang]) lang = "uk";
 const T = () => I18N[lang];
+
+const getExtTitle = id => (DESIGN_DETAILS[id] && DESIGN_DETAILS[id][0]) || T().ext[id] || id;
+const getExtDesc = id => (DESIGN_DETAILS[id] && DESIGN_DETAILS[id][1]) || (EXT_INFO[id] && EXT_INFO[id][1]) || "";
 
 const ICONS = {
   smm: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
@@ -829,80 +961,104 @@ const ICONS = {
 };
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg>`;
 
-/* CHAT KNOWLEDGE BASE + PRESETS */
-const CHAT_PRESETS = [
+/* SMART INTERACTIVE CHAT ASSISTANT */
+const THINK_PHRASES = [
+  "Ох, цікаве завдання! Хвилиночку, думаю…",
+  "Хвилиночку, рахую…",
+  "Секундочку, збираю найкращу відповідь…",
+  "Ага, гарне запитання! Зараз усе розкладу по поличках…",
+  "Перевіряю наші пакети та прайс…"
+];
+
+const DEFAULT_PRESETS = [
   "Що таке SMM?",
   "Що таке маркетинг?",
+  "Послуги графічного дизайнера",
   "Які є пакети?",
   "Звідки базується ціна?",
-  "Таргет і дизайн",
-  "Гранти та курси",
   "Слава Україні!"
 ];
 
 const CHAT_KB = [
   {
     keys: ["слава україні", "слава украине", "slava ukraini"],
-    reply: "Героям Слава! 🇺🇦 Радий допомогти — запитуй про SMM, маркетинг, пакети чи вартість."
+    reply: "Героям Слава! 🇺🇦\nЗавжди радий допомогти — підказати щось по SMM, дизайну, пакетах чи вартості?",
+    followUps: ["Що таке SMM?", "Послуги графічного дизайнера", "Звідки базується ціна?"]
   },
   {
     keys: ["героям слава"],
-    reply: "Смерть ворогам! Як можу допомогти з просуванням твого бізнесу?"
+    reply: "Смерть ворогам! 💪 А тепер повернімося до росту твого бізнесу — яка задача зараз у пріоритеті?",
+    followUps: ["Які є пакети?", "Таргет і дизайн"]
   },
   {
     keys: ["smm", "смм", "reels", "рілс", "сторіс", "контент"],
-    reply: "SMM (Social Media Marketing) — це системне ведення соцмереж: стратегія, контент-план, пости, сторіс, Reels, зйомки та утримання аудиторії.\nУ нас є пакети Старт (4 500 ₴), Стандарт (8 000 ₴) та Преміум (13 500 ₴) на місяць."
+    reply: "SMM — це системне ведення соцмереж: стратегія, контент-план, пости, сторіс, Reels, зйомки та утримання аудиторії.\nПакети: Старт (4 500 ₴), Стандарт (8 000 ₴), Преміум (13 500 ₴) на місяць.\n\nПідкажи: тобі потрібне ведення під ключ чи лише окремі Reels / пости?",
+    followUps: ["Що таке маркетинг?", "Звідки базується ціна?", "Які є пакети?"]
   },
   {
     keys: ["маркетинг", "аудит", "стратег", "воронка"],
-    reply: "Маркетинг — це ширша система: аналіз ринку, позиціонування, воронка продажів, зв'язка реклами та контенту, щоб бізнес отримував заявки не випадково, а прогнозовано.\nДоступні: Аудит (3 500 ₴), Стратегія (6 500 ₴), Супровід (11 000 ₴/міс)."
+    reply: "Маркетинг — це система залучення клієнтів: аналіз ринку, позиціонування, воронка продажів та зв’язка реклами з контентом.\nВаріанти: Аудит (3 500 ₴), Стратегія (6 500 ₴), Супровід (11 000 ₴/міс).\n\nДля якої ніші зараз плануєш просування?",
+    followUps: ["Таргет і реклама", "Звідки базується ціна?", "Які є пакети?"]
+  },
+  {
+    keys: ["дизайн", "графічн", "лого", "брендбук", "айдентик", "pre-press", "поліграф", "упаковк", "презентац"],
+    reply: "Ох, у нас якраз оновлено повний прайс графічного дизайнера — аж 30 позицій у 7 напрямах:\n1. Брендинг та фірмовий стиль\n2. Діджитал-дизайн і соцмережі\n3. Веб-дизайн (UI/UX)\n4. Презентації й візуалізація даних\n5. Поліграфія та pre-press\n6. Ретуш, ШІ-графіка, мокапи та моушн\n7. Брифінг, мудборди, файли й підрядники\n\nУ калькуляторі біля кожної позиції є кнопка «i» з детальним описом. Тобі ближче брендинг, соцмережі чи поліграфія?",
+    followUps: ["Звідки базується ціна?", "Які є пакети?", "Контакти"]
   },
   {
     keys: ["пакет", "пакети", "тарифи", "напрям"],
-    reply: "У Vandals 6 напрямів із готовими пакетами:\n• SMM і відео (4 500 – 13 500 ₴/міс)\n• Таргет (3 000 – 9 000 ₴/міс)\n• Маркетинг (від 3 500 ₴)\n• Графічний дизайн (2 500 – 12 000 ₴)\n• Гранти (1 500 – 10 500 ₴)\n• Курси дизайну (2 200 – 7 500 ₴)"
+    reply: "У Vandals 6 напрямів із готовими пакетами:\n• SMM і відео (4 500 – 13 500 ₴/міс)\n• Таргет (3 000 – 9 000 ₴/міс)\n• Маркетинг (від 3 500 ₴)\n• Графічний дизайн (2 500 – 12 000 ₴ + 30 окремих опцій)\n• Гранти (1 500 – 10 500 ₴)\n• Курси дизайну (2 200 – 7 500 ₴)\n\nХочеш, підкажу з чого краще стартувати саме під твій бюджет?",
+    followUps: ["Звідки базується ціна?", "Послуги графічного дизайнера", "Що таке SMM?"]
   },
   {
     keys: ["цін", "вартість", "базується", "складається", "бюджет", "знижк"],
-    reply: "Ціна базується на 4 речах:\n1. Обсяг робіт і пакет (разова задача чи щомісячний супровід).\n2. Додаткові опції (зйомки, креативи, ретаргетинг, звіти).\n3. Терміновість запуску (стандарт, +25% або +50%).\n4. Тривалість співпраці — даємо знижку 5% (3 міс.), 10% (6 міс.) або 15% (12 міс.)."
+    reply: "Хвилиночку, поясню прозоро — ціна базується на 4 факторах:\n1. Обраний пакет або окремі задачі.\n2. Додаткові опції (зйомки, pre-press, креативи, презентації тощо).\n3. Терміновість запуску (стандарт, +25% швидше, +50% терміново).\n4. Тривалість співпраці — знижка 5% (3 міс.), 10% (6 міс.) або 15% (12 міс.).\n\nЩо саме порахувати першочергово?",
+    followUps: ["Послуги графічного дизайнера", "Які є пакети?", "Таргет і реклама"]
   },
   {
     keys: ["таргет", "реклам", "facebook", "instagram", "ліди"],
-    reply: "Таргет — це платна реклама в Instagram і Facebook під конкретну аудиторію, гео та ціль (заявки, повідомлення, трафік). Пакети: Старт (3 000 ₴), Стандарт (5 500 ₴), Преміум (9 000 ₴) — рекламний бюджет у клієнта сплачується окремо."
-  },
-  {
-    keys: ["дизайн", "лого", "брендбук", "айдентик"],
-    reply: "Графічний дизайн закриває візуальну впізнаваність: Логотип (2 500 ₴), Фірмовий стиль (6 000 ₴), Брендбук (12 000 ₴) + банери, шаблони та вихідники."
+    reply: "Таргет — це платна реклама в Instagram і Facebook під конкретну аудиторію, гео та ціль (заявки, повідомлення, трафік). Пакети: Старт (3 000 ₴), Стандарт (5 500 ₴), Преміум (9 000 ₴).\nРекламний бюджет оплачується окремо в кабінет Meta.\n\nУже запускав рекламу раніше чи це буде перший старт?",
+    followUps: ["Що таке маркетинг?", "Звідки базується ціна?"]
   },
   {
     keys: ["грант", "гранти", "державн"],
-    reply: "Допомагаємо з грантовими заявками: від консультації (1 500 ₴) до підготовки заявки під ключ (6 000 ₴) і супроводу (10 500 ₴) з бюджетом та пітчем."
+    reply: "Допомагаємо з грантовими заявками: від консультації (1 500 ₴) до підготовки під ключ (6 000 ₴) і супроводу (10 500 ₴) із детальним кошторисом та пітчем.\nМаєш уже обрану програму чи потрібна допомога з підбором?",
+    followUps: ["Контакти", "Які є пакети?"]
   },
   {
     keys: ["курс", "навчан", "ментор"],
-    reply: "Курси графічного дизайну — практичне навчання з розбором робіт: Група (2 200 ₴), Міні-група (4 000 ₴), Індивідуально (7 500 ₴)."
+    reply: "Курси графічного дизайну — практичне навчання з розбором робіт: Група (2 200 ₴), Міні-група (4 000 ₴), Індивідуально (7 500 ₴).\nХочеш вчитися для фрилансу чи для власного бізнесу?",
+    followUps: ["Послуги графічного дизайнера", "Контакти"]
   },
   {
     keys: ["контакт", "телефон", "дзвінок", "інстаграм", "instagram"],
-    reply: "Зв'язатися з нами можна за телефоном 063 240 07 37, в Instagram @vandals.ua або через форму «Залишити заявку»."
+    reply: "Зв'язатися з командою можна за телефоном 063 240 07 37, в Instagram @vandals.ua або через форму «Залишити заявку».",
+    followUps: ["Які є пакети?", "Звідки базується ціна?"]
   },
   {
     keys: ["привіт", "вітаю", "добрий", "хай", "hello"],
-    reply: "Привіт! Я робот-гід Vandals. Можу пояснити, що таке SMM і маркетинг, показати пакети або розказати, з чого складається ціна."
+    reply: "Привіт! Я робот-гід Vandals. Можу пояснити, що таке SMM і маркетинг, розібрати 30 послуг графічного дизайнера або показати, з чого складається ціна.\nЗ чого почнемо?",
+    followUps: ["Що таке SMM?", "Послуги графічного дизайнера", "Звідки базується ціна?"]
   }
 ];
 
-function getBotReply(query) {
+function findBotAnswer(query) {
   const q = query.trim().toLowerCase();
-  if (!q) return "Напиши запитання або натисни одну з кнопок нижче.";
+  if (!q) return { reply: "Напиши запитання або обери кнопку нижче — я на місці й готовий допомогти.", followUps: DEFAULT_PRESETS.slice(0, 4) };
   for (const item of CHAT_KB) {
-    if (item.keys.some(k => q.includes(k))) return item.reply;
+    if (item.keys.some(k => q.includes(k))) return item;
   }
-  return "Цікаве питання! Найчастіше клієнти питають про SMM, маркетинг, пакети, ціноутворення або гранти. Обери кнопку нижче, відкрий калькулятор чи залиш заявку — і команда дасть точну відповідь під твій бізнес.";
+  return {
+    reply: "Цікавий запит! Я найкраще розбираюся у послугах Vandals: SMM, маркетинг, таргет, 30 позицій графічного дизайнера, гранти, курси й формування ціни.\nУточни, будь ласка: тебе цікавить просування, дизайн чи точний прорахунок у калькуляторі?",
+    followUps: ["Що таке SMM?", "Послуги графічного дизайнера", "Звідки базується ціна?", "Контакти"]
+  };
 }
 
 const chatDlg = $("#chatDlg");
 const chatLog = $("#chatLog");
+const chatStatus = $("#chatStatus");
 let chatInitialized = false;
+let botBusy = false;
 
 function appendMsg(text, who = "bot") {
   const div = document.createElement("div");
@@ -910,42 +1066,62 @@ function appendMsg(text, who = "bot") {
   div.textContent = text;
   chatLog.appendChild(div);
   chatLog.scrollTop = chatLog.scrollHeight;
+  return div;
 }
 
-function renderChatPresets() {
-  const html = CHAT_PRESETS.map(p => `<button class="preset-btn" type="button" data-q="${p}">${p}</button>`).join("");
-  $("#chatPresets").innerHTML = html;
-  $("#stationPresets").innerHTML = CHAT_PRESETS.slice(0, 5).map(p => `<button class="chip" type="button" data-q="${p}">${p}</button>`).join("");
+function renderChatPresets(list = DEFAULT_PRESETS) {
+  $("#chatPresets").innerHTML = list.map(p => `<button class="preset-btn" type="button" data-q="${p}">${p}</button>`).join("");
+  if (!$("#stationPresets").innerHTML) {
+    $("#stationPresets").innerHTML = DEFAULT_PRESETS.slice(0, 4).map(p => `<button class="chip" type="button" data-q="${p}">${p}</button>`).join("");
+  }
 }
 
 function openChat(initialQuestion = "") {
   setMenu(false);
   if (!chatInitialized) {
-    appendMsg("Привіт! Я стою тут на місці й готовий розкласти все по поличках: що таке SMM та маркетинг, які є пакети, з чого формується ціна та як швидко запуститись.");
+    appendMsg("Привіт! Я стою тут на місці й працюю як живий помічник.\nПоясню про SMM, маркетинг, пакети, 30 послуг графічного дизайнера чи ціноутворення.\nЯке завдання хочеш вирішити в першу чергу?");
+    renderChatPresets(DEFAULT_PRESETS);
     chatInitialized = true;
   }
   chatDlg.showModal();
-  if (initialQuestion) {
-    sendChatQuery(initialQuestion);
-  } else {
-    setTimeout(() => $("#chatInput").focus(), 50);
-  }
+  if (initialQuestion) sendChatQuery(initialQuestion);
+  else setTimeout(() => $("#chatInput").focus(), 50);
 }
 
 function sendChatQuery(text) {
   const clean = text.trim();
-  if (!clean) return;
+  if (!clean || botBusy) return;
+  botBusy = true;
   appendMsg(clean, "user");
-  const reply = getBotReply(clean);
-  setTimeout(() => appendMsg(reply, "bot"), 180);
+
+  const thinkLabel = THINK_PHRASES[Math.floor(Math.random() * THINK_PHRASES.length)];
+  chatStatus.textContent = thinkLabel;
+
+  const typingEl = document.createElement("div");
+  typingEl.className = "msg bot typing";
+  typingEl.innerHTML = `<span class="dots"><i></i><i></i><i></i></span><span>${thinkLabel}</span>`;
+  chatLog.appendChild(typingEl);
+  chatLog.scrollTop = chatLog.scrollHeight;
+
+  const res = findBotAnswer(clean);
+  const delay = 650 + Math.min(850, clean.length * 16);
+
+  setTimeout(() => {
+    typingEl.remove();
+    appendMsg(res.reply, "bot");
+    if (res.followUps) renderChatPresets(res.followUps);
+    chatStatus.textContent = "Онлайн · розумний гід по сайту";
+    botBusy = false;
+  }, delay);
 }
 
 $("#openChatBtn").addEventListener("click", () => openChat());
 $("#chatForm").addEventListener("submit", e => {
   e.preventDefault();
   const inp = $("#chatInput");
-  sendChatQuery(inp.value);
+  const val = inp.value;
   inp.value = "";
+  sendChatQuery(val);
 });
 document.addEventListener("click", e => {
   const btn = e.target.closest("[data-q]");
@@ -1023,7 +1199,7 @@ function initLogoIntro() {
 window.addEventListener("load", initLogoIntro);
 
 /* FULLSCREEN CALCULATOR */
-const S = { cats: ["smm"], pkg: { smm: "std" }, qty: {}, tog: {}, dur: 0, urg: "std", cur: "UAH", step: 0, reach: 1 };
+const S = { cats: ["design"], pkg: { design: "style" }, qty: {}, tog: {}, dur: 0, urg: "std", cur: "UAH", step: 0, reach: 1 };
 const fmt = uah => {
   const c = PRICES.currencies[S.cur];
   const v = Math.round((uah * c.rate) / c.round) * c.round;
@@ -1037,8 +1213,9 @@ function calc() {
     if (p) { lines.push({ cat: cid, label: T().pkg[p.id], amt: p.price, m: p.m }); p.m ? mon += p.price : one += p.price; w0 = Math.max(w0, p.w); }
     for (const x of c.extras) {
       const k = cid + ":" + x.id;
-      if (x.max) { const n = S.qty[k] || 0; if (n > 0) { const amt = n * x.price; lines.push({ cat: cid, label: `${T().ext[x.id]} × ${n}`, amt, m: x.m }); x.m ? mon += amt : one += amt; } }
-      else if (S.tog[k]) { lines.push({ cat: cid, label: T().ext[x.id], amt: x.price, m: x.m }); x.m ? mon += x.price : one += x.price; }
+      const lbl = getExtTitle(x.id);
+      if (x.max) { const n = S.qty[k] || 0; if (n > 0) { const amt = n * x.price; lines.push({ cat: cid, label: `${lbl} × ${n}`, amt, m: x.m }); x.m ? mon += amt : one += amt; } }
+      else if (S.tog[k]) { lines.push({ cat: cid, label: lbl, amt: x.price, m: x.m }); x.m ? mon += x.price : one += x.price; }
     }
   }
   const dObj = PRICES.durations[S.dur], uObj = PRICES.urgency.find(u => u.id === S.urg);
@@ -1051,13 +1228,23 @@ function estimateText(r) {
   out.push("", `${d.lbl_total}: ${fmt(r.total * PRICES.spread.low)} – ${fmt(r.total * PRICES.spread.high)}`);
   return out.join("\n");
 }
+function renderExtraRow(cid, x) {
+  const d = T(), k = cid + ":" + x.id, n = S.qty[k] || 0;
+  return `<div class="ex-row">
+    <div class="rl">
+      <div class="rl-top"><span>${getExtTitle(x.id)}</span><button class="i-btn" type="button" data-einfo="${cid}:${x.id}" aria-label="Детальніше про ${getExtTitle(x.id)}">i</button></div>
+      <small>${fmt(x.price)}${x.m ? " " + d.per_mo : ""}</small>
+    </div>
+    ${x.max ? `<div class="stepper ${n ? "on" : ""}"><button type="button" data-st="-1" data-k="${k}">−</button><input type="number" readonly value="${n}"><button type="button" data-st="1" data-k="${k}">+</button></div>` : `<label class="sw"><input type="checkbox" data-t="${k}" ${S.tog[k] ? "checked" : ""}><span></span></label>`}
+  </div>`;
+}
 function renderKC() {
   const d = T(), r = calc();
   $("#kcSteps").style.setProperty("--p", S.step / 4);
   $("#kcSteps").innerHTML = d.steps.map((name, i) => `<li class="${i < S.step ? "done" : i === S.step ? "cur" : ""}"><button type="button" data-s="${i}" ${i > S.reach ? "disabled" : ""}>${i < S.step ? "✓" : i + 1}</button><span>${name}</span></li>`).join("");
   let html = "";
   if (S.step === 0) {
-    html = `<h2>${d.s0_t}</h2><p class="kc-sub">${d.s0_s}</p><div class="grid3">${PRICES.cats.map(c => `<div class="pick"><input type="checkbox" id="kc-c-${c.id}" data-c="${c.id}" ${S.cats.includes(c.id) ? "checked" : ""}><label for="kc-c-${c.id}"><b>${d.cat[c.id][0]}</b><small>${d.cat[c.id][1]}</small><span class="chk"></span></label><button class="i-btn" type="button" data-info="${c.id}">i</button></div>`).join("")}</div>`;
+    html = `<h2>${d.s0_t}</h2><p class="kc-sub">${d.s0_s}</p><div class="grid3">${PRICES.cats.map(c => `<div class="pick"><input type="checkbox" id="kc-c-${c.id}" data-c="${c.id}" ${S.cats.includes(c.id) ? "checked" : ""}><label for="kc-c-${c.id}"><b>${d.cat[c.id][0]}</b><small>${d.cat[c.id][1]}</small><span class="chk"></span></label><button class="i-btn" type="button" data-info="${c.id}" aria-label="Детальніше">i</button></div>`).join("")}</div>`;
   } else if (S.step === 1) {
     html = `<h2>${d.s1_t}</h2><p class="kc-sub">${d.s1_s}</p>` + S.cats.map(cid => {
       const c = PRICES.cats.find(x => x.id === cid);
@@ -1066,10 +1253,15 @@ function renderKC() {
   } else if (S.step === 2) {
     html = `<h2>${d.s2_t}</h2><p class="kc-sub">${d.s2_s}</p>` + S.cats.map(cid => {
       const c = PRICES.cats.find(x => x.id === cid);
-      return `<div class="blk"><h3>${d.cat[cid][0]}</h3><div class="panel">${c.extras.map(x => {
-        const k = cid + ":" + x.id, n = S.qty[k] || 0;
-        return `<div class="ex-row"><div class="rl"><span>${d.ext[x.id]}</span><small>${fmt(x.price)}${x.m ? " " + d.per_mo : ""}</small></div>${x.max ? `<div class="stepper ${n ? "on" : ""}"><button type="button" data-st="-1" data-k="${k}">−</button><input type="number" readonly value="${n}"><button type="button" data-st="1" data-k="${k}">+</button></div>` : `<label class="sw"><input type="checkbox" data-t="${k}" ${S.tog[k] ? "checked" : ""}><span></span></label>`}</div>`;
-      }).join("")}</div></div>`;
+      const hasGroups = c.extras.some(x => x.grp);
+      if (!hasGroups) {
+        return `<div class="blk"><h3>${d.cat[cid][0]}</h3><div class="panel">${c.extras.map(x => renderExtraRow(cid, x)).join("")}</div></div>`;
+      }
+      const order = [...new Set(c.extras.map(x => x.grp))];
+      return `<div class="blk"><h3>${d.cat[cid][0]}</h3>` + order.map(g => {
+        const items = c.extras.filter(x => x.grp === g);
+        return `<div style="margin:14px 0 6px;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">${DESIGN_GROUPS[g] || g}</div><div class="panel">${items.map(x => renderExtraRow(cid, x)).join("")}</div>`;
+      }).join("") + `</div>`;
     }).join("");
   } else if (S.step === 3) {
     html = `<h2>${d.s3_t}</h2><p class="kc-sub">${d.s3_s}</p><div class="blk"><h3>${d.dur_q}</h3>${r.mon > 0 ? `<div class="grid3">${d.durs.map(([n, s], i) => `<div class="pick"><input type="radio" name="dur" id="dur-${i}" value="${i}" ${S.dur === i ? "checked" : ""}><label for="dur-${i}"><b>${n}</b><small>${s}</small><span class="chk"></span></label></div>`).join("")}</div>` : `<p class="kc-sub" style="padding:14px;border:1px dashed var(--line);border-radius:14px">${d.dur_none}</p>`}</div><div class="blk"><h3>${d.urg_q}</h3><div class="grid3">${d.urgs.map(([id, n, s]) => `<div class="pick"><input type="radio" name="urg" id="urg-${id}" value="${id}" ${S.urg === id ? "checked" : ""}><label for="urg-${id}"><b>${n}</b><small>${s}</small><span class="chk"></span></label></div>`).join("")}</div></div>`;
@@ -1116,6 +1308,16 @@ kc.addEventListener("click", e => {
   const sb = e.target.closest("[data-s]"); if (sb && !sb.disabled) { S.step = +sb.dataset.s; renderKC(); return; }
   const st = e.target.closest("[data-st]");
   if (st) { const k = st.dataset.k, [cid, xid] = k.split(":"); const x = PRICES.cats.find(c => c.id === cid).extras.find(z => z.id === xid); S.qty[k] = Math.max(0, Math.min(x.max, (S.qty[k] || 0) + +st.dataset.st)); renderKC(); return; }
+  const einfo = e.target.closest("[data-einfo]");
+  if (einfo) {
+    const [cid, xid] = einfo.dataset.einfo.split(":");
+    const x = PRICES.cats.find(c => c.id === cid)?.extras.find(z => z.id === xid);
+    $("#iTitle").textContent = getExtTitle(xid);
+    $("#iPrice").textContent = x ? `${fmt(x.price)}${x.m ? " " + T().per_mo : " · " + T().one_time}` : "";
+    $("#iWhat").textContent = getExtDesc(xid) || "Входить до переліку додаткових опцій цього напряму.";
+    $("#infoDlg").showModal();
+    return;
+  }
   const inf = e.target.closest("[data-info]");
   if (inf) { const cid = inf.dataset.info; $("#iTitle").textContent = T().cat[cid][0]; $("#iPrice").textContent = ""; $("#iWhat").textContent = T().cat[cid][2]; $("#infoDlg").showModal(); return; }
   if (e.target.id === "kcCopy") { navigator.clipboard?.writeText(estimateText(calc())); toast(T().toast_copied); }
