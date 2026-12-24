@@ -1235,27 +1235,22 @@ function closeDialogSafe(dlg) {
   requestAnimationFrame(tick);
 })();
 
-/* ВАНДАЛЬКО: CHAT + MULTILINGUAL VOICE (STT & TTS) */
-function findBotAnswer(query) {
-  const b = B();
-  const q = query.trim().toLowerCase();
-  if (!q) return { reply: b.empty, followUps: b.presets.slice(0, 4) };
-  for (const item of b.kb) if (item.keys.some(k => q.includes(k))) return item;
-  return { reply: b.fallback, followUps: b.presets.slice(0, 4) };
-}
+/* ВАНДАЛЬКО: ЖИВИЙ ЧАТ, ЗАЯВКИ В ТАБЛИЦЮ ТА РОЗУМНИЙ ФОЛБЕК */
+const COMPANY_PHONE = "063 240 07 37";
+const COMPANY_PHONE_LINK = "+380632400737";
 
 const chatDlg = $("#chatDlg"), chatLog = $("#chatLog"), chatStatus = $("#chatStatus");
 const chatTtsBtn = $("#chatTtsBtn"), ttsIcon = $("#ttsIcon"), chatMicBtn = $("#chatMicBtn");
 let chatInitialized = false, botBusy = false, ttsEnabled = false;
 
+// Стан оформлення заявки прямо в чаті
+const leadFlow = { active: false, step: 0, name: "", contact: "", note: "" };
+
 const getSpeechLang = () => lang === "en" ? "en-US" : lang === "pl" ? "pl-PL" : "uk-UA";
 
-/* Proper Voice Picker so it actually speaks Ukrainian / Polish / English */
 let cachedVoices = [];
 function loadVoices() {
-  if ("speechSynthesis" in window) {
-    cachedVoices = speechSynthesis.getVoices() || [];
-  }
+  if ("speechSynthesis" in window) cachedVoices = speechSynthesis.getVoices() || [];
 }
 if ("speechSynthesis" in window) {
   loadVoices();
@@ -1265,37 +1260,311 @@ function pickVoiceForLang(targetLang) {
   if (!cachedVoices.length) loadVoices();
   const code = targetLang.slice(0, 2).toLowerCase();
   const langVoices = cachedVoices.filter(v => v.lang.toLowerCase().startsWith(code));
-
-  // Віддаємо перевагу природнішим (Google / Natural / Online) та чоловічим голосам
   return (
     langVoices.find(v => /natural|online|google|ostap|dmytro|maksym|marko|male/i.test(v.name)) ||
     langVoices.find(v => !/female|Lesya|Polina|Svetlana|Olena/i.test(v.name)) ||
-    langVoices[0] ||
-    null
+    langVoices[0] || null
   );
 }
-
 function speakText(text) {
   if (!ttsEnabled || !("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
     const targetLang = getSpeechLang();
-    const clean = text
-      .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
-      .replace(/\n+/g, ". ");
-
+    const clean = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\n+/g, ". ");
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = targetLang;
     const voice = pickVoiceForLang(targetLang);
     if (voice) utter.voice = voice;
-
-    // Трохи нижчий тембр і бадьорий темп замість монотонного робота
-    utter.rate = 1.12;
+    utter.rate = 1.1;
     utter.pitch = 0.88;
-    utter.volume = 1;
     speechSynthesis.speak(utter);
   } catch (_) {}
 }
+
+// Допоміжний вибір випадкової живої фрази
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// Жива база відповідей (UK / EN / PL)
+const SMART_KB = {
+  uk: [
+    {
+      keys: ["привіт", "добрий день", "добрий вечір", "здоров", "салют", "хей", "hi", "hello"],
+      replies: [
+        "Йоу! Радий бачити. Я Вандалько — розповім усе про Vandals, підберу формат чи одразу закину заявку команді. Що тебе цікавить?",
+        "Привіт! Я тут, щоб не грузити тебе маркетинговими термінами, а допомогти по суті. Яка задача?"
+      ],
+      followUps: ["Скільки коштує SMM?", "Хочу залишити заявку", "Дай номер телефону"]
+    },
+    {
+      keys: ["як справи", "як ти", "що робиш", "чим займаєшся"],
+      replies: [
+        "Та кайф, сиджу, рахую бюджети, допомагаю брендам рости. А у тебе як проєкт?",
+        "Краще всіх! Готовий допомогти з ідеєю, рекламою або дизайном. Що треба прокачати?"
+      ],
+      followUps: ["Послуги графічного дизайнера", "Хочу залишити заявку"]
+    },
+    {
+      keys: ["хто ти", "як тебе звати", "ти бот", "ти людина", "ти ші"],
+      replies: [
+        "Я Вандалько — віртуальний голос команди Vandals. Не жива людина, але в послугах, цінах і дедлайнах шарю добре. А якщо треба поговорити з командою напряму — ось номер: " + COMPANY_PHONE
+      ],
+      followUps: ["Дай номер телефону", "Хочу залишити заявку"]
+    },
+    {
+      keys: ["слава україні", "слава украине"],
+      replies: ["Героям Слава! 🇺🇦 Завжди раді підтримати український бізнес. Чим допомогти?"],
+      followUps: ["Що таке SMM?", "Хочу залишити заявку"]
+    },
+    {
+      keys: ["номер", "телефон", "подзвон", "зателефону", "зв'яз", "звяз", "контакт", "інстаграм", "instagram", "вайбер", "телеграм"],
+      replies: [
+        `Лови прямий контакт компанії:\nТелефон: ${COMPANY_PHONE}\nInstagram: @vandals.ua\n\nМожу також одразу записати твою заявку тут і скинути її менеджеру в таблицю — оформимо?`,
+        `Ось наші контакти:\n📞 ${COMPANY_PHONE}\n📸 Instagram: @vandals.ua\n\nАбо просто напиши «заявка», і я сам усе передам команді.`
+      ],
+      followUps: ["Хочу залишити заявку", "Які є пакети?"]
+    },
+    {
+      keys: ["smm", "смм", "reels", "рілс", "сторіс", "пост", "інста", "ведення"],
+      replies: [
+        "SMM у нас — це не просто «постити картиночки». Ми робимо контент-план, зйомки, Reels, сторіс і тексти, які продають.\nСтарт — 4 500 ₴/міс, Стандарт — 8 000 ₴/міс, Преміум — 13 500 ₴/міс.\nПід твою нішу підберемо формат?",
+        "Ведемо сторінки під ключ: від ідеї та сценаріїв до монтажу Reels і звітів. Пакети від 4 500 ₴ до 13 500 ₴/міс. Хочеш, залишимо заявку, щоб команда зробила тобі пропозицію?"
+      ],
+      followUps: ["Хочу залишити заявку", "Що по таргету?", "Скільки коштує дизайн?"]
+    },
+    {
+      keys: ["таргет", "реклам", "facebook", "meta", "лід", "заявок", "заявки", "клієнт"],
+      replies: [
+        "Таргет у Meta (Instagram/Facebook) запускаємо так, щоб не зливати бюджет. Старт — 3 000 ₴, Стандарт — 5 500 ₴, Преміум — 9 000 ₴/міс (сам рекламний бюджет окремо).\nЯкщо треба порахувати приблизний бюджет — пиши, або одразу оформимо заявку.",
+        "Налаштовуємо рекламу, креативи й ретаргетинг. Перші результати відстежуємо одразу після запуску. Оформимо бриф, щоб таргетолог подивився твій проєкт?"
+      ],
+      followUps: ["Хочу залишити заявку", "Що таке маркетинг?"]
+    },
+    {
+      keys: ["маркетинг", "аудит", "стратег", "воронка", "просуван"],
+      replies: [
+        "Маркетинг — це система: аналізуємо конкурентів, вибудовуємо позиціонування, воронку продажів і зв’язуємо рекламу з контентом.\nАудит — 3 500 ₴, Стратегія — 6 500 ₴, Супровід — 11 000 ₴/міс."
+      ],
+      followUps: ["Хочу залишити заявку", "Які є пакети?"]
+    },
+    {
+      keys: ["дизайн", "графічн", "лого", "брендбук", "pre-press", "поліграф", "банер", "презентац", "сайт", "лендинг"],
+      replies: [
+        "По дизайну ми закриваємо майже все — аж 30 позицій: логотипи (від 2 500 ₴), фірмовий стиль (від 6 000 ₴), брендбуки, сайти у Figma, банери, презентації, упаковка та підготовка до друку (pre-press).\nМожеш глянути в калькуляторі або сказати, що саме треба намалювати!"
+      ],
+      followUps: ["Хочу залишити заявку", "Відкрити калькулятор"]
+    },
+    {
+      keys: ["грант", "бізнес-план", "заявка на грант", "єробота"],
+      replies: [
+        "Гранти пишемо під ключ: консультація — 1 500 ₴, повна підготовка заявки — 6 000 ₴, супровід — 10 500 ₴. Можемо допомогти з бюджетом і пітч-деком."
+      ],
+      followUps: ["Хочу залишити заявку", "Дай номер телефону"]
+    },
+    {
+      keys: ["курс", "навч", "урок", "ментор"],
+      replies: [
+        "Курси графічного дизайну з нуля: група — 2 200 ₴, міні-група — 4 000 ₴, індивідуально — 7 500 ₴. Практика та живий фідбек по кожній роботі."
+      ],
+      followUps: ["Хочу залишити заявку", "Дай номер телефону"]
+    },
+    {
+      keys: ["цін", "вартість", "скільки", "прайс", "базується", "дорого", "знижк", "бюджет"],
+      replies: [
+        "Ціна прозора: береш пакет або окремі опції. Якщо заходиш на 3/6/12 місяців — даємо знижку 5%, 10% або 15%. Якщо горить «на вчора» — терміновість +25% або +50%.\nТочніше порахує калькулятор, або давай я передам заявку менеджеру."
+      ],
+      followUps: ["Хочу залишити заявку", "Які є пакети?"]
+    },
+    {
+      keys: ["дякую", "спасибі", "красава", "супер", "круто", "ок", "зрозумів", "зрозуміла"],
+      replies: [
+        "Без питань! Якщо ще щось треба — я на зв’язку. Або телефонуй прямо сюди: " + COMPANY_PHONE,
+        "Звертайся! Буду радий допомогти з новим проєктом 🙌"
+      ],
+      followUps: ["Хочу залишити заявку", "Дай номер телефону"]
+    }
+  ],
+  en: [
+    {
+      keys: ["hi", "hello", "hey"],
+      replies: ["Hey! I'm Vandalko. Ask me anything about Vandals services, pricing, or leave a quick request right here."],
+      followUps: ["Leave a request", "Give me phone number", "Pricing"]
+    },
+    {
+      keys: ["phone", "number", "call", "contact", "instagram"],
+      replies: [`Here is our direct contact:\n📞 ${COMPANY_PHONE}\n📸 Instagram: @vandals.ua\n\nWant me to save your request directly to our team's sheet?`],
+      followUps: ["Leave a request", "Packages"]
+    },
+    {
+      keys: ["smm", "reels", "stories"],
+      replies: ["SMM includes strategy, shoots, Reels, stories & posts. Packages: Start (4,500 ₴), Standard (8,000 ₴), Premium (13,500 ₴)/mo."],
+      followUps: ["Leave a request", "Paid ads"]
+    },
+    {
+      keys: ["price", "cost", "pricing", "discount"],
+      replies: ["Pricing depends on packages/add-ons, duration discount (5% / 10% / 15%), and urgency (+25% / +50%)."],
+      followUps: ["Leave a request", "Packages"]
+    }
+  ],
+  pl: [
+    {
+      keys: ["cześć", "hej", "dzień dobry"],
+      replies: ["Cześć! Jestem Vandalko. Chętnie opowiem o usługach Vandals, cenach albo od razu wyślę Twoje zgłoszenie do zespołu."],
+      followUps: ["Zostaw zgłoszenie", "Podaj numer telefonu", "Cennik"]
+    },
+    {
+      keys: ["telefon", "numer", "kontakt", "instagram"],
+      replies: [`Bezpośredni kontakt do nas:\n📞 ${COMPANY_PHONE}\n📸 Instagram: @vandals.ua\n\nChcesz, żebym od razu zapisał Twoje zgłoszenie w tabeli zespołu?`],
+      followUps: ["Zostaw zgłoszenie", "Pakiety"]
+    },
+    {
+      keys: ["smm", "reels", "stories"],
+      replies: ["SMM to strategia, sesje, Reels, stories i posty. Pakiety: Start (4 500 ₴), Standard (8 000 ₴), Premium (13 500 ₴)/mies."],
+      followUps: ["Zostaw zgłoszenie", "Cennik"]
+    }
+  ]
+};
+
+// Перевірка намір залишити заявку
+const isLeadIntent = q => /заявк|замовит|бріф|бриф|передзвон|запиши|оформи|хочу співпрац|leave a request|book|order|zgłoszen|zamów/i.test(q);
+const isCancelIntent = q => /відмін|скасуй|стоп|cancel|stop|anuluj/i.test(q);
+
+// Відправка заявки прямо з чату в Google Таблицю
+async function submitChatLead() {
+  const payload = {
+    source: "vandalko_chat",
+    lang,
+    currency: S.cur,
+    name: leadFlow.name,
+    contact: leadFlow.contact,
+    message: leadFlow.note,
+    estimate: "Заявка з чату Вандалька"
+  };
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function processUserMessage(text) {
+  const q = text.trim();
+  const ql = q.toLowerCase();
+
+  // 1. Якщо користувач скасовує оформлення заявки
+  if (leadFlow.active && isCancelIntent(ql)) {
+    leadFlow.active = false;
+    leadFlow.step = 0;
+    return {
+      reply: lang === "en" ? "No problem, canceled! How else can I help?" : lang === "pl" ? "Okej, anulowane! W czym jeszcze pomóc?" : "Без проблем, скасував заявку! Чим ще можу допомогти?",
+      followUps: B().presets.slice(0, 3)
+    };
+  }
+
+  // 2. Покрокове створення заявки прямо в діалозі
+  if (leadFlow.active) {
+    if (leadFlow.step === 1) {
+      leadFlow.name = q;
+      leadFlow.step = 2;
+      return {
+        reply: lang === "en"
+          ? `Nice to meet you, ${q}! Drop your phone, Telegram, or email:`
+          : lang === "pl"
+          ? `Miło poznać, ${q}! Podaj telefon, Telegram lub email:`
+          : `Приємно, ${q}! Напиши свій телефон, Telegram або email:`,
+        followUps: []
+      };
+    }
+    if (leadFlow.step === 2) {
+      leadFlow.contact = q;
+      leadFlow.step = 3;
+      return {
+        reply: lang === "en"
+          ? "Got it! Briefly describe what you need (e.g. SMM, logo, ads):"
+          : lang === "pl"
+          ? "Super! Napisz krótko, czego potrzebujesz (np. SMM, logo, reklama):"
+          : "Супер! Напиши коротко, що саме потрібно (наприклад: SMM, дизайн, таргет або свій коментар):",
+        followUps: ["SMM", "Дизайн", "Таргет"]
+      };
+    }
+    if (leadFlow.step === 3) {
+      leadFlow.note = q;
+      leadFlow.active = false;
+      leadFlow.step = 0;
+      const ok = await submitChatLead();
+      if (ok) {
+        return {
+          reply: lang === "en"
+            ? `Done! I've sent your request (${leadFlow.name} · ${leadFlow.contact}) straight to our team's sheet. We'll reach out shortly!`
+            : lang === "pl"
+            ? `Gotowe! Wysłałem Twoje zgłoszenie (${leadFlow.name} · ${leadFlow.contact}) do tabeli zespołu. Wkrótce się odezwiemy!`
+            : `Готово, заявку закинув прямо в нашу таблицю! ✅\n\nІм'я: ${leadFlow.name}\nКонтакт: ${leadFlow.contact}\nЗапит: ${leadFlow.note}\n\nМенеджер скоро зв'яжеться. Якщо терміново — дзвони: ${COMPANY_PHONE}`,
+          followUps: ["Які є пакети?", "Дай номер телефону"]
+        };
+      }
+      return {
+        reply: `Не вдалося відправити автоматично 😔 Але ось прямий номер компанії: ${COMPANY_PHONE} — подзвони або напиши в Instagram @vandals.ua`,
+        followUps: ["Дай номер телефону"]
+      };
+    }
+  }
+
+  // 3. Запуск оформлення заявки по наміру
+  if (isLeadIntent(ql)) {
+    leadFlow.active = true;
+    leadFlow.step = 1;
+    leadFlow.name = ""; leadFlow.contact = ""; leadFlow.note = "";
+    return {
+      reply: lang === "en"
+        ? "Let's do it! I'll send it straight to our sheet. What's your name?"
+        : lang === "pl"
+        ? "Jasne! Zapiszę to w tabeli zespołu. Jak masz na imię?"
+        : "Оформлюємо без зайвих форм! Я сам передам заявку в таблицю команди.\nЯк до тебе звертатись?",
+      followUps: ["Скасувати"]
+    };
+  }
+
+  // 4. Пошук у живій базі знань
+  const kb = SMART_KB[lang] || SMART_KB.uk;
+  for (const item of kb) {
+    if (item.keys.some(k => ql.includes(k))) {
+      return { reply: pick(item.replies), followUps: item.followUps };
+    }
+  }
+
+  // 5. Якщо користувач ввів сам номер телефону або @username — одразу пропонуємо оформити заявку
+  if (/\+?\d[\d\s\-()]{8,}|@[\w.]+/.test(q)) {
+    leadFlow.active = true;
+    leadFlow.step = 1;
+    leadFlow.contact = q;
+    return {
+      reply: `О, бачу контакт (${q})! Давай оформлю заявку в таблицю, щоб команда з тобою зв'язалась. Як тебе звати?`,
+      followUps: ["Скасувати"]
+    };
+  }
+
+  // 6. Живий фолбек, якщо питання нестандартне / Вандалько не знає
+  const unknownReplies = {
+    uk: [
+      `Оце ти загнув — тут краще підключати живу команду 😅\nОсь наш прямий номер: ${COMPANY_PHONE} (або Instagram @vandals.ua).\nХочеш, я закину їм твою заявку прямо зараз?`,
+      `Чесно, на це я не маю точної відповіді, щоб не нафантазувати. Подзвони напряму: ${COMPANY_PHONE} — хлопці розберуться за 5 хвилин. Або напиши «заявка», і вони самі тобі наберуть.`
+    ],
+    en: [`I'm not 100% sure about that one! Call our team directly at ${COMPANY_PHONE}, or type "leave a request" and I'll send it to our sheet.`],
+    pl: [`Tutaj najlepiej zapytać nasz zespół bezpośrednio: ${COMPANY_PHONE}. Możesz też napisać „zostaw zgłoszenie”, a zapiszę je w tabeli.`]
+  };
+  return {
+    reply: pick(unknownReplies[lang] || unknownReplies.uk),
+    followUps: lang === "en" ? ["Leave a request", "Give me phone number"] : lang === "pl" ? ["Zostaw zgłoszenie", "Podaj numer telefonu"] : ["Хочу залишити заявку", "Дай номер телефону"]
+  };
+}
+
+// Кнопка звуку
 chatTtsBtn.addEventListener("click", () => {
   ttsEnabled = !ttsEnabled;
   chatTtsBtn.classList.toggle("active", ttsEnabled);
@@ -1307,48 +1576,40 @@ chatTtsBtn.addEventListener("click", () => {
   else toast(B().ttsOn);
 });
 
+// Мікрофон (STT)
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null, isRecording = false;
 if (SpeechRec) {
   recognition = new SpeechRec();
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
-  recognition.onstart = () => {
-    isRecording = true;
-    chatMicBtn.classList.add("recording");
-    chatStatus.textContent = B().statusListen;
-  };
-  recognition.onend = () => {
-    isRecording = false;
-    chatMicBtn.classList.remove("recording");
-    if (!botBusy) chatStatus.textContent = B().statusOnline;
-  };
+  recognition.onstart = () => { isRecording = true; chatMicBtn.classList.add("recording"); chatStatus.textContent = B().statusListen; };
+  recognition.onend = () => { isRecording = false; chatMicBtn.classList.remove("recording"); if (!botBusy) chatStatus.textContent = B().statusOnline; };
   recognition.onresult = e => {
     const transcript = e.results?.[0]?.[0]?.transcript || "";
-    if (transcript) {
-      $("#chatInput").value = transcript;
-      sendChatQuery(transcript);
-      $("#chatInput").value = "";
-    }
+    if (transcript) { $("#chatInput").value = ""; sendChatQuery(transcript); }
   };
-  recognition.onerror = () => {
-    isRecording = false;
-    chatMicBtn.classList.remove("recording");
-    toast(B().micErr);
-  };
+  recognition.onerror = () => { isRecording = false; chatMicBtn.classList.remove("recording"); toast(B().micErr); };
 }
 chatMicBtn.addEventListener("click", () => {
   if (!recognition) { toast(B().micNoSup); return; }
   if (isRecording) recognition.stop();
-  else {
-    try { recognition.lang = getSpeechLang(); recognition.start(); } catch (_) {}
-  }
+  else { try { recognition.lang = getSpeechLang(); recognition.start(); } catch (_) {} }
 });
 
+// Рендер повідомлення з клікабельними номерами та посиланнями
 function appendMsg(text, who = "bot") {
   const div = document.createElement("div");
   div.className = `msg ${who}`;
-  div.textContent = text;
+  if (who === "bot") {
+    const safe = text
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/063 240 07 37/g, `<a href="tel:${COMPANY_PHONE_LINK}" style="color:var(--accent);text-decoration:underline;font-weight:600">${COMPANY_PHONE}</a>`)
+      .replace(/@vandals\.ua/g, `<a href="https://www.instagram.com/vandals.ua" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">@vandals.ua</a>`);
+    div.innerHTML = safe;
+  } else {
+    div.textContent = text;
+  }
   chatLog.appendChild(div);
   chatLog.scrollTop = chatLog.scrollHeight;
 }
@@ -1377,33 +1638,33 @@ function openChat(initialQuestion = "") {
   if (initialQuestion) sendChatQuery(initialQuestion);
   else if (window.innerWidth > 640) setTimeout(() => $("#chatInput").focus(), 60);
 }
-function sendChatQuery(text) {
+async function sendChatQuery(text) {
   const clean = text.trim();
   if (!clean || botBusy) return;
+  if (clean.toLowerCase().includes("відкрити калькулятор")) { openKC(); return; }
   botBusy = true;
   appendMsg(clean, "user");
-  const phrases = B().think;
-  const thinkLabel = phrases[Math.floor(Math.random() * phrases.length)];
+  const thinkLabel = pick(B().think);
   chatStatus.textContent = thinkLabel;
   const typingEl = document.createElement("div");
   typingEl.className = "msg bot typing";
   typingEl.innerHTML = `<span class="dots"><i></i><i></i><i></i></span><span>${thinkLabel}</span>`;
   chatLog.appendChild(typingEl);
   chatLog.scrollTop = chatLog.scrollHeight;
-  const res = findBotAnswer(clean);
+
+  const res = await processUserMessage(clean);
   setTimeout(() => {
     typingEl.remove();
     appendMsg(res.reply, "bot");
     speakText(res.reply);
-    if (res.followUps) renderChatPresets(res.followUps);
+    if (res.followUps && res.followUps.length) renderChatPresets(res.followUps);
     chatStatus.textContent = B().statusOnline;
     botBusy = false;
-  }, 550);
+  }, 520);
 }
 $("#openChatBtn").addEventListener("click", () => openChat());
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const inp = $("#chatInput"); const v = inp.value; inp.value = ""; sendChatQuery(v); });
 document.addEventListener("click", e => { const btn = e.target.closest("[data-q]"); if (!btn) return; if (!chatDlg.open) openChat(btn.dataset.q); else sendChatQuery(btn.dataset.q); });
-
 /* PROACTIVE FLOATING ROBOT: ВАНДАЛЬКО */
 const botFab = $("#botFab"), botBubble = $("#botBubble"), botBubbleText = $("#botBubbleText"), botBubbleClose = $("#botBubbleClose");
 let teaserIdx = 0, activeTeaserAction = "chat", bubbleDismissed = false, bubbleTimer = null;
