@@ -1403,12 +1403,21 @@ function openGallery(id) {
   galSub.textContent = g.sub;
   galExtLink.href = g.url || "#";
   galExtLink.style.display = g.url ? "inline-flex" : "none";
-  if (g.images && g.images.length) {
-    galGrid.innerHTML = g.images.map((src, i) => `
+if (g.images && g.images.length) {
+  galGrid.innerHTML = g.images.map((src, i) => {
+    const isVideo = /\.(mp4|webm|mov)$/i.test(src);
+    if (isVideo) {
+      return `
+        <div class="gal-item" style="cursor:default">
+          <video src="${src}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+        </div>`;
+    }
+    return `
       <button class="gal-item" type="button" data-lb="${src}" aria-label="Фото ${i + 1}">
         <img src="${src}" alt="${g.title} — ${i + 1}" loading="lazy">
-      </button>`).join("");
-  } else {
+      </button>`;
+  }).join("");
+} else {
     galGrid.innerHTML = `
       <div class="gal-empty">
         <b>${d.gal_empty_title}</b>
