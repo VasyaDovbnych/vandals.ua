@@ -32,10 +32,8 @@ h3{font-size:clamp(18px,1.55vw,23px);letter-spacing:-.015em;line-height:1.22}
 .lead{color:var(--muted);max-width:56ch;font-size:clamp(15px,1.25vw,19px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* magnetic targets */
 .mag{--mx-mag:0px;--my-mag:0px;transform:translate3d(var(--mx-mag),var(--my-mag),0);will-change:transform}
 
-/* buttons */
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(12px);cursor:pointer;font-weight:500;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s,transform .28s var(--ease),box-shadow .35s var(--ease);max-width:100%}
 @media(hover:hover){
   .btn:hover{border-color:var(--accent);box-shadow:0 12px 28px rgba(var(--acc-rgb),.18)}
@@ -49,25 +47,20 @@ h3{font-size:clamp(18px,1.55vw,23px);letter-spacing:-.015em;line-height:1.22}
 .btn.big{padding:18px 34px;font-size:16.5px}
 .btn.sm{height:38px;padding:0 16px;font-size:13.5px}
 
-/* custom magnetic cursor */
 .cursor-ring{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(var(--acc-rgb),.72);background:rgba(var(--acc-rgb),.04);pointer-events:none;z-index:950;opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity .25s var(--ease),border-color .25s,background .25s,border-radius .28s var(--ease);mix-blend-mode:normal;will-change:transform,width,height}
 .cursor-ring.on{opacity:1}
 .cursor-ring.hovering{border-color:var(--accent);background:rgba(var(--acc-rgb),.12)}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-ring{display:none!important}}
 
-/* grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:400;opacity:.032;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
-/* LOGO INTRO */
 .logo-intro{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;overflow:hidden;transition:opacity .5s var(--ease),visibility .5s}
 .logo-intro.done{opacity:0;visibility:hidden;pointer-events:none}
 #introSvg{overflow:visible;width:min(380px,82vw);height:auto}
 #introSvg .ch{fill:var(--text)}
 
-/* scroll progress */
 .sp{position:fixed;left:0;top:0;height:2.5px;width:100%;z-index:90;background:linear-gradient(90deg,var(--accent),var(--text));transform-origin:left;transform:scaleX(0);pointer-events:none}
 
-/* header */
 header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:transform .4s var(--ease)}
 header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
 header.scrolled::before{opacity:1}
@@ -103,7 +96,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
  .logo{font-size:19px}
 }
 
-/* language dropdown */
 .lgw{position:relative}
 .lg{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:13px;font-weight:600;transition:border-color .3s}
 .lg:hover,.lgw.open .lg{border-color:var(--accent)}
@@ -116,7 +108,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .lgp button[aria-selected=true]{color:var(--accent);font-weight:600}
 .lgp button[aria-selected=true]::after{content:"✓"}
 
-/* hero */
 .hero{min-height:min(100svh,940px);display:flex;align-items:flex-end;padding:clamp(112px,15vh,156px) 0 clamp(44px,7vw,92px);overflow:hidden}
 .glow{position:absolute;width:min(92vw,960px);aspect-ratio:1;left:50%;top:-22%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--acc-rgb),.22),transparent);pointer-events:none;will-change:transform}
 .glow-2{position:absolute;width:min(65vw,620px);aspect-ratio:1;right:-12%;bottom:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--acc-rgb),.11),transparent);pointer-events:none}
@@ -128,11 +119,9 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .stats b{display:block;font-size:clamp(28px,3.4vw,50px);font-weight:600;letter-spacing:-.035em;line-height:1}
 .stats span{color:var(--muted);font-size:13.5px}
 
-/* reveals */
 [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
 [data-r].in{opacity:1;transform:none}
 
-/* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .track{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
@@ -140,11 +129,9 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .track span::after{content:"✦";margin-left:48px;color:var(--accent);font-size:.6em;vertical-align:middle}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* manifesto */
 .mf{font-size:clamp(24px,4.6vw,64px);letter-spacing:-.035em;line-height:1.14;font-weight:600;max-width:22ch}
 .mf span{display:inline-block;opacity:.16;will-change:opacity}
 
-/* SERVICES GRID */
 .grid{display:grid;gap:16px;margin-top:clamp(28px,4.5vw,56px)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:980px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -163,7 +150,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover){.card:hover .ico{transform:translateY(-3px) scale(1.05);background:var(--accent);color:var(--accent-ink)}}
 
-/* FEATURES */
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(28px,4.5vw,56px);background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 @media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.feat-grid{grid-template-columns:minmax(0,1fr)}}
@@ -173,7 +159,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .feat-item span{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.1em}
 .feat-item p{color:var(--muted);font-size:14.5px}
 
-/* MINIMALIST ROBOT STATION */
 .bot-station{padding:clamp(16px,3vw,48px) 0}
 .bot-stage{display:flex;align-items:center;justify-content:space-between;gap:24px 36px;flex-wrap:wrap;padding:clamp(24px,3.8vw,40px);border:1px solid var(--line);border-radius:calc(var(--radius)*1.25);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--surface-solid)),var(--surface-solid));backdrop-filter:blur(16px)}
 .bot-left{display:flex;align-items:center;gap:clamp(18px,3vw,28px);flex-wrap:wrap;max-width:62ch}
@@ -184,12 +169,10 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .bot-copy h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:6px}
 .bot-copy p{color:var(--muted);font-size:15px;max-width:44ch}
 
-/* calc cta banner */
 .calc-cta{background:linear-gradient(145deg,var(--surface-solid),color-mix(in srgb,var(--accent) 7%,var(--surface-solid)));border:1px solid var(--line);border-radius:calc(var(--radius)*1.3);padding:clamp(32px,5.5vw,68px) clamp(22px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
 .calc-cta .meta-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .calc-cta .meta-tags span{font-size:12.5px;color:var(--muted);padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
 
-/* testimonials */
 .quote{display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:transparent;border-style:dashed}
 .quote::before{display:none}
 .quote:nth-child(odd){background:var(--surface);border-style:solid}
@@ -200,7 +183,6 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .av{width:42px;height:42px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;flex:none;color:var(--accent)}
 .who small{display:block;color:var(--muted);font-size:13px}
 
-/* faq */
 .faq{max-width:880px;margin-top:clamp(28px,4.5vw,52px)}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:clamp(16.5px,1.65vw,21px);font-weight:500;transition:color .25s}
@@ -212,7 +194,6 @@ details[open] summary::after{transform:rotate(135deg);color:var(--accent)}
 details[open] .ans{grid-template-rows:1fr}
 .ans>div{overflow:hidden;color:var(--muted);max-width:64ch}.ans>div>p{padding-bottom:20px}
 
-/* cta & footer */
 .cta{text-align:center;border:1px solid var(--line);border-radius:calc(var(--radius)*1.4);padding:clamp(42px,6.5vw,98px) 20px;background:radial-gradient(ellipse at top,rgba(var(--acc-rgb),.14),var(--surface-solid) 68%);position:relative;overflow:hidden}
 .cta h2{margin:0 auto 16px;max-width:15ch}.cta .lead{margin:0 auto 30px}
 footer{border-top:1px solid var(--line);padding:48px 0 calc(34px + env(safe-area-inset-bottom,0px))}
@@ -227,7 +208,6 @@ footer a{transition:color .25s}footer a:hover{color:var(--accent)}
 .fld:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
 .copy{color:var(--muted);font-size:13px;margin-top:34px}
 
-/* DIALOGS */
 dialog.std-dlg{margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);position:relative;overscroll-behavior:contain}
 dialog.std-dlg:not([open]){display:none}
 dialog.std-dlg::backdrop{background:rgba(5,3,10,.74);backdrop-filter:blur(8px)}
@@ -241,7 +221,7 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 20px;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:1100;max-width:90vw;text-align:center}
 .toast.show{opacity:1;translate:-50% 0}
 
-/* CHAT POP-UP (FIXED MOBILE ADAPTIVE + VOICE) */
+/* CHAT POP-UP */
 dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc(100dvh - 32px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:0;overflow:hidden}
 .chat-head{display:flex;align-items:center;gap:12px;padding:14px 58px 14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);flex:none}
 .chat-avatar{width:42px;height:42px;border-radius:13px;background:var(--surface-solid);border:1px solid var(--line);display:grid;place-items:center;flex:none}
@@ -296,7 +276,7 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
   .chat-send-icon{display:block}
 }
 
-/* PROACTIVE ANIMATED ROBOT WIDGET (BOTTOM RIGHT) */
+/* PROACTIVE FLOATING ROBOT */
 .bot-fab-wrap{
   position:fixed;
   right:calc(18px + env(safe-area-inset-right,0px));
@@ -366,7 +346,6 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
 }
 .bot-fab .bot-svg{width:46px;height:46px}
 
-/* 3 Playful Animations */
 .bot-fab.anim-peek{animation:botPeek 1.15s cubic-bezier(.22,1,.36,1) both}
 .bot-fab.anim-jump{animation:botJump .95s cubic-bezier(.34,1.56,.64,1) both}
 .bot-fab.anim-slide{animation:botSlide 1.1s cubic-bezier(.22,1,.36,1) both}
@@ -486,7 +465,6 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
 <a class="sr" href="#main">До змісту</a>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-<!-- LOGO INTRO -->
 <div class="logo-intro" id="logoIntro" aria-hidden="true">
   <svg id="introSvg" viewBox="0 0 360 110">
     <g id="wordmark" font-family="Onest, system-ui, sans-serif" font-weight="700" font-size="62" letter-spacing="-0.04em">
@@ -582,7 +560,6 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
  <div class="feat-grid" id="featGrid" data-r></div>
 </div></section>
 
-<!-- MINIMALIST ROBOT STATION -->
 <div class="bot-station" id="assistant">
  <div class="wrap">
   <div class="bot-stage" data-r>
@@ -674,14 +651,14 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
  <p class="copy" data-i18n="foot_copy">© 2026 Vandals. Усі права захищено.</p>
 </div></footer>
 
-<!-- PROACTIVE FLOATING ROBOT TEASER (EXACT ORIGINAL ROBOT SVG) -->
-<div class="bot-fab-wrap" id="botFabWrap" aria-label="Помічник Vandals">
+<!-- PROACTIVE FLOATING ROBOT: ВАНДАЛЬКО -->
+<div class="bot-fab-wrap" id="botFabWrap" aria-label="Вандалько">
  <div class="bot-bubble" id="botBubble" role="button" tabindex="0">
   <button class="bot-bubble-close" type="button" id="botBubbleClose" aria-label="Закрити підказку">✕</button>
-  <b>Vandals Bot</b>
+  <b>Вандалько</b>
   <span id="botBubbleText">Чим я можу вам допомогти?</span>
  </div>
- <button class="bot-fab" type="button" id="botFab" aria-label="Відкрити чат з роботом">
+ <button class="bot-fab" type="button" id="botFab" aria-label="Відкрити чат із Вандальком">
   <svg viewBox="0 0 120 120" class="bot-svg" aria-hidden="true">
    <line x1="60" y1="28" x2="60" y2="14" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
    <circle cx="60" cy="11" r="4.5" fill="var(--accent)"/>
@@ -694,7 +671,7 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
 </div>
 
 <!-- CHAT POP-UP DIALOG -->
-<dialog class="std-dlg chat-dlg" id="chatDlg" aria-label="Розмова з роботом Vandals">
+<dialog class="std-dlg chat-dlg" id="chatDlg" aria-label="Розмова з Вандальком">
  <div class="chat-head">
   <div class="chat-avatar" aria-hidden="true">
    <svg viewBox="0 0 120 120">
@@ -706,7 +683,7 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
    </svg>
   </div>
   <div class="chat-meta">
-   <b>Vandals Bot</b>
+   <b>Вандалько</b>
    <small id="chatStatus">Онлайн · розумний гід по сайту</small>
   </div>
   <button class="chat-tts-btn" type="button" id="chatTtsBtn" title="Озвучування відповідей" aria-label="Увімкнути або вимкнути озвучування" aria-pressed="false">
@@ -731,7 +708,7 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
   </button>
   <input class="fld" id="chatInput" type="text" placeholder="Запитай або скажи голосом..." autocomplete="off">
   <button class="btn primary chat-send-btn" type="submit" aria-label="Надіслати">
-   <span class="chat-send-text">Надіслати</span>
+   <span class="chat-send-text" id="chatSendText">Надіслати</span>
    <svg class="chat-send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <line x1="22" y1="2" x2="11" y2="13"/>
     <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -767,7 +744,6 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
  </div>
 </dialog>
 
-<!-- INFO DIALOG -->
 <dialog class="std-dlg" id="infoDlg">
  <button class="xbtn" type="button" data-close>✕</button>
  <h3 id="iTitle" style="padding-right:42px;margin-bottom:8px"></h3>
@@ -776,7 +752,6 @@ dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc
  <div style="margin-top:20px;display:flex;justify-content:flex-end"><button class="btn primary" type="button" data-close data-i18n="btn_close">Закрити</button></div>
 </dialog>
 
-<!-- BRIEF DIALOG -->
 <dialog class="std-dlg" id="briefDlg">
  <button class="xbtn" type="button" data-close>✕</button>
  <div class="hd">
@@ -1079,6 +1054,95 @@ const I18N = {
   }
 };
 
+/* ВАНДАЛЬКО — ЛОКАЛІЗАЦІЯ (UK / EN / PL) */
+const BOT_DATA = {
+  uk: {
+    statusOnline: "Онлайн · розумний гід по сайту",
+    statusListen: "Слухаю вас… говоріть",
+    inputPh: "Запитай або скажи голосом...",
+    sendBtn: "Надіслати",
+    greet: "Привіт! Я Вандалько. Підкажу щодо пакетів, SMM, дизайну або вартості.",
+    ttsOn: "Озвучування відповідей увімкнено",
+    micErr: "Не вдалося розпізнати голос. Перевірте доступ до мікрофона.",
+    micNoSup: "Ваш браузер не підтримує розпізнавання голосу.",
+    think: ["Хвилиночку, думаю…", "Рахую варіанти…", "Збираю відповідь…", "Перевіряю прайс…"],
+    presets: ["Що таке SMM?", "Що таке маркетинг?", "Послуги графічного дизайнера", "Які є пакети?", "Звідки базується ціна?", "Слава Україні!"],
+    teasers: [
+      { text: "Чим я можу вам допомогти?", action: "chat", anim: "anim-peek" },
+      { text: "Спробуйте наш калькулятор!", action: "calc", anim: "anim-slide" },
+      { text: "Є питання? Натисніть на мене, я відповім.", action: "chat", anim: "anim-jump" }
+    ],
+    fallback: "Найкраще підкажу по SMM, маркетингу, таргету, 30 позиціях дизайну, грантах, курсах та ціноутворенні.",
+    empty: "Напиши запитання або обери варіант нижче.",
+    kb: [
+      { keys: ["слава україні", "слава украине"], reply: "Героям Слава! 🇺🇦\nПідказати щось по SMM, дизайну, пакетах чи вартості?", followUps: ["Що таке SMM?", "Послуги графічного дизайнера", "Звідки базується ціна?"] },
+      { keys: ["smm", "смм", "reels", "рілс", "сторіс"], reply: "SMM — ведення соцмереж, контент-план, пости, сторіс, Reels та зйомки.\nПакети: Старт (4 500 ₴), Стандарт (8 000 ₴), Преміум (13 500 ₴)/міс.", followUps: ["Що таке маркетинг?", "Звідки базується ціна?"] },
+      { keys: ["маркетинг", "аудит", "стратег", "воронка"], reply: "Маркетинг — аналіз ринку, позиціонування, воронка продажів та зв’язка реклами з контентом.\nВаріанти: Аудит (3 500 ₴), Стратегія (6 500 ₴), Супровід (11 000 ₴/міс).", followUps: ["Таргет і реклама", "Звідки базується ціна?"] },
+      { keys: ["дизайн", "графічн", "лого", "брендбук", "pre-press", "поліграф"], reply: "Повний прайс графічного дизайнера — 30 позицій у 7 напрямах: брендинг, діджитал, UI/UX, презентації, поліграфія та pre-press, моушн і процеси.", followUps: ["Звідки базується ціна?", "Які є пакети?"] },
+      { keys: ["пакет", "пакети", "тарифи"], reply: "6 напрямів із готовими пакетами: SMM, Таргет, Маркетинг, Графічний дизайн, Гранти та Курси дизайну.", followUps: ["Звідки базується ціна?", "Послуги графічного дизайнера"] },
+      { keys: ["цін", "вартість", "базується", "бюджет", "знижк"], reply: "Ціна формується з пакету/опцій, терміновості (+25% / +50%) та знижки за тривалість (5% / 10% / 15%).", followUps: ["Які є пакети?", "Послуги графічного дизайнера"] },
+      { keys: ["таргет", "реклам", "facebook", "instagram"], reply: "Таргет у Meta: Старт (3 000 ₴), Стандарт (5 500 ₴), Преміум (9 000 ₴)/міс. Рекламний бюджет оплачується окремо.", followUps: ["Що таке маркетинг?", "Звідки базується ціна?"] },
+      { keys: ["контакт", "телефон", "інстаграм", "instagram"], reply: "Телефон: 063 240 07 37, Instagram: @vandals.ua або форма «Залишити заявку».", followUps: ["Які є пакети?", "Звідки базується ціна?"] }
+    ]
+  },
+  en: {
+    statusOnline: "Online · smart site guide",
+    statusListen: "Listening… speak now",
+    inputPh: "Ask or speak your question...",
+    sendBtn: "Send",
+    greet: "Hi! I'm Vandalko. I can help with packages, SMM, design, or pricing.",
+    ttsOn: "Voice replies enabled",
+    micErr: "Could not recognize speech. Please check microphone access.",
+    micNoSup: "Your browser does not support speech recognition.",
+    think: ["One moment, thinking…", "Checking options…", "Preparing reply…", "Checking pricing…"],
+    presets: ["What is SMM?", "What is marketing?", "Graphic design services", "Available packages", "How is pricing calculated?"],
+    teasers: [
+      { text: "How can I help you?", action: "chat", anim: "anim-peek" },
+      { text: "Try our calculator!", action: "calc", anim: "anim-slide" },
+      { text: "Have questions? Click me!", action: "chat", anim: "anim-jump" }
+    ],
+    fallback: "I can help best with SMM, marketing, paid ads, 30 graphic design items, grants, courses, and pricing.",
+    empty: "Type a question or pick an option below.",
+    kb: [
+      { keys: ["smm", "reels", "stories", "social"], reply: "SMM includes content planning, posts, stories, Reels, and shoots.\nPackages: Start (4,500 ₴), Standard (8,000 ₴), Premium (13,500 ₴)/mo.", followUps: ["What is marketing?", "How is pricing calculated?"] },
+      { keys: ["marketing", "audit", "strategy", "funnel"], reply: "Marketing covers market analysis, positioning, sales funnel, and ad synergy.\nOptions: Audit (3,500 ₴), Strategy (6,500 ₴), Support (11,000 ₴/mo).", followUps: ["Paid ads", "How is pricing calculated?"] },
+      { keys: ["design", "graphic", "logo", "brandbook", "print"], reply: "Our graphic design suite includes 30 items across 7 areas: branding, digital, UI/UX, decks, pre-press, motion, and workflows.", followUps: ["How is pricing calculated?", "Available packages"] },
+      { keys: ["package", "packages", "plans"], reply: "6 core areas with ready packages: SMM, Paid Ads, Marketing, Graphic Design, Grants, and Design Courses.", followUps: ["How is pricing calculated?", "Graphic design services"] },
+      { keys: ["price", "pricing", "cost", "budget", "discount"], reply: "Pricing is based on package/add-ons, urgency (+25% / +50%), and duration discount (5% / 10% / 15%).", followUps: ["Available packages", "Graphic design services"] },
+      { keys: ["ads", "target", "facebook", "instagram"], reply: "Meta Ads: Start (3,000 ₴), Standard (5,500 ₴), Premium (9,000 ₴)/mo. Ad spend is paid separately.", followUps: ["What is marketing?", "How is pricing calculated?"] },
+      { keys: ["contact", "phone", "instagram"], reply: "Phone: 063 240 07 37, Instagram: @vandals.ua, or use the request form.", followUps: ["Available packages", "How is pricing calculated?"] }
+    ]
+  },
+  pl: {
+    statusOnline: "Online · przewodnik po stronie",
+    statusListen: "Słucham… mów teraz",
+    inputPh: "Zapytaj lub powiedz głosem...",
+    sendBtn: "Wyślij",
+    greet: "Cześć! Jestem Vandalko. Pomogę z pakietami, SMM, grafiką i wyceną.",
+    ttsOn: "Odczytywanie odpowiedzi włączone",
+    micErr: "Nie udało się rozpoznać mowy. Sprawdź dostęp do mikrofonu.",
+    micNoSup: "Twoja przeglądarka nie obsługuje rozpoznawania mowy.",
+    think: ["Chwileczkę, myślę…", "Sprawdzam opcje…", "Przygotowuję odpowiedź…", "Sprawdzam cennik…"],
+    presets: ["Co to jest SMM?", "Co to jest marketing?", "Usługi graficzne", "Jakie są pakiety?", "Skąd bierze się cena?"],
+    teasers: [
+      { text: "W czym mogę Ci pomóc?", action: "chat", anim: "anim-peek" },
+      { text: "Sprawdź nasz kalkulator!", action: "calc", anim: "anim-slide" },
+      { text: "Masz pytania? Kliknij mnie!", action: "chat", anim: "anim-jump" }
+    ],
+    fallback: "Najlepiej pomogę w kwestii SMM, marketingu, reklam, 30 usług graficznych, grantów, kursów i wyceny.",
+    empty: "Wpisz pytanie lub wybierz opcję poniżej.",
+    kb: [
+      { keys: ["smm", "reels", "stories"], reply: "SMM to prowadzenie profilu, plan treści, posty, stories i Reels.\nPakiety: Start (4 500 ₴), Standard (8 000 ₴), Premium (13 500 ₴)/mies.", followUps: ["Co to jest marketing?", "Skąd bierze się cena?"] },
+      { keys: ["marketing", "audyt", "strategia", "lejek"], reply: "Marketing to analiza rynku, pozycjonowanie i lejek sprzedaży.\nOpcje: Audyt (3 500 ₴), Strategia (6 500 ₴), Wsparcie (11 000 ₴/mies.).", followUps: ["Reklama Paid", "Skąd bierze się cena?"] },
+      { keys: ["grafik", "design", "logo", "brandbook", "druk"], reply: "Pełny cennik grafiki to 30 pozycji w 7 obszarach: branding, digital, UI/UX, prezentacje, pre-press, motion i procesy.", followUps: ["Skąd bierze się cena?", "Jakie są pakiety?"] },
+      { keys: ["pakiet", "pakiety", "cennik"], reply: "6 obszarów z gotowymi pakietami: SMM, Reklama, Marketing, Grafika, Granty i Kursy.", followUps: ["Skąd bierze się cena?", "Usługi graficzne"] },
+      { keys: ["cen", "koszt", "wycen", "rabat"], reply: "Cena zależy od pakietu/dodatków, pilności (+25% / +50%) i rabatu za okres (5% / 10% / 15%).", followUps: ["Jakie są pakiety?", "Usługi graficzne"] },
+      { keys: ["reklam", "paid", "facebook", "instagram"], reply: "Reklama Meta: Start (3 000 ₴), Standard (5 500 ₴), Premium (9 000 ₴)/mies. Budżet reklamowy osobno.", followUps: ["Co to jest marketing?", "Skąd bierze się cena?"] },
+      { keys: ["kontakt", "telefon", "instagram"], reply: "Telefon: 063 240 07 37, Instagram: @vandals.ua lub formularz.", followUps: ["Jakie są pakiety?", "Skąd bierze się cena?"] }
+    ]
+  }
+};
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1086,6 +1150,7 @@ const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 let lang = localStorage.getItem("lang") || "uk";
 if (!I18N[lang]) lang = "uk";
 const T = () => I18N[lang];
+const B = () => BOT_DATA[lang] || BOT_DATA.uk;
 
 const getExtTitle = id => (DESIGN_DETAILS[id] && DESIGN_DETAILS[id][0]) || T().ext[id] || id;
 const getExtDesc = id => (DESIGN_DETAILS[id] && DESIGN_DETAILS[id][1]) || (EXT_INFO[id] && EXT_INFO[id][1]) || "";
@@ -1100,9 +1165,7 @@ const ICONS = {
 };
 const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ""}</svg>`;
 
-/* SCROLL LOCK WITHOUT JUMP */
-let lockedScrollY = 0;
-let lockCount = 0;
+let lockedScrollY = 0, lockCount = 0;
 function lockScroll() {
   if (lockCount === 0) {
     lockedScrollY = window.scrollY || window.pageYOffset || 0;
@@ -1124,12 +1187,7 @@ function unlockScroll() {
     requestAnimationFrame(() => { html.style.scrollBehavior = ""; });
   }
 }
-function openDialogSafe(dlg) {
-  if (!dlg.open) {
-    lockScroll();
-    dlg.showModal();
-  }
-}
+function openDialogSafe(dlg) { if (!dlg.open) { lockScroll(); dlg.showModal(); } }
 function closeDialogSafe(dlg) {
   if (dlg.open) {
     dlg.close();
@@ -1142,99 +1200,48 @@ function closeDialogSafe(dlg) {
 (function initMagneticCursor() {
   const ring = $("#cursorRing");
   if (!ring || !finePointer || reduce) return;
-
-  let mouseX = -100, mouseY = -100;
-  let ringX = -100, ringY = -100;
-  let ringW = 36, ringH = 36, ringR = 999;
-  let targetW = 36, targetH = 36, targetR = 999;
-  let activeMag = null;
-  let visible = false;
-
-  const resetMag = el => {
-    if (!el) return;
-    el.style.setProperty("--mx-mag", "0px");
-    el.style.setProperty("--my-mag", "0px");
-  };
-
+  let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+  let ringW = 36, ringH = 36, ringR = 999, targetW = 36, targetH = 36, targetR = 999;
+  let activeMag = null, visible = false;
+  const resetMag = el => { if (!el) return; el.style.setProperty("--mx-mag", "0px"); el.style.setProperty("--my-mag", "0px"); };
   document.addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse") return;
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+    mouseX = e.clientX; mouseY = e.clientY;
     if (!visible) { visible = true; ring.classList.add("on"); }
-
     const mag = e.target.closest?.("[data-mag]");
-    if (mag !== activeMag) {
-      resetMag(activeMag);
-      activeMag = mag || null;
-    }
-
+    if (mag !== activeMag) { resetMag(activeMag); activeMag = mag || null; }
     if (activeMag) {
       const r = activeMag.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      const dx = (mouseX - cx) * 0.24;
-      const dy = (mouseY - cy) * 0.24;
-      activeMag.style.setProperty("--mx-mag", `${dx.toFixed(1)}px`);
-      activeMag.style.setProperty("--my-mag", `${dy.toFixed(1)}px`);
+      activeMag.style.setProperty("--mx-mag", `${((mouseX - (r.left + r.width / 2)) * 0.24).toFixed(1)}px`);
+      activeMag.style.setProperty("--my-mag", `${((mouseY - (r.top + r.height / 2)) * 0.24).toFixed(1)}px`);
       targetW = Math.min(Math.max(r.width + 14, 42), 240);
       targetH = Math.min(Math.max(r.height + 12, 38), 72);
       targetR = Math.min(targetH / 2, 999);
       ring.classList.add("hovering");
     } else {
-      targetW = 36;
-      targetH = 36;
-      targetR = 999;
-      ring.classList.remove("hovering");
+      targetW = 36; targetH = 36; targetR = 999; ring.classList.remove("hovering");
     }
   }, { passive: true });
-
-  document.addEventListener("pointerleave", () => {
-    visible = false;
-    ring.classList.remove("on", "hovering");
-    resetMag(activeMag);
-    activeMag = null;
-  });
-
+  document.addEventListener("pointerleave", () => { visible = false; ring.classList.remove("on", "hovering"); resetMag(activeMag); activeMag = null; });
   function tick() {
     let destX = mouseX, destY = mouseY;
-    if (activeMag) {
-      const r = activeMag.getBoundingClientRect();
-      destX = r.left + r.width / 2;
-      destY = r.top + r.height / 2;
-    }
-    ringX += (destX - ringX) * 0.18;
-    ringY += (destY - ringY) * 0.18;
-    ringW += (targetW - ringW) * 0.22;
-    ringH += (targetH - ringH) * 0.22;
-    ringR += (targetR - ringR) * 0.22;
-
-    ring.style.width = `${ringW.toFixed(1)}px`;
-    ring.style.height = `${ringH.toFixed(1)}px`;
-    ring.style.borderRadius = `${ringR.toFixed(1)}px`;
+    if (activeMag) { const r = activeMag.getBoundingClientRect(); destX = r.left + r.width / 2; destY = r.top + r.height / 2; }
+    ringX += (destX - ringX) * 0.18; ringY += (destY - ringY) * 0.18;
+    ringW += (targetW - ringW) * 0.22; ringH += (targetH - ringH) * 0.22; ringR += (targetR - ringR) * 0.22;
+    ring.style.width = `${ringW.toFixed(1)}px`; ring.style.height = `${ringH.toFixed(1)}px`; ring.style.borderRadius = `${ringR.toFixed(1)}px`;
     ring.style.transform = `translate3d(${(ringX - ringW / 2).toFixed(1)}px, ${(ringY - ringH / 2).toFixed(1)}px, 0)`;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
 })();
 
-/* SMART INTERACTIVE CHAT ASSISTANT + VOICE (STT & TTS) */
-const THINK_PHRASES = ["Хвилиночку, думаю…", "Рахую варіанти…", "Збираю відповідь…", "Перевіряю прайс…"];
-const DEFAULT_PRESETS = ["Що таке SMM?", "Що таке маркетинг?", "Послуги графічного дизайнера", "Які є пакети?", "Звідки базується ціна?", "Слава Україні!"];
-const CHAT_KB = [
-  { keys: ["слава україні", "слава украине"], reply: "Героям Слава! 🇺🇦\nПідказати щось по SMM, дизайну, пакетах чи вартості?", followUps: ["Що таке SMM?", "Послуги графічного дизайнера", "Звідки базується ціна?"] },
-  { keys: ["smm", "смм", "reels", "рілс", "сторіс"], reply: "SMM — ведення соцмереж, контент-план, пости, сторіс, Reels та зйомки.\nПакети: Старт (4 500 ₴), Стандарт (8 000 ₴), Преміум (13 500 ₴)/міс.", followUps: ["Що таке маркетинг?", "Звідки базується ціна?"] },
-  { keys: ["маркетинг", "аудит", "стратег", "воронка"], reply: "Маркетинг — аналіз ринку, позиціонування, воронка продажів та зв’язка реклами з контентом.\nВаріанти: Аудит (3 500 ₴), Стратегія (6 500 ₴), Супровід (11 000 ₴/міс).", followUps: ["Таргет і реклама", "Звідки базується ціна?"] },
-  { keys: ["дизайн", "графічн", "лого", "брендбук", "pre-press", "поліграф"], reply: "Повний прайс графічного дизайнера — 30 позицій у 7 напрямах: брендинг, діджитал, UI/UX, презентації, поліграфія та pre-press, моушн і процеси.", followUps: ["Звідки базується ціна?", "Які є пакети?"] },
-  { keys: ["пакет", "пакети", "тарифи"], reply: "6 напрямів із готовими пакетами: SMM, Таргет, Маркетинг, Графічний дизайн, Гранти та Курси дизайну.", followUps: ["Звідки базується ціна?", "Послуги графічного дизайнера"] },
-  { keys: ["цін", "вартість", "базується", "бюджет", "знижк"], reply: "Ціна формується з пакету/опцій, терміновості (+25% / +50%) та знижки за тривалість (5% / 10% / 15%).", followUps: ["Які є пакети?", "Послуги графічного дизайнера"] },
-  { keys: ["таргет", "реклам", "facebook", "instagram"], reply: "Таргет у Meta: Старт (3 000 ₴), Стандарт (5 500 ₴), Преміум (9 000 ₴)/міс. Рекламний бюджет оплачується окремо.", followUps: ["Що таке маркетинг?", "Звідки базується ціна?"] },
-  { keys: ["контакт", "телефон", "інстаграм", "instagram"], reply: "Телефон: 063 240 07 37, Instagram: @vandals.ua або форма «Залишити заявку».", followUps: ["Які є пакети?", "Звідки базується ціна?"] }
-];
+/* ВАНДАЛЬКО: CHAT + MULTILINGUAL VOICE (STT & TTS) */
 function findBotAnswer(query) {
+  const b = B();
   const q = query.trim().toLowerCase();
-  if (!q) return { reply: "Напиши запитання або обери варіант нижче.", followUps: DEFAULT_PRESETS.slice(0, 4) };
-  for (const item of CHAT_KB) if (item.keys.some(k => q.includes(k))) return item;
-  return { reply: "Найкраще підкажу по SMM, маркетингу, таргету, 30 позиціях дизайну, грантах, курсах та ціноутворенні.", followUps: DEFAULT_PRESETS.slice(0, 4) };
+  if (!q) return { reply: b.empty, followUps: b.presets.slice(0, 4) };
+  for (const item of b.kb) if (item.keys.some(k => q.includes(k))) return item;
+  return { reply: b.fallback, followUps: b.presets.slice(0, 4) };
 }
 
 const chatDlg = $("#chatDlg"), chatLog = $("#chatLog"), chatStatus = $("#chatStatus");
@@ -1243,14 +1250,38 @@ let chatInitialized = false, botBusy = false, ttsEnabled = false;
 
 const getSpeechLang = () => lang === "en" ? "en-US" : lang === "pl" ? "pl-PL" : "uk-UA";
 
+/* Proper Voice Picker so it actually speaks Ukrainian / Polish / English */
+let cachedVoices = [];
+function loadVoices() {
+  if ("speechSynthesis" in window) {
+    cachedVoices = speechSynthesis.getVoices() || [];
+  }
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function pickVoiceForLang(targetLang) {
+  if (!cachedVoices.length) loadVoices();
+  const code = targetLang.slice(0, 2).toLowerCase();
+  return (
+    cachedVoices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
+    cachedVoices.find(v => v.lang.toLowerCase().startsWith(code)) ||
+    null
+  );
+}
+
 function speakText(text) {
   if (!ttsEnabled || !("speechSynthesis" in window)) return;
   try {
     speechSynthesis.cancel();
+    const targetLang = getSpeechLang();
     const clean = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\n+/g, ". ");
     const utter = new SpeechSynthesisUtterance(clean);
-    utter.lang = getSpeechLang();
-    utter.rate = 1.04;
+    utter.lang = targetLang;
+    const voice = pickVoiceForLang(targetLang);
+    if (voice) utter.voice = voice;
+    utter.rate = 1.02;
     utter.pitch = 1.0;
     speechSynthesis.speak(utter);
   } catch (_) {}
@@ -1264,10 +1295,9 @@ chatTtsBtn.addEventListener("click", () => {
     ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
     : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
   if (!ttsEnabled && "speechSynthesis" in window) speechSynthesis.cancel();
-  else toast("Озвучування відповідей увімкнено");
+  else toast(B().ttsOn);
 });
 
-/* Voice Input (Speech-to-Text) */
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null, isRecording = false;
 if (SpeechRec) {
@@ -1277,12 +1307,12 @@ if (SpeechRec) {
   recognition.onstart = () => {
     isRecording = true;
     chatMicBtn.classList.add("recording");
-    chatStatus.textContent = "Слухаю вас… говоріть";
+    chatStatus.textContent = B().statusListen;
   };
   recognition.onend = () => {
     isRecording = false;
     chatMicBtn.classList.remove("recording");
-    if (!botBusy) chatStatus.textContent = "Онлайн · розумний гід по сайту";
+    if (!botBusy) chatStatus.textContent = B().statusOnline;
   };
   recognition.onresult = e => {
     const transcript = e.results?.[0]?.[0]?.transcript || "";
@@ -1295,21 +1325,14 @@ if (SpeechRec) {
   recognition.onerror = () => {
     isRecording = false;
     chatMicBtn.classList.remove("recording");
-    toast("Не вдалося розпізнати голос. Перевірте доступ до мікрофона.");
+    toast(B().micErr);
   };
 }
 chatMicBtn.addEventListener("click", () => {
-  if (!recognition) {
-    toast("Ваш браузер не підтримує розпізнавання голосу.");
-    return;
-  }
-  if (isRecording) {
-    recognition.stop();
-  } else {
-    try {
-      recognition.lang = getSpeechLang();
-      recognition.start();
-    } catch (_) {}
+  if (!recognition) { toast(B().micNoSup); return; }
+  if (isRecording) recognition.stop();
+  else {
+    try { recognition.lang = getSpeechLang(); recognition.start(); } catch (_) {}
   }
 });
 
@@ -1320,17 +1343,25 @@ function appendMsg(text, who = "bot") {
   chatLog.appendChild(div);
   chatLog.scrollTop = chatLog.scrollHeight;
 }
-function renderChatPresets(list = DEFAULT_PRESETS) {
-  $("#chatPresets").innerHTML = list.map(p => `<button class="preset-btn" type="button" data-q="${p}">${p}</button>`).join("");
+function renderChatPresets(list) {
+  const items = list || B().presets;
+  $("#chatPresets").innerHTML = items.map(p => `<button class="preset-btn" type="button" data-q="${p}">${p}</button>`).join("");
+}
+function syncBotUI() {
+  const b = B();
+  chatStatus.textContent = b.statusOnline;
+  $("#chatInput").placeholder = b.inputPh;
+  $("#chatSendText").textContent = b.sendBtn;
+  renderChatPresets(b.presets);
 }
 function openChat(initialQuestion = "") {
   setMenu(false);
   hideBotBubble();
   if (!chatInitialized) {
-    const greet = "Привіт! Підкажу щодо пакетів, SMM, дизайну або вартості.";
+    const greet = B().greet;
     appendMsg(greet);
     speakText(greet);
-    renderChatPresets(DEFAULT_PRESETS);
+    renderChatPresets(B().presets);
     chatInitialized = true;
   }
   openDialogSafe(chatDlg);
@@ -1342,7 +1373,8 @@ function sendChatQuery(text) {
   if (!clean || botBusy) return;
   botBusy = true;
   appendMsg(clean, "user");
-  const thinkLabel = THINK_PHRASES[Math.floor(Math.random() * THINK_PHRASES.length)];
+  const phrases = B().think;
+  const thinkLabel = phrases[Math.floor(Math.random() * phrases.length)];
   chatStatus.textContent = thinkLabel;
   const typingEl = document.createElement("div");
   typingEl.className = "msg bot typing";
@@ -1355,7 +1387,7 @@ function sendChatQuery(text) {
     appendMsg(res.reply, "bot");
     speakText(res.reply);
     if (res.followUps) renderChatPresets(res.followUps);
-    chatStatus.textContent = "Онлайн · розумний гід по сайту";
+    chatStatus.textContent = B().statusOnline;
     botBusy = false;
   }, 550);
 }
@@ -1363,21 +1395,15 @@ $("#openChatBtn").addEventListener("click", () => openChat());
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const inp = $("#chatInput"); const v = inp.value; inp.value = ""; sendChatQuery(v); });
 document.addEventListener("click", e => { const btn = e.target.closest("[data-q]"); if (!btn) return; if (!chatDlg.open) openChat(btn.dataset.q); else sendChatQuery(btn.dataset.q); });
 
-/* PROACTIVE ROBOT POP-UP & PLAYFUL ANIMATIONS */
+/* PROACTIVE FLOATING ROBOT: ВАНДАЛЬКО */
 const botFab = $("#botFab"), botBubble = $("#botBubble"), botBubbleText = $("#botBubbleText"), botBubbleClose = $("#botBubbleClose");
-const TEASERS = [
-  { text: "Чим я можу вам допомогти?", action: "chat", anim: "anim-peek" },
-  { text: "Спробуйте наш калькулятор!", action: "calc", anim: "anim-slide" },
-  { text: "Є питання? Натисніть на мене, я відповім.", action: "chat", anim: "anim-jump" }
-];
 let teaserIdx = 0, activeTeaserAction = "chat", bubbleDismissed = false, bubbleTimer = null;
 
-function hideBotBubble() {
-  botBubble.classList.remove("show");
-}
+function hideBotBubble() { botBubble.classList.remove("show"); }
 function triggerRobotTeaser() {
   if (bubbleDismissed || chatDlg.open || $("#kc").open || reduce) return;
-  const t = TEASERS[teaserIdx % TEASERS.length];
+  const list = B().teasers;
+  const t = list[teaserIdx % list.length];
   teaserIdx++;
   activeTeaserAction = t.action;
   botBubbleText.textContent = t.text;
@@ -1391,9 +1417,7 @@ function triggerRobotTeaser() {
   }, 320);
 
   clearTimeout(bubbleTimer);
-  bubbleTimer = setTimeout(() => {
-    hideBotBubble();
-  }, 7500);
+  bubbleTimer = setTimeout(hideBotBubble, 7500);
 }
 botFab.addEventListener("click", () => openChat());
 botBubble.addEventListener("click", e => {
@@ -1402,11 +1426,7 @@ botBubble.addEventListener("click", e => {
   if (activeTeaserAction === "calc") openKC();
   else openChat();
 });
-botBubbleClose.addEventListener("click", e => {
-  e.stopPropagation();
-  bubbleDismissed = true;
-  hideBotBubble();
-});
+botBubbleClose.addEventListener("click", e => { e.stopPropagation(); bubbleDismissed = true; hideBotBubble(); });
 setTimeout(triggerRobotTeaser, 4000);
 setInterval(triggerRobotTeaser, 20000);
 
@@ -1442,6 +1462,7 @@ function applyLanguage(newLang) {
   const mf = $("#mf");
   mf.innerHTML = d.manifesto.split(/\s+/).map(w => `<span>${w}</span>`).join(" ");
   updateManifestoOpacity();
+  syncBotUI();
   if ($("#kc").open) renderKC();
 }
 
@@ -1576,24 +1597,9 @@ $("#bForm").onsubmit = async e => {
   const form = e.target;
   const submitBtn = form.querySelector('button[type="submit"]');
   if (submitBtn) submitBtn.disabled = true;
-
-  const payload = {
-    source: "vandals_brief",
-    lang,
-    currency: S.cur,
-    name: $("#bName").value.trim(),
-    contact: $("#bContact").value.trim(),
-    message: $("#bMsg").value.trim(),
-    estimate: estimateText(calc())
-  };
-
+  const payload = { source: "vandals_brief", lang, currency: S.cur, name: $("#bName").value.trim(), contact: $("#bContact").value.trim(), message: $("#bMsg").value.trim(), estimate: estimateText(calc()) };
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
-    });
+    await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     $("#briefDlg").classList.add("sent");
     form.reset();
   } catch (err) {
@@ -1609,12 +1615,7 @@ $("#subForm").onsubmit = async e => {
   e.target.reset();
   toast(T().toast_sub);
   try {
-    await fetch(APPS_SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ source: "vandals_subscribe", lang, email })
-    });
+    await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ source: "vandals_subscribe", lang, email }) });
   } catch (_) {}
 };
 
@@ -1657,7 +1658,6 @@ document.addEventListener("pointermove", e => {
   c.style.setProperty("--my", e.clientY - r.top + "px");
 }, { passive: true });
 
-renderChatPresets();
 applyLanguage(lang);
 </script>
 </body>
