@@ -1961,11 +1961,8 @@ applyLanguage(lang);
 
 
 
-
-
-
-
-  /* Vandals wow-layer: <script src="wow.js" defer></script> перед </body> */
+  
+<script>
 document.head.insertAdjacentHTML("beforeend",'<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">');
 document.head.append(Object.assign(document.createElement("style"),{id:"wow",textContent:":root{--bg:#100726;--surface:rgba(40,22,82,.55);--surface-solid:#1a0d3a;--surface-2:rgba(62,36,120,.5);--line:rgba(196,170,255,.16);--text:#f7f3ff;--muted:#b7a9d9;--accent:#ff5ad9;--acc-rgb:255,90,217;--accent-ink:#1d0318;--sel:#3b1560}\n:root[data-theme=light]{--bg:#f7f5ff;--surface:rgba(255,255,255,.86);--surface-solid:#fff;--surface-2:#eee9ff;--line:rgba(36,14,90,.13);--text:#170a3a;--muted:#5d527f;--accent:#bd0f95;--acc-rgb:189,15,149;--accent-ink:#fff;--sel:#fbe0f5}\nh1,h2,.stats b,.mf,.sum-big,.steps-14 b{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.045em}\nh1{font-size:clamp(27px,5.8vw,86px);font-weight:900;line-height:1.08;max-width:15ch;text-wrap:balance}\nh2{font-size:clamp(24px,3.6vw,52px);line-height:1.12;text-wrap:balance}\n.mf{font-size:clamp(21px,3.6vw,50px);line-height:1.3}\n.eyebrow{text-transform:none;letter-spacing:0;font-size:14px}\n.hero{min-height:100svh}.glow,.glow-2{opacity:.6}\n#flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}\n@media(max-width:700px){#flow{opacity:.4}}\n.spray{position:relative;white-space:nowrap}\n.spray svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.32em;overflow:visible;fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(var(--acc-rgb),.7))}\n.spray path{stroke-dasharray:1;stroke-dashoffset:1;animation:spray 1s 2s forwards var(--ease)}\n@keyframes spray{to{stroke-dashoffset:0}}\n.btn.primary{box-shadow:0 8px 34px rgba(var(--acc-rgb),.35);font-weight:700}\n.marquee{rotate:-1.6deg;scale:1.04;background:var(--accent);border:0}\n.track span,.track span::after{color:var(--accent-ink);font-family:Unbounded,sans-serif;font-weight:700}\n.card{transform-style:preserve-3d}\n#svcGrid .card:first-child{grid-column:span 2;background:linear-gradient(130deg,rgba(var(--acc-rgb),.24),var(--surface) 65%)}\n#svcGrid .card:last-child{grid-column:span 2}\n@media(max-width:640px){#svcGrid .card{grid-column:auto!important}}\n.steps-14{list-style:none;padding:0;margin-top:44px;position:relative;display:grid;gap:14px}\n.steps-14::before{content:\"\";position:absolute;left:5px;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent) var(--fill,0%),var(--line) var(--fill,0%))}\n.steps-14 li{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:8px 28px;padding:22px 0 22px 40px;position:relative;opacity:.35;transition:opacity .4s}\n.steps-14 li::before{content:\"\";position:absolute;left:0;top:32px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}\n.steps-14 li.on{opacity:1}.steps-14 li.on::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px var(--accent)}\n.steps-14 b{font-size:clamp(20px,2.6vw,34px)}.steps-14 p{color:var(--muted);max-width:52ch}\n@media(max-width:700px){.steps-14 li{grid-template-columns:1fr}}\n.giant{font:900 14.5vw/1 Unbounded,sans-serif;text-align:center;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(var(--acc-rgb),.55);overflow:hidden;white-space:nowrap;user-select:none}"}));
 document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#100726");
@@ -2001,11 +1998,6 @@ render();new MutationObserver(render).observe(root,{attributeFilter:["lang"]});a
 if(fine&&!still){let cur;const reset=()=>{if(cur)cur.style.transform="";cur=null};document.addEventListener("pointermove",e=>{const k=e.target.closest?.(".card");if(k!==cur)reset();if(!k)return;cur=k;const r=k.getBoundingClientRect();k.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-6}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg) translateY(-4px)`},{passive:true})}
 q("footer").insertAdjacentHTML("beforeend",'<div class="giant" aria-hidden="true">VANDALS</div>');
 })();
-
-
-
-
-
-  
+</script>
 </body>
 </html>
