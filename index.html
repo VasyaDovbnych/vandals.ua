@@ -380,11 +380,13 @@ dialog.std-dlg.chat-dlg:not([open]){display:none}
 .pick>input:checked+label .chk::after{opacity:1;transform:none}
 .pick label b{font-weight:600;font-size:16px}
 .pick label small{color:var(--muted);font-size:13px;line-height:1.35}
+.pick .pp{color:var(--accent);font-weight:600;font-size:15px}
+.hot{align-self:flex-start;font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:999px;font-weight:600}
 .pick.none>label{min-height:0;border-style:dashed;background:transparent}
 .panel{background:var(--surface-solid);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
 .ex-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ex-row:last-child{border:0}
-.rl{min-width:0;flex:1}.rl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rl>div>span{font-weight:500}
+.rl{min-width:0;flex:1}.rl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rl>div>span{font-weight:500}.rl small{display:block;color:var(--muted);font-size:12.5px}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);flex:none}
 .stepper.on{border-color:var(--accent)}
 .stepper button{width:38px;height:38px;border:0;background:none;border-radius:50%;cursor:pointer;font-size:18px}
@@ -1686,21 +1688,22 @@ function calc() {
 
 function estimateText(r) {
   const d = T(), out = ["Vandals — Запит на розрахунок"];
-  r.lines.forEach(l => out.push(`• ${d.cat[l.cat][0]}: ${l.label}${l.m ? " (" + d.per_mo + ")" : ""}`));
-  if (r.disc > 0) out.push(`• ${d.lbl_disc}: −${r.discPct}%`);
-  if (r.rush > 0) out.push(`• ${d.lbl_rush}: +${Math.round((PRICES.urgency.find(u => u.id === S.urg).mult - 1) * 100)}%`);
+  r.lines.forEach(l => out.push(`• ${d.cat[l.cat][0]}: ${l.label} — ${fmt(l.amt)}${l.m ? d.per_mo : ""}`));
+  if (r.disc > 0) out.push(`• ${d.lbl_disc}: −${r.discPct}% (−${fmt(r.disc)})`);
+  if (r.rush > 0) out.push(`• ${d.lbl_rush}: +${fmt(r.rush)}`);
   out.push("", `${d.lbl_total}: ${fmt(r.total * PRICES.spread.low)} – ${fmt(r.total * PRICES.spread.high)}`);
   return out.join("\n");
 }
 
 function renderExtraRow(cid, x) {
-  const k = cid + ":" + x.id, n = S.qty[k] || 0;
+  const d = T(), k = cid + ":" + x.id, n = S.qty[k] || 0;
   return `<div class="ex-row">
     <div class="rl">
       <div class="rl-top">
         <span>${getExtTitle(x.id)}</span>
         <button class="i-btn" type="button" data-einfo="${cid}:${x.id}" aria-label="Детальніше">i</button>
       </div>
+      <small>${fmt(x.price)}${x.m ? d.per_mo : ""}${x.max ? " / шт." : ""}</small>
     </div>
     ${x.max
       ? `<div class="stepper ${n ? "on" : ""}"><button type="button" data-st="-1" data-k="${k}">−</button><input type="number" readonly value="${n}"><button type="button" data-st="1" data-k="${k}">+</button></div>`
@@ -1716,11 +1719,14 @@ function renderKC() {
 
   let html = "";
   if (S.step === 0) {
-    html = `<h2>${d.s0_t}</h2><p class="kc-sub">${d.s0_s}</p><div class="grid3">${PRICES.cats.map(c => `<div class="pick"><input type="checkbox" id="kc-c-${c.id}" data-c="${c.id}" ${S.cats.includes(c.id) ? "checked" : ""}><label for="kc-c-${c.id}"><b>${d.cat[c.id][0]}</b><small>${d.cat[c.id][1]}</small><span class="chk"></span></label><button class="i-btn" type="button" data-info="${c.id}" aria-label="Детальніше">i</button></div>`).join("")}</div>`;
+    html = `<h2>${d.s0_t}</h2><p class="kc-sub">${d.s0_s}</p><div class="grid3">${PRICES.cats.map(c => {
+      const minPrice = Math.min(...c.packages.map(p => p.price));
+      return `<div class="pick"><input type="checkbox" id="kc-c-${c.id}" data-c="${c.id}" ${S.cats.includes(c.id) ? "checked" : ""}><label for="kc-c-${c.id}"><b>${d.cat[c.id][0]}</b><small>${d.cat[c.id][1]}</small><span class="pp">від ${fmt(minPrice)}</span><span class="chk"></span></label><button class="i-btn" type="button" data-info="${c.id}" aria-label="Детальніше">i</button></div>`;
+    }).join("")}</div>`;
   } else if (S.step === 1) {
     html = `<h2>${d.s1_t}</h2><p class="kc-sub">${d.s1_s}</p>` + S.cats.map(cid => {
       const c = PRICES.cats.find(x => x.id === cid);
-      return `<div class="blk"><h3>${d.cat[cid][0]}</h3><div class="grid3">${c.packages.map((p, idx) => `<div class="pick"><input type="radio" name="p-${cid}" id="p-${cid}-${p.id}" data-pk="${cid}" value="${p.id}" ${S.pkg[cid] === p.id ? "checked" : ""}><label for="p-${cid}-${p.id}">${idx === 1 ? `<span class="hot">${d.popular}</span>` : ""}<b>${d.pkg[p.id]}</b><small>${p.m ? "щомісячний формат" : "разовий проєкт"}</small><span class="chk"></span></label></div>`).join("")}<div class="pick none"><input type="radio" name="p-${cid}" id="p-${cid}-none" data-pk="${cid}" value="" ${!S.pkg[cid] ? "checked" : ""}><label for="p-${cid}-none"><b>${d.no_pkg}</b><small>${d.no_pkg_sub}</small><span class="chk"></span></label></div></div></div>`;
+      return `<div class="blk"><h3>${d.cat[cid][0]}</h3><div class="grid3">${c.packages.map((p, idx) => `<div class="pick"><input type="radio" name="p-${cid}" id="p-${cid}-${p.id}" data-pk="${cid}" value="${p.id}" ${S.pkg[cid] === p.id ? "checked" : ""}><label for="p-${cid}-${p.id}">${idx === 1 ? `<span class="hot">${d.popular}</span>` : ""}<b>${d.pkg[p.id]}</b><small>${p.m ? "щомісячний формат" : "разовий проєкт"}</small><span class="pp">${fmt(p.price)}${p.m ? d.per_mo : ""}</span><span class="chk"></span></label></div>`).join("")}<div class="pick none"><input type="radio" name="p-${cid}" id="p-${cid}-none" data-pk="${cid}" value="" ${!S.pkg[cid] ? "checked" : ""}><label for="p-${cid}-none"><b>${d.no_pkg}</b><small>${d.no_pkg_sub}</small><span class="chk"></span></label></div></div></div>`;
     }).join("");
   } else if (S.step === 2) {
     html = `<h2>${d.s2_t}</h2><p class="kc-sub">${d.s2_s}</p>` + S.cats.map(cid => {
@@ -1732,18 +1738,19 @@ function renderKC() {
   } else if (S.step === 3) {
     html = `<h2>${d.s3_t}</h2><p class="kc-sub">${d.s3_s}</p><div class="blk"><h3>${d.dur_q}</h3>${r.mon > 0 ? `<div class="grid3">${d.durs.map(([n, s], i) => `<div class="pick"><input type="radio" name="dur" id="dur-${i}" value="${i}" ${S.dur === i ? "checked" : ""}><label for="dur-${i}"><b>${n}</b><small>${s}</small><span class="chk"></span></label></div>`).join("")}</div>` : `<p class="kc-sub" style="padding:14px;border:1px dashed var(--line);border-radius:14px">${d.dur_none}</p>`}</div><div class="blk"><h3>${d.urg_q}</h3><div class="grid3">${d.urgs.map(([id, n, s]) => `<div class="pick"><input type="radio" name="urg" id="urg-${id}" value="${id}" ${S.urg === id ? "checked" : ""}><label for="urg-${id}"><b>${n}</b><small>${s}</small><span class="chk"></span></label></div>`).join("")}</div></div>`;
   } else {
-    const rows = r.lines.map(l => `<li><span>${d.cat[l.cat][0]} — ${l.label}</span><span>${l.m ? d.per_mo : d.one_time}</span></li>`).join("");
+    const rows = r.lines.map(l => `<li><span>${d.cat[l.cat][0]} — ${l.label}</span><span>${fmt(l.amt)}${l.m ? d.per_mo : ""}</span></li>`).join("");
     html = `<h2>${d.s4_t}</h2>
       <p class="kc-sub">${d.s4_s}</p>
       <div class="sum-big">${r.has ? `${fmt(r.total * PRICES.spread.low)} – ${fmt(r.total * PRICES.spread.high)}` : "—"}</div>
       <p style="color:var(--muted);font-size:14px;margin-top:6px">
-        ${r.mon > 0 ? `За перший період (з урахуванням знижки ${r.discPct}% на щомісячні послуги). ` : ""}
+        ${r.one > 0 ? `${d.lbl_onetime}: ${fmt(r.one)} · ` : ""}
+        ${r.mon > 0 ? `${d.lbl_monthly}: ${fmt(r.mon - r.disc)}${d.per_mo} · ` : ""}
         ${d.lbl_start}: ${r.w}–${r.w + 1} ${d.wks}
       </p>
       <ul class="lines">
         ${rows}
-        ${r.disc > 0 ? `<li><span>${d.lbl_disc} (${r.months} міс.)</span><span style="color:var(--accent)">−${r.discPct}%</span></li>` : ""}
-        ${r.rush > 0 ? `<li><span>${d.lbl_rush}</span><span>+${Math.round((PRICES.urgency.find(u => u.id === S.urg).mult - 1) * 100)}%</span></li>` : ""}
+        ${r.disc > 0 ? `<li><span>${d.lbl_disc} (${r.months} міс., −${r.discPct}%)</span><span style="color:var(--accent)">−${fmt(r.disc)}</span></li>` : ""}
+        ${r.rush > 0 ? `<li><span>${d.lbl_rush} (+${Math.round((PRICES.urgency.find(u => u.id === S.urg).mult - 1) * 100)}%)</span><span>+${fmt(r.rush)}</span></li>` : ""}
       </ul>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
         <button class="btn" type="button" id="kcCopy">${d.btn_copy}</button>
@@ -1759,11 +1766,7 @@ function paintKC() {
   $("#kcPrev").style.visibility = S.step ? "visible" : "hidden";
   $("#kcNext").textContent = S.step === 4 ? d.btn_send_req : d.btn_next;
   $("#kcNext").disabled = S.step === 0 ? !S.cats.length : S.step === 4 ? !r.has : false;
-  if (S.step < 4) {
-    $("#kcBarT").textContent = r.has ? `Обрано позицій: ${r.lines.length}` : "—";
-  } else {
-    $("#kcBarT").textContent = r.has ? `${fmt(r.total * PRICES.spread.low)} – ${fmt(r.total * PRICES.spread.high)}` : "—";
-  }
+  $("#kcBarT").textContent = r.has ? `${fmt(r.total * PRICES.spread.low)} – ${fmt(r.total * PRICES.spread.high)}` : "—";
 }
 
 const kc = $("#kc");
@@ -1833,8 +1836,9 @@ kc.addEventListener("click", e => {
   const einfo = e.target.closest("[data-einfo]");
   if (einfo) {
     const [cid, xid] = einfo.dataset.einfo.split(":");
+    const x = PRICES.cats.find(c => c.id === cid).extras.find(z => z.id === xid);
     $("#iTitle").textContent = getExtTitle(xid);
-    $("#iPrice").textContent = "";
+    $("#iPrice").textContent = x ? `${fmt(x.price)}${x.m ? T().per_mo : ""}` : "";
     $("#iWhat").textContent = getExtDesc(xid);
     openDialogSafe($("#infoDlg"));
     return;
@@ -1842,8 +1846,10 @@ kc.addEventListener("click", e => {
   const inf = e.target.closest("[data-info]");
   if (inf) {
     const cid = inf.dataset.info;
+    const c = PRICES.cats.find(x => x.id === cid);
+    const minPrice = c ? Math.min(...c.packages.map(p => p.price)) : 0;
     $("#iTitle").textContent = T().cat[cid][0];
-    $("#iPrice").textContent = "";
+    $("#iPrice").textContent = minPrice ? `від ${fmt(minPrice)}` : "";
     $("#iWhat").textContent = T().cat[cid][2];
     openDialogSafe($("#infoDlg"));
     return;
