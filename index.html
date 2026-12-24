@@ -877,7 +877,7 @@ const GALLERIES = {
       // "images/cases/aquavita/1.jpg"
     ]
   },
-aln_tattoo_: {
+  aln_tattoo_: {
   title: "aln_tattoo_",
   sub: "Таргет + Відео",
   url: "https://www.instagram.com/aln_tattoo_/",
@@ -886,22 +886,6 @@ aln_tattoo_: {
     "images/cases/aln_tattoo/aln_tattoo_video.mp4"
   ]
 },
-
-if (g.images && g.images.length) {
-  galGrid.innerHTML = g.images.map((src, i) => {
-    const isVideo = /\.(mp4|webm|mov)$/i.test(src);
-    if (isVideo) {
-      return `
-        <div class="gal-item" style="cursor:default">
-          <video src="${src}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
-        </div>`;
-    }
-    return `
-      <button class="gal-item" type="button" data-lb="${src}" aria-label="Фото ${i + 1}">
-        <img src="${src}" alt="${g.title} — ${i + 1}" loading="lazy">
-      </button>`;
-  }).join("");
-}
   newme_fitness_studio: {
     title: "newme_fitness_studio",
     sub: "Таргет + Відео",
