@@ -1438,28 +1438,31 @@ document.addEventListener("click", e => {
 function renderCases() {
   const d = T();
   $("#casesContainer").innerHTML = CASE_GROUPS.map(g => `
-    <div class="case-group" data-r>
+    <div class="case-group">
       <div class="case-group-head">
         <h3>${g.title[lang] || g.title.uk}</h3>
         <span>${g.badge[lang] || g.badge.uk}</span>
       </div>
       <div class="case-grid">
-        ${g.items.map(it => `
+        ${g.items.map(it => {
+          const hasGallery = GALLERIES[it.id] && GALLERIES[it.id].images.length > 0;
+          return `
           <article class="card case-card in">
             <div>
               <span class="case-tag">${g.title[lang] || g.title.uk}</span>
               <h3>${it.name}</h3>
+              ${it.desc ? `<p>${it.desc}</p>` : ""}
               <a class="case-link" href="${it.url}" target="_blank" rel="noopener">${it.label} ↗</a>
             </div>
             <div class="case-actions">
-              <button class="btn primary sm" type="button" data-open-gallery="${it.id}">${d.btn_view_gallery}</button>
-              <a class="btn sm" href="${it.url}" target="_blank" rel="noopener">${d.btn_visit_site}</a>
+              ${hasGallery ? `<button class="btn primary sm" type="button" data-open-gallery="${it.id}">${d.btn_view_gallery}</button>` : ""}
+              <a class="btn ${hasGallery ? "sm" : "primary sm"}" href="${it.url}" target="_blank" rel="noopener">${d.btn_visit_site}</a>
             </div>
-          </article>`).join("")}
+          </article>`;
+        }).join("")}
       </div>
     </div>`).join("");
 }
-
 /* ВАНДАЛЬКО: ЖИВИЙ ЧАТ, ЗАЯВКИ В ТАБЛИЦЮ ТА РОЗУМНИЙ ФОЛБЕК */
 const COMPANY_PHONE = "063 240 07 37";
 const COMPANY_PHONE_LINK = "+380632400737";
