@@ -179,7 +179,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .bot-left{display:flex;align-items:center;gap:clamp(18px,3vw,28px);flex-wrap:wrap;max-width:62ch}
 .bot-orb{width:76px;height:76px;border-radius:24px;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 .bot-svg{width:54px;height:54px;overflow:visible}
-.bot-svg .bot-eye{animation:botBlink 3.8s infinite;transform-origin:center 48px}
+.bot-svg .bot-eye{animation:botBlink 3.8s infinite;transform-origin:center 52px}
 @keyframes botBlink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.12)}}
 .bot-copy h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:6px}
 .bot-copy p{color:var(--muted);font-size:15px;max-width:44ch}
@@ -229,12 +229,11 @@ footer a{transition:color .25s}footer a:hover{color:var(--accent)}
 
 /* DIALOGS */
 dialog.std-dlg{margin:auto;width:min(540px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);position:relative;overscroll-behavior:contain}
-dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));display:flex;flex-direction:column;padding:0;overflow:hidden}
 dialog.std-dlg:not([open]){display:none}
 dialog.std-dlg::backdrop{background:rgba(5,3,10,.74);backdrop-filter:blur(8px)}
 dialog.std-dlg[open]{animation:pop .36s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
-.xbtn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:15px;transition:.3s var(--ease);z-index:2}
+.xbtn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:15px;transition:.3s var(--ease);z-index:2;display:grid;place-items:center}
 .xbtn:hover{background:var(--accent);color:var(--accent-ink);transform:rotate(90deg)}
 dialog form{display:grid;gap:12px;margin-top:18px}
 dialog label.l{font-size:13px;color:var(--muted)}
@@ -242,14 +241,19 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 20px;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:1100;max-width:90vw;text-align:center}
 .toast.show{opacity:1;translate:-50% 0}
 
-/* CHAT POP-UP */
-.chat-head{display:flex;align-items:center;gap:13px;padding:16px 60px 16px 20px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+/* CHAT POP-UP (FIXED MOBILE ADAPTIVE + VOICE) */
+dialog.std-dlg.chat-dlg{width:min(640px,calc(100% - 24px));height:min(640px,calc(100dvh - 32px));max-height:calc(100dvh - 24px);display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 58px 14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);flex:none}
 .chat-avatar{width:42px;height:42px;border-radius:13px;background:var(--surface-solid);border:1px solid var(--line);display:grid;place-items:center;flex:none}
 .chat-avatar svg{width:30px;height:30px;overflow:visible}
-.chat-meta b{display:block;font-size:15.5px}
-.chat-meta small{color:var(--accent);font-size:12px}
-.chat-log{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:10px;max-height:min(52dvh,430px);overscroll-behavior:contain}
-.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line;animation:msgIn .26s var(--ease)}
+.chat-meta{min-width:0;flex:1}
+.chat-meta b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-meta small{color:var(--accent);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-tts-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface-solid);color:var(--muted);cursor:pointer;display:grid;place-items:center;flex:none;transition:.25s var(--ease)}
+.chat-tts-btn:hover{border-color:var(--accent);color:var(--text)}
+.chat-tts-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chat-log{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 18px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-line;word-break:break-word;animation:msgIn .26s var(--ease)}
 @keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
 .msg.bot{align-self:flex-start;background:var(--surface-2);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px;font-weight:500}
@@ -259,11 +263,140 @@ dialog label.l{font-size:13px;color:var(--muted)}
 .dots i:nth-child(2){animation-delay:.18s}
 .dots i:nth-child(3){animation-delay:.36s}
 @keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.85)}40%{opacity:1;transform:scale(1.15)}}
-.chat-presets{display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;border-top:1px solid var(--line)}
-.preset-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer;transition:.2s var(--ease)}
+.chat-presets{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-top:1px solid var(--line);flex:none;max-height:108px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.preset-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
 .preset-btn:hover{border-color:var(--accent);background:var(--sel)}
-.chat-form{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
-.chat-form .fld{padding:11px 14px;font-size:15px}
+.chat-form{display:flex;align-items:center;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface-solid);margin-top:0;flex:none}
+.chat-form .fld{flex:1;min-width:0;padding:11px 14px;font-size:16px}
+.chat-mic-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none;transition:.25s var(--ease)}
+.chat-mic-btn:hover{border-color:var(--accent);color:var(--accent)}
+.chat-mic-btn.recording{background:#ef4444;border-color:#ef4444;color:#fff;animation:micPulse 1.1s infinite}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 12px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.chat-send-btn{height:44px;padding:0 18px;flex:none}
+.chat-send-icon{display:none}
+
+@media(max-width:640px){
+  dialog.std-dlg.chat-dlg{
+    inset:0;
+    margin:0;
+    width:100%;
+    height:100dvh;
+    max-width:none;
+    max-height:none;
+    border-radius:0;
+    border:0;
+  }
+  .chat-head{padding:calc(12px + env(safe-area-inset-top,0px)) 56px 12px 14px}
+  .chat-head .xbtn{top:calc(12px + env(safe-area-inset-top,0px));right:12px}
+  .chat-presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 14px}
+  .chat-presets::-webkit-scrollbar{display:none}
+  .chat-form{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  .chat-send-btn{width:44px;padding:0}
+  .chat-send-text{display:none}
+  .chat-send-icon{display:block}
+}
+
+/* PROACTIVE ANIMATED ROBOT WIDGET (BOTTOM RIGHT) */
+.bot-fab-wrap{
+  position:fixed;
+  right:calc(18px + env(safe-area-inset-right,0px));
+  bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  z-index:85;
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  pointer-events:none;
+}
+.bot-bubble{
+  position:relative;
+  max-width:250px;
+  background:var(--surface-solid);
+  border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));
+  border-radius:18px 18px 4px 18px;
+  padding:12px 32px 12px 15px;
+  box-shadow:0 16px 38px rgba(0,0,0,.35);
+  font-size:13.5px;
+  line-height:1.4;
+  color:var(--text);
+  pointer-events:auto;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(12px) scale(.92);
+  transition:opacity .38s var(--ease),transform .42s cubic-bezier(.34,1.56,.64,1),border-color .25s;
+}
+.bot-bubble:hover{border-color:var(--accent)}
+.bot-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+.bot-bubble b{color:var(--accent);font-weight:600;display:block;font-size:12px;margin-bottom:2px}
+.bot-bubble-close{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+.bot-bubble-close:hover{background:var(--surface-2);color:var(--text)}
+
+.bot-fab{
+  position:relative;
+  width:64px;
+  height:64px;
+  border-radius:20px;
+  border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:var(--surface-solid);
+  box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 1px rgba(var(--acc-rgb),.12);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  pointer-events:auto;
+  padding:0;
+  flex:none;
+  transition:box-shadow .3s var(--ease),border-color .3s;
+}
+.bot-fab:hover{
+  border-color:var(--accent);
+  box-shadow:0 18px 40px rgba(var(--acc-rgb),.32);
+}
+.bot-fab .bot-svg{width:46px;height:46px}
+
+/* 3 Playful Animations */
+.bot-fab.anim-peek{animation:botPeek 1.15s cubic-bezier(.22,1,.36,1) both}
+.bot-fab.anim-jump{animation:botJump .95s cubic-bezier(.34,1.56,.64,1) both}
+.bot-fab.anim-slide{animation:botSlide 1.1s cubic-bezier(.22,1,.36,1) both}
+
+@keyframes botPeek{
+  0%{transform:translate(56px,14px) rotate(18deg)}
+  45%{transform:translate(-6px,-4px) rotate(-10deg)}
+  75%{transform:translate(2px,0) rotate(4deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+@keyframes botJump{
+  0%{transform:translateY(80px) scale(.85,1.15)}
+  40%{transform:translateY(-22px) scale(1.06,.94)}
+  65%{transform:translateY(4px) scale(.96,1.04)}
+  82%{transform:translateY(-6px) scale(1.02,.98)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+@keyframes botSlide{
+  0%{transform:translate(70px,-95px) rotate(-28deg);opacity:.4}
+  45%{transform:translate(16px,-18px) rotate(-14deg);opacity:1}
+  70%{transform:translate(-8px,4px) rotate(6deg)}
+  100%{transform:translate(0,0) rotate(0)}
+}
+
+@media(max-width:520px){
+  .bot-fab-wrap{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:8px}
+  .bot-fab{width:56px;height:56px;border-radius:18px}
+  .bot-fab .bot-svg{width:40px;height:40px}
+  .bot-bubble{max-width:205px;font-size:12.5px;padding:10px 28px 10px 12px}
+}
 
 /* FULLSCREEN CALCULATOR MODAL */
 #kc{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:clamp(0px,2vw,24px);border:0;background:rgba(10,8,16,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--text);overscroll-behavior:contain}
@@ -541,9 +674,27 @@ dialog label.l{font-size:13px;color:var(--muted)}
  <p class="copy" data-i18n="foot_copy">© 2026 Vandals. Усі права захищено.</p>
 </div></footer>
 
+<!-- PROACTIVE FLOATING ROBOT TEASER (EXACT ORIGINAL ROBOT SVG) -->
+<div class="bot-fab-wrap" id="botFabWrap" aria-label="Помічник Vandals">
+ <div class="bot-bubble" id="botBubble" role="button" tabindex="0">
+  <button class="bot-bubble-close" type="button" id="botBubbleClose" aria-label="Закрити підказку">✕</button>
+  <b>Vandals Bot</b>
+  <span id="botBubbleText">Чим я можу вам допомогти?</span>
+ </div>
+ <button class="bot-fab" type="button" id="botFab" aria-label="Відкрити чат з роботом">
+  <svg viewBox="0 0 120 120" class="bot-svg" aria-hidden="true">
+   <line x1="60" y1="28" x2="60" y2="14" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="60" cy="11" r="4.5" fill="var(--accent)"/>
+   <rect x="28" y="28" width="64" height="48" rx="18" fill="var(--surface-solid)" stroke="var(--accent)" stroke-width="3"/>
+   <circle class="bot-eye" cx="47" cy="52" r="4.8" fill="var(--accent)"/>
+   <circle class="bot-eye" cx="73" cy="52" r="4.8" fill="var(--accent)"/>
+   <line x1="48" y1="88" x2="72" y2="88" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  </svg>
+ </button>
+</div>
+
 <!-- CHAT POP-UP DIALOG -->
 <dialog class="std-dlg chat-dlg" id="chatDlg" aria-label="Розмова з роботом Vandals">
- <button class="xbtn mag" type="button" data-close data-mag>✕</button>
  <div class="chat-head">
   <div class="chat-avatar" aria-hidden="true">
    <svg viewBox="0 0 120 120">
@@ -558,12 +709,34 @@ dialog label.l{font-size:13px;color:var(--muted)}
    <b>Vandals Bot</b>
    <small id="chatStatus">Онлайн · розумний гід по сайту</small>
   </div>
+  <button class="chat-tts-btn" type="button" id="chatTtsBtn" title="Озвучування відповідей" aria-label="Увімкнути або вимкнути озвучування" aria-pressed="false">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="ttsIcon">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+    <line x1="23" y1="9" x2="17" y2="15"/>
+    <line x1="17" y1="9" x2="23" y2="15"/>
+   </svg>
+  </button>
+  <button class="xbtn mag" type="button" data-close data-mag aria-label="Закрити чат">✕</button>
  </div>
  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
  <div class="chat-presets" id="chatPresets"></div>
  <form class="chat-form" id="chatForm">
-  <input class="fld" id="chatInput" type="text" placeholder="Запитай про SMM, дизайн, пакети, ціну..." autocomplete="off">
-  <button class="btn primary" type="submit">Надіслати</button>
+  <button class="chat-mic-btn" type="button" id="chatMicBtn" title="Голосове повідомлення" aria-label="Записати голосове повідомлення">
+   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+    <line x1="12" y1="19" x2="12" y2="23"/>
+    <line x1="8" y1="23" x2="16" y2="23"/>
+   </svg>
+  </button>
+  <input class="fld" id="chatInput" type="text" placeholder="Запитай або скажи голосом..." autocomplete="off">
+  <button class="btn primary chat-send-btn" type="submit" aria-label="Надіслати">
+   <span class="chat-send-text">Надіслати</span>
+   <svg class="chat-send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="22" y1="2" x2="11" y2="13"/>
+    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+   </svg>
+  </button>
  </form>
 </dialog>
 
@@ -961,6 +1134,7 @@ function closeDialogSafe(dlg) {
   if (dlg.open) {
     dlg.close();
     unlockScroll();
+    if (dlg === chatDlg && "speechSynthesis" in window) speechSynthesis.cancel();
   }
 }
 
@@ -1043,7 +1217,7 @@ function closeDialogSafe(dlg) {
   requestAnimationFrame(tick);
 })();
 
-/* SMART INTERACTIVE CHAT ASSISTANT */
+/* SMART INTERACTIVE CHAT ASSISTANT + VOICE (STT & TTS) */
 const THINK_PHRASES = ["Хвилиночку, думаю…", "Рахую варіанти…", "Збираю відповідь…", "Перевіряю прайс…"];
 const DEFAULT_PRESETS = ["Що таке SMM?", "Що таке маркетинг?", "Послуги графічного дизайнера", "Які є пакети?", "Звідки базується ціна?", "Слава Україні!"];
 const CHAT_KB = [
@@ -1064,7 +1238,81 @@ function findBotAnswer(query) {
 }
 
 const chatDlg = $("#chatDlg"), chatLog = $("#chatLog"), chatStatus = $("#chatStatus");
-let chatInitialized = false, botBusy = false;
+const chatTtsBtn = $("#chatTtsBtn"), ttsIcon = $("#ttsIcon"), chatMicBtn = $("#chatMicBtn");
+let chatInitialized = false, botBusy = false, ttsEnabled = false;
+
+const getSpeechLang = () => lang === "en" ? "en-US" : lang === "pl" ? "pl-PL" : "uk-UA";
+
+function speakText(text) {
+  if (!ttsEnabled || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const clean = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\n+/g, ". ");
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = getSpeechLang();
+    utter.rate = 1.04;
+    utter.pitch = 1.0;
+    speechSynthesis.speak(utter);
+  } catch (_) {}
+}
+
+chatTtsBtn.addEventListener("click", () => {
+  ttsEnabled = !ttsEnabled;
+  chatTtsBtn.classList.toggle("active", ttsEnabled);
+  chatTtsBtn.setAttribute("aria-pressed", ttsEnabled);
+  ttsIcon.innerHTML = ttsEnabled
+    ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+    : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+  if (!ttsEnabled && "speechSynthesis" in window) speechSynthesis.cancel();
+  else toast("Озвучування відповідей увімкнено");
+});
+
+/* Voice Input (Speech-to-Text) */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null, isRecording = false;
+if (SpeechRec) {
+  recognition = new SpeechRec();
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    isRecording = true;
+    chatMicBtn.classList.add("recording");
+    chatStatus.textContent = "Слухаю вас… говоріть";
+  };
+  recognition.onend = () => {
+    isRecording = false;
+    chatMicBtn.classList.remove("recording");
+    if (!botBusy) chatStatus.textContent = "Онлайн · розумний гід по сайту";
+  };
+  recognition.onresult = e => {
+    const transcript = e.results?.[0]?.[0]?.transcript || "";
+    if (transcript) {
+      $("#chatInput").value = transcript;
+      sendChatQuery(transcript);
+      $("#chatInput").value = "";
+    }
+  };
+  recognition.onerror = () => {
+    isRecording = false;
+    chatMicBtn.classList.remove("recording");
+    toast("Не вдалося розпізнати голос. Перевірте доступ до мікрофона.");
+  };
+}
+chatMicBtn.addEventListener("click", () => {
+  if (!recognition) {
+    toast("Ваш браузер не підтримує розпізнавання голосу.");
+    return;
+  }
+  if (isRecording) {
+    recognition.stop();
+  } else {
+    try {
+      recognition.lang = getSpeechLang();
+      recognition.start();
+    } catch (_) {}
+  }
+});
+
 function appendMsg(text, who = "bot") {
   const div = document.createElement("div");
   div.className = `msg ${who}`;
@@ -1077,14 +1325,17 @@ function renderChatPresets(list = DEFAULT_PRESETS) {
 }
 function openChat(initialQuestion = "") {
   setMenu(false);
+  hideBotBubble();
   if (!chatInitialized) {
-    appendMsg("Привіт! Підкажу щодо пакетів, SMM, дизайну або вартості.");
+    const greet = "Привіт! Підкажу щодо пакетів, SMM, дизайну або вартості.";
+    appendMsg(greet);
+    speakText(greet);
     renderChatPresets(DEFAULT_PRESETS);
     chatInitialized = true;
   }
   openDialogSafe(chatDlg);
   if (initialQuestion) sendChatQuery(initialQuestion);
-  else setTimeout(() => $("#chatInput").focus(), 50);
+  else if (window.innerWidth > 640) setTimeout(() => $("#chatInput").focus(), 60);
 }
 function sendChatQuery(text) {
   const clean = text.trim();
@@ -1102,6 +1353,7 @@ function sendChatQuery(text) {
   setTimeout(() => {
     typingEl.remove();
     appendMsg(res.reply, "bot");
+    speakText(res.reply);
     if (res.followUps) renderChatPresets(res.followUps);
     chatStatus.textContent = "Онлайн · розумний гід по сайту";
     botBusy = false;
@@ -1110,6 +1362,53 @@ function sendChatQuery(text) {
 $("#openChatBtn").addEventListener("click", () => openChat());
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const inp = $("#chatInput"); const v = inp.value; inp.value = ""; sendChatQuery(v); });
 document.addEventListener("click", e => { const btn = e.target.closest("[data-q]"); if (!btn) return; if (!chatDlg.open) openChat(btn.dataset.q); else sendChatQuery(btn.dataset.q); });
+
+/* PROACTIVE ROBOT POP-UP & PLAYFUL ANIMATIONS */
+const botFab = $("#botFab"), botBubble = $("#botBubble"), botBubbleText = $("#botBubbleText"), botBubbleClose = $("#botBubbleClose");
+const TEASERS = [
+  { text: "Чим я можу вам допомогти?", action: "chat", anim: "anim-peek" },
+  { text: "Спробуйте наш калькулятор!", action: "calc", anim: "anim-slide" },
+  { text: "Є питання? Натисніть на мене, я відповім.", action: "chat", anim: "anim-jump" }
+];
+let teaserIdx = 0, activeTeaserAction = "chat", bubbleDismissed = false, bubbleTimer = null;
+
+function hideBotBubble() {
+  botBubble.classList.remove("show");
+}
+function triggerRobotTeaser() {
+  if (bubbleDismissed || chatDlg.open || $("#kc").open || reduce) return;
+  const t = TEASERS[teaserIdx % TEASERS.length];
+  teaserIdx++;
+  activeTeaserAction = t.action;
+  botBubbleText.textContent = t.text;
+
+  botFab.classList.remove("anim-peek", "anim-jump", "anim-slide");
+  void botFab.offsetWidth;
+  botFab.classList.add(t.anim);
+
+  setTimeout(() => {
+    if (!chatDlg.open && !$("#kc").open) botBubble.classList.add("show");
+  }, 320);
+
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => {
+    hideBotBubble();
+  }, 7500);
+}
+botFab.addEventListener("click", () => openChat());
+botBubble.addEventListener("click", e => {
+  if (e.target.closest("#botBubbleClose")) return;
+  hideBotBubble();
+  if (activeTeaserAction === "calc") openKC();
+  else openChat();
+});
+botBubbleClose.addEventListener("click", e => {
+  e.stopPropagation();
+  bubbleDismissed = true;
+  hideBotBubble();
+});
+setTimeout(triggerRobotTeaser, 4000);
+setInterval(triggerRobotTeaser, 20000);
 
 /* LANGUAGE & SECTIONS */
 function applyLanguage(newLang) {
@@ -1227,7 +1526,7 @@ function paintKC() {
 }
 
 const kc = $("#kc");
-const openKC = () => { setMenu(false); renderKC(); openDialogSafe(kc); };
+const openKC = () => { setMenu(false); hideBotBubble(); renderKC(); openDialogSafe(kc); };
 const closeKC = () => closeDialogSafe(kc);
 $$("[data-kc]").forEach(b => b.addEventListener("click", openKC));
 $("#kcClose").onclick = closeKC;
@@ -1264,7 +1563,7 @@ kc.addEventListener("click", e => {
 });
 
 /* UI, THEME, MENU, TOAST, SCROLL FX */
-const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); };
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2400); };
 $$("[data-close]").forEach(b => b.onclick = () => closeDialogSafe(b.closest("dialog")));
 $$("dialog.std-dlg").forEach(d => {
   d.addEventListener("click", e => { if (e.target === d) closeDialogSafe(d); });
