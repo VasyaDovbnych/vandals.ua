@@ -1958,46 +1958,5 @@ document.addEventListener("pointermove", e => {
 
 applyLanguage(lang);
 </script>
-
-
-
-  
-<script>
-document.head.insertAdjacentHTML("beforeend",'<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">');
-document.head.append(Object.assign(document.createElement("style"),{id:"wow",textContent:":root{--bg:#100726;--surface:rgba(40,22,82,.55);--surface-solid:#1a0d3a;--surface-2:rgba(62,36,120,.5);--line:rgba(196,170,255,.16);--text:#f7f3ff;--muted:#b7a9d9;--accent:#ff5ad9;--acc-rgb:255,90,217;--accent-ink:#1d0318;--sel:#3b1560}\n:root[data-theme=light]{--bg:#f7f5ff;--surface:rgba(255,255,255,.86);--surface-solid:#fff;--surface-2:#eee9ff;--line:rgba(36,14,90,.13);--text:#170a3a;--muted:#5d527f;--accent:#bd0f95;--acc-rgb:189,15,149;--accent-ink:#fff;--sel:#fbe0f5}\nh1,h2,.stats b,.mf,.sum-big,.steps-14 b{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.045em}\nh1{font-size:clamp(27px,5.8vw,86px);font-weight:900;line-height:1.08;max-width:15ch;text-wrap:balance}\nh2{font-size:clamp(24px,3.6vw,52px);line-height:1.12;text-wrap:balance}\n.mf{font-size:clamp(21px,3.6vw,50px);line-height:1.3}\n.eyebrow{text-transform:none;letter-spacing:0;font-size:14px}\n.hero{min-height:100svh}.glow,.glow-2{opacity:.6}\n#flow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}\n@media(max-width:700px){#flow{opacity:.4}}\n.spray{position:relative;white-space:nowrap}\n.spray svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.32em;overflow:visible;fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(var(--acc-rgb),.7))}\n.spray path{stroke-dasharray:1;stroke-dashoffset:1;animation:spray 1s 2s forwards var(--ease)}\n@keyframes spray{to{stroke-dashoffset:0}}\n.btn.primary{box-shadow:0 8px 34px rgba(var(--acc-rgb),.35);font-weight:700}\n.marquee{rotate:-1.6deg;scale:1.04;background:var(--accent);border:0}\n.track span,.track span::after{color:var(--accent-ink);font-family:Unbounded,sans-serif;font-weight:700}\n.card{transform-style:preserve-3d}\n#svcGrid .card:first-child{grid-column:span 2;background:linear-gradient(130deg,rgba(var(--acc-rgb),.24),var(--surface) 65%)}\n#svcGrid .card:last-child{grid-column:span 2}\n@media(max-width:640px){#svcGrid .card{grid-column:auto!important}}\n.steps-14{list-style:none;padding:0;margin-top:44px;position:relative;display:grid;gap:14px}\n.steps-14::before{content:\"\";position:absolute;left:5px;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent) var(--fill,0%),var(--line) var(--fill,0%))}\n.steps-14 li{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:8px 28px;padding:22px 0 22px 40px;position:relative;opacity:.35;transition:opacity .4s}\n.steps-14 li::before{content:\"\";position:absolute;left:0;top:32px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}\n.steps-14 li.on{opacity:1}.steps-14 li.on::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 18px var(--accent)}\n.steps-14 b{font-size:clamp(20px,2.6vw,34px)}.steps-14 p{color:var(--muted);max-width:52ch}\n@media(max-width:700px){.steps-14 li{grid-template-columns:1fr}}\n.giant{font:900 14.5vw/1 Unbounded,sans-serif;text-align:center;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(var(--acc-rgb),.55);overflow:hidden;white-space:nowrap;user-select:none}"}));
-document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#100726");
-(()=>{
-const still=matchMedia("(prefers-reduced-motion: reduce)").matches, fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
-const q=s=>document.querySelector(s), root=document.documentElement;
-/* spray underline, survives language switching */
-const h1=q("#h1");
-const mark=()=>{if(h1.querySelector(".spray"))return;const w=h1.textContent.trim().split(" "),last=w.pop();h1.textContent=w.join(" ")+" ";const s=document.createElement("span");s.className="spray";s.textContent=last;s.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14C70 5 180 3 296 9"/></svg>');h1.append(s)};
-mark();new MutationObserver(mark).observe(h1,{childList:true});
-/* chaos -> one stream */
-const hero=q("#top"),c=document.createElement("canvas");c.id="flow";c.setAttribute("aria-hidden","true");hero.prepend(c);
-const x=c.getContext("2d");let W,H,mx=-999,my=-999,seen=true;
-const N=innerWidth<700?90:260,P=Array.from({length:N},()=>({t:Math.random(),y:Math.random(),s:.0008+Math.random()*.0014,f:Math.random()*6}));
-const size=()=>{const d=Math.min(devicePixelRatio,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
-const at=(p,t,time)=>{const k=Math.min(1,Math.max(0,(t-.15)/.7)),e=k*k*(3-2*k);return[t*W,(p.y*H+Math.sin(time/900+p.f+t*9)*34)*(1-e)+(H*.36+(p.y-.5)*16)*e]};
-const draw=time=>{x.clearRect(0,0,W,H);const col=getComputedStyle(root).getPropertyValue("--accent").trim();x.strokeStyle=x.fillStyle=col;
-for(const p of P){if(!still){p.t+=p.s;if(p.t>1)p.t=0}let[a,b]=at(p,p.t,time),[a2,b2]=at(p,Math.max(0,p.t-.025),time);const dx=a-mx,dy=b-my,r=Math.hypot(dx,dy);if(r<130){const f=(130-r)/130*50/(r||1);a+=dx*f;b+=dy*f}
-x.globalAlpha=.15+p.t*.7;x.lineWidth=1+p.t*1.6;x.beginPath();x.moveTo(a2,b2);x.lineTo(a,b);x.stroke()}x.globalAlpha=1};
-const loop=t=>{if(seen&&!document.hidden)draw(t);requestAnimationFrame(loop)};
-size();addEventListener("resize",()=>{size();if(still)draw(0)});
-hero.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});hero.addEventListener("pointerleave",()=>mx=my=-999);
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);still?draw(0):requestAnimationFrame(loop);
-/* 14-day path */
-const D={uk:["Як виглядають ці 14 днів",["Дні 1–2","Знайомимось: бриф про бізнес, клієнтів і ціль."],["Дні 3–5","Аудит, конкуренти, стратегія та план, який ви погоджуєте."],["Дні 6–10","Знімаємо, пишемо й малюємо: контент і креативи."],["Дні 11–13","Налаштовуємо рекламу та перевіряємо шлях заявки."],["День 14","Запуск. Стежимо за першими цифрами й коригуємо."]],
-en:["What the 14 days look like",["Days 1–2","A brief on your business, customers and goal."],["Days 3–5","Audit, competitors, strategy and a plan you approve."],["Days 6–10","We shoot, write and design content and creatives."],["Days 11–13","We set up ads and test the lead path."],["Day 14","Launch. We watch the first numbers and adjust."]],
-pl:["Jak wygląda te 14 dni",["Dni 1–2","Brief o firmie, klientach i celu."],["Dni 3–5","Audyt, konkurencja, strategia i plan do akceptacji."],["Dni 6–10","Nagrywamy, piszemy i projektujemy treści."],["Dni 11–13","Ustawiamy reklamy i testujemy ścieżkę leada."],["Dzień 14","Start. Śledzimy pierwsze liczby i poprawiamy."]]};
-const sec=document.createElement("section");sec.id="path";q("#about").after(sec);
-const scroll=()=>{const l=sec.querySelector("ol"),r=l.getBoundingClientRect(),line=innerHeight*.7;l.style.setProperty("--fill",Math.max(0,Math.min(100,(line-r.top)/r.height*100))+"%");[...l.children].forEach(i=>i.classList.toggle("on",still||i.getBoundingClientRect().top<line))};
-const render=()=>{const[t,...s]=D[root.lang]||D.uk;sec.innerHTML='<div class="wrap"><h2>'+t+'</h2><ol class="steps-14">'+s.map(([d,p])=>"<li><b>"+d+"</b><p>"+p+"</p></li>").join("")+"</ol></div>";scroll()};
-render();new MutationObserver(render).observe(root,{attributeFilter:["lang"]});addEventListener("scroll",scroll,{passive:true});
-/* 3D tilt */
-if(fine&&!still){let cur;const reset=()=>{if(cur)cur.style.transform="";cur=null};document.addEventListener("pointermove",e=>{const k=e.target.closest?.(".card");if(k!==cur)reset();if(!k)return;cur=k;const r=k.getBoundingClientRect();k.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-6}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg) translateY(-4px)`},{passive:true})}
-q("footer").insertAdjacentHTML("beforeend",'<div class="giant" aria-hidden="true">VANDALS</div>');
-})();
-</script>
 </body>
 </html>
