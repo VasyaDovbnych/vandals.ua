@@ -1264,9 +1264,13 @@ if ("speechSynthesis" in window) {
 function pickVoiceForLang(targetLang) {
   if (!cachedVoices.length) loadVoices();
   const code = targetLang.slice(0, 2).toLowerCase();
+  const langVoices = cachedVoices.filter(v => v.lang.toLowerCase().startsWith(code));
+
+  // Віддаємо перевагу природнішим (Google / Natural / Online) та чоловічим голосам
   return (
-    cachedVoices.find(v => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
-    cachedVoices.find(v => v.lang.toLowerCase().startsWith(code)) ||
+    langVoices.find(v => /natural|online|google|ostap|dmytro|maksym|marko|male/i.test(v.name)) ||
+    langVoices.find(v => !/female|Lesya|Polina|Svetlana|Olena/i.test(v.name)) ||
+    langVoices[0] ||
     null
   );
 }
@@ -1276,17 +1280,22 @@ function speakText(text) {
   try {
     speechSynthesis.cancel();
     const targetLang = getSpeechLang();
-    const clean = text.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\n+/g, ". ");
+    const clean = text
+      .replace(/[\u{1F300}-\u{1FAFF}]/gu, "")
+      .replace(/\n+/g, ". ");
+
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = targetLang;
     const voice = pickVoiceForLang(targetLang);
     if (voice) utter.voice = voice;
-    utter.rate = 1.02;
-    utter.pitch = 1.0;
+
+    // Трохи нижчий тембр і бадьорий темп замість монотонного робота
+    utter.rate = 1.12;
+    utter.pitch = 0.88;
+    utter.volume = 1;
     speechSynthesis.speak(utter);
   } catch (_) {}
 }
-
 chatTtsBtn.addEventListener("click", () => {
   ttsEnabled = !ttsEnabled;
   chatTtsBtn.classList.toggle("active", ttsEnabled);
